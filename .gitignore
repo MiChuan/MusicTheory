@@ -155,3 +155,30 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# MusicTheory build artifacts (frames, shots, temp mixes)
+/build/
+
+# Rendered media and large binaries
+# Only source code is versioned; regenerate these locally via the scripts in tools/
+#   audio: python tools/make_audio.py   video: python tools/build_video.py   poster: python tools/poster.py
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.mp3
+*.wav
+*.m4a
+*.flac
+*.aac
+*.ogg
+*.miora
+
+# Local ffmpeg binary fetched by tools/ (see README)
+/tools/ffmpeg*.exe
+
+# Generated assets: TTS narration mp3 + rendered posters (tens of MB)
+/assets/
+
+# Local agent workspace notes
+/.workbuddy/

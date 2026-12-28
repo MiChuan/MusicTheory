@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>第一章 音及音高 · 李重光《音乐理论基础》</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/three.module.min.js",
+    "three/addons/": "./vendor/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="frame">
+  <canvas id="gl" width="1920" height="1080"></canvas>
+
+  <div id="hud">
+    <div class="hud-l"><span class="dot"></span>李重光《音乐理论基础》<span class="sep">/</span>第一章 音及音高</div>
+    <div class="hud-r">EP.01</div>
+  </div>
+
+  <div id="chips">
+    <div class="chip"><i>01</i><b>高低</b><span>频率</span></div>
+    <div class="chip"><i>02</i><b>强弱</b><span>振幅</span></div>
+    <div class="chip"><i>03</i><b>长短</b><span>时值</span></div>
+    <div class="chip"><i>04</i><b>音色</b><span>发声体</span></div>
+  </div>
+
+  <div id="labels"></div>
+
+  <div id="title">
+    <div class="t-kicker">CHAPTER 01</div>
+    <div class="t-main">音及音高</div>
+    <div class="t-line"></div>
+    <div class="t-sub">李重光《音乐理论基础》· 人民音乐出版社</div>
+  </div>
+
+  <div id="cards">
+    <div class="card">
+      <svg viewBox="0 0 140 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M6 36 C 18 6, 30 6, 42 36 S 66 66, 78 36 S 102 6, 114 36 S 128 58, 134 40"/>
+        <line x1="6" y1="64" x2="134" y2="64" stroke-dasharray="3 6" opacity=".5"/>
+      </svg>
+      <div class="c-t">性质</div>
+      <div class="c-s">高低 · 长短 · 强弱 · 音色</div>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 140 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="70" y1="6" x2="70" y2="66"/>
+        <circle cx="70" cy="14" r="4" fill="currentColor" stroke="none"/>
+        <circle cx="70" cy="28" r="3" fill="currentColor" stroke="none" opacity=".8"/>
+        <circle cx="70" cy="42" r="3" fill="currentColor" stroke="none" opacity=".6"/>
+        <circle cx="70" cy="56" r="4" fill="currentColor" stroke="none"/>
+      </svg>
+      <div class="c-t">体系</div>
+      <div class="c-s">乐音体系 · 音列 · 音级</div>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 140 72" fill="none" stroke="currentColor" stroke-width="2">
+        <ellipse cx="70" cy="16" rx="44" ry="10"/>
+        <ellipse cx="70" cy="36" rx="34" ry="8" opacity=".7"/>
+        <ellipse cx="70" cy="54" rx="24" ry="6" opacity=".45"/>
+        <line x1="70" y1="6" x2="70" y2="66" stroke-dasharray="4 5" opacity=".6"/>
+      </svg>
+      <div class="c-t">分组</div>
+      <div class="c-s">八度 · 九组 · c¹ a¹</div>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 140 72" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="8" y="18" width="12" height="44"/>
+        <rect x="22" y="18" width="12" height="44"/>
+        <rect x="36" y="18" width="12" height="44"/>
+        <rect x="50" y="18" width="12" height="44"/>
+        <rect x="64" y="18" width="12" height="44"/>
+        <rect x="78" y="18" width="12" height="44"/>
+        <rect x="92" y="18" width="12" height="44"/>
+        <rect x="106" y="18" width="12" height="44"/>
+        <rect x="120" y="18" width="12" height="44" opacity=".5"/>
+        <rect x="26" y="18" width="8" height="26" fill="currentColor" stroke="none" opacity=".8"/>
+        <rect x="68" y="18" width="8" height="26" fill="currentColor" stroke="none" opacity=".8"/>
+      </svg>
+      <div class="c-t">音区</div>
+      <div class="c-s">音域 · 低 / 中 / 高</div>
+    </div>
+  </div>
+
+  <div id="legend">
+    <div class="lg-t">记法</div>
+    <div class="lg-row"><code>c¹ c²</code><span>小字组 · 小写 + 上标数字</span></div>
+    <div class="lg-row"><code>C</code><span>大字组 · 大写字母</span></div>
+    <div class="lg-row"><code>C₁</code><span>大字一组 · 大写 + 下标数字</span></div>
+  </div>
+
+  <div id="endcard">
+    <div class="e-kicker">NEXT · CHAPTER 02</div>
+    <div class="e-main">音律</div>
+    <div class="e-sub">十二平均律 · 五度相生律 · 纯律</div>
+  </div>
+
+  <div id="sub"><span class="bar"></span><span id="subTxt"></span></div>
+  <div id="tc">00:00 / 03:00</div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

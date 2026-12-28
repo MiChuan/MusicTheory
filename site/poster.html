@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>第一章 音及音高 · 课程海报 8K</title>
+<link rel="stylesheet" href="css/poster.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/three.module.min.js",
+    "three/addons/": "./vendor/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="gl" width="7680" height="4320"></canvas>
+
+<div id="ui">
+  <div class="scrim"></div>
+  <div class="scan"></div>
+  <div class="gridlines"></div>
+
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+
+  <div class="top">
+    <div class="t-l"><span class="dot"></span>李重光《音乐理论基础》<span class="sep">/</span>第一章</div>
+    <div class="t-r">MUSIC THEORY · EP.01</div>
+  </div>
+
+  <div class="hero">
+    <div class="kicker">CHAPTER 01 · 音及音高</div>
+    <h1>音及音高</h1>
+    <div class="rule"></div>
+    <div class="sub">音　·　乐音体系 音列 音级　·　音的分组　·　音域及音区</div>
+    <div class="chips">
+      <span>180s 解说影片</span><span>Three.js 程序化生成</span><span>1080p / 30fps</span>
+    </div>
+  </div>
+
+  <div class="data">
+    <div class="d-h">DATA</div>
+    <div class="d-row"><b>c¹</b><span>中央 C</span><em>261.6 Hz</em></div>
+    <div class="d-row"><b>a¹</b><span>标准音</span><em>440 Hz</em></div>
+    <div class="d-row"><b>88</b><span>键 · 九组</span><em>12 半音 / 组</em></div>
+    <div class="d-row"><b>×2</b><span>八度</span><em>频率加倍</em></div>
+    <div class="d-foot">大字二组 A₂ → 小字五组 c⁵</div>
+  </div>
+
+  <div class="foot">
+    <div class="f-l">人民音乐出版社 · ISBN 9787103003466</div>
+    <div class="f-r">CHAPTER 01 <span>/</span> 03:00</div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var w = parseInt(q.get('w') || '7680', 10);
+    var h = parseInt(q.get('h') || '4320', 10);
+    var c = document.getElementById('gl');
+    c.width = w; c.height = h;
+    c.style.width = w + 'px'; c.style.height = h + 'px';
+    document.documentElement.style.width = w + 'px';
+    document.documentElement.style.height = h + 'px';
+    document.body.style.width = w + 'px';
+    document.body.style.height = h + 'px';
+    document.getElementById('ui').style.transform = 'scale(' + (w / 1920) + ')';
+  })();
+</script>
+<script type="module" src="js/poster.js"></script>
+</body>
+</html>
