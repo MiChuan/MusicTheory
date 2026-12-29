@@ -1,0 +1,196 @@
+:root {
+  --amber: #ffb65c;
+  --warm: #fff3dc;
+  --dim: rgba(255, 238, 214, 0.82);
+  --panel: rgba(24, 14, 7, 0.74);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #0a0704;
+  overflow: hidden;
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Source Han Sans CN', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+#frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #0a0704;
+}
+
+#gl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  display: block;
+}
+
+#ui {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+}
+
+#pscrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(98deg, rgba(16, 9, 4, 0.92) 0%, rgba(16, 9, 4, 0.80) 24%, rgba(16, 9, 4, 0.42) 44%, rgba(16, 9, 4, 0.06) 58%, rgba(16, 9, 4, 0.0) 66%),
+    linear-gradient(0deg, rgba(14, 8, 4, 0.74) 0%, rgba(14, 8, 4, 0.34) 10%, rgba(14, 8, 4, 0.0) 24%),
+    linear-gradient(180deg, rgba(14, 8, 4, 0.50) 0%, rgba(14, 8, 4, 0.0) 12%);
+}
+
+#phud {
+  position: absolute;
+  left: 60px;
+  right: 60px;
+  top: 44px;
+  font-size: 24px;
+  letter-spacing: 3px;
+  color: rgba(255, 246, 232, 0.92);
+  font-weight: 300;
+  text-shadow: 0 2px 14px rgba(20, 10, 4, 0.85);
+}
+#phud .dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 16px var(--amber);
+  margin-right: 16px;
+  vertical-align: middle;
+}
+#phud .sep { margin: 0 14px; opacity: 0.45; }
+#phud .r {
+  float: right;
+  font-family: Consolas, 'JetBrains Mono', monospace;
+  letter-spacing: 4px;
+  color: rgba(255, 214, 158, 0.95);
+}
+
+#ptitle {
+  position: absolute;
+  left: 110px;
+  top: 236px;
+  width: 860px;
+}
+.pk {
+  font-family: Consolas, 'JetBrains Mono', monospace;
+  font-size: 28px;
+  letter-spacing: 14px;
+  color: var(--amber);
+  margin-bottom: 14px;
+  text-shadow: 0 2px 16px rgba(20, 10, 4, 0.9);
+}
+.pm {
+  font-size: 210px;
+  font-weight: 600;
+  letter-spacing: 24px;
+  line-height: 1.0;
+  color: #fffaf0;
+  text-shadow: 0 12px 70px rgba(20, 10, 4, 0.9), 0 0 120px rgba(255, 176, 92, 0.35);
+}
+.prule {
+  width: 640px;
+  height: 2px;
+  margin: 34px 0 26px 4px;
+  background: linear-gradient(90deg, rgba(255, 196, 110, 0.95), rgba(255, 196, 110, 0.0));
+  box-shadow: 0 0 18px rgba(255, 176, 92, 0.5);
+}
+.ps {
+  font-size: 42px;
+  letter-spacing: 9px;
+  color: rgba(255, 244, 228, 0.94);
+  font-weight: 400;
+  text-shadow: 0 3px 20px rgba(16, 8, 3, 0.95);
+}
+.pd {
+  margin-top: 18px;
+  font-size: 27px;
+  letter-spacing: 4px;
+  color: rgba(255, 232, 204, 0.80);
+  font-weight: 300;
+  text-shadow: 0 2px 14px rgba(16, 8, 3, 0.95);
+}
+
+#pdata {
+  position: absolute;
+  right: 56px;
+  top: 280px;
+  width: 508px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#pdata .row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 88px;
+  padding: 12px 20px 12px 22px;
+  background: rgba(24, 14, 7, 0.72);
+  border-left: 3px solid rgba(255, 182, 92, 0.85);
+  box-shadow: 0 12px 34px rgba(8, 4, 1, 0.35);
+}
+#pdata .row b {
+  font-family: Consolas, 'JetBrains Mono', monospace;
+  font-size: 46px;
+  font-weight: 500;
+  color: #ffd9a3;
+  line-height: 1.1;
+  min-width: 198px;
+  white-space: nowrap;
+  text-shadow: 0 0 26px rgba(255, 170, 80, 0.4);
+}
+#pdata .row b sup { font-size: 22px; vertical-align: 0.6em; }
+#pdata .row span {
+  font-size: 22px;
+  letter-spacing: 1px;
+  color: var(--dim);
+  line-height: 1.4;
+  flex: 1;
+}
+
+#labels { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.pl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  font-family: Consolas, 'JetBrains Mono', monospace;
+  font-size: 26px;
+  color: #fff3dd;
+  padding: 2px 12px 3px;
+  background: rgba(24, 15, 8, 0.72);
+  border: 1px solid rgba(255, 182, 92, 0.45);
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.pl.big { font-size: 44px; padding: 4px 18px 6px; }
+.pl.plain { background: transparent; border: 0; font-size: 40px; color: #fffaf0; text-shadow: 0 4px 26px rgba(16, 8, 2, 0.95); }
+
+#pfoot {
+  position: absolute;
+  left: 112px;
+  bottom: 54px;
+  font-size: 24px;
+  letter-spacing: 5px;
+  color: rgba(255, 240, 220, 0.78);
+  font-weight: 300;
+  text-shadow: 0 2px 14px rgba(12, 6, 2, 0.95);
+}

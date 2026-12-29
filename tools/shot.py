@@ -1,15 +1,17 @@
 """Grab still frames from the render-mode page for inspection.
 
-usage: python tools/shot.py "t1,t2,..." [outdir]
+usage: python tools/shot.py "t1,t2,..." [outdir] [--chapter ch02] [--w 1920]
 """
+import argparse
 import os
 import sys
 import time
 
 from playwright.sync_api import sync_playwright
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-URL = "http://127.0.0.1:8123/site/index.html?render=1"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from chcfg import get  # noqa: E402
+
 ARGS = [
     "--no-proxy-server",
     "--ignore-gpu-blocklist",
@@ -24,18 +26,29 @@ ARGS = [
 
 
 def main():
-    times = [float(x) for x in sys.argv[1].split(",")]
-    outdir = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "build", "shots")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("times")
+    ap.add_argument("outdir", nargs="?", default=None)
+    ap.add_argument("--chapter", default="ch01")
+    ap.add_argument("--w", type=int, default=1920)
+    ap.add_argument("--q", default="")
+    a = ap.parse_args()
+    cfg = get(a.chapter)
+    times = [float(x) for x in a.times.split(",")]
+    outdir = a.outdir or os.path.join(cfg["build"], "shots")
     os.makedirs(outdir, exist_ok=True)
+    vw = a.w
+    vh = round(vw * 9 / 16)
+    url = cfg["url"] + "?render=1&w=%d" % vw + ("&" + a.q if a.q else "")
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="msedge", headless=True, args=ARGS)
-        page = browser.new_page(viewport={"width": 1920, "height": 1080}, device_scale_factor=1)
+        page = browser.new_page(viewport={"width": vw, "height": vh}, device_scale_factor=1)
         errs = []
         page.on("console", lambda m: errs.append(m.type + ": " + m.text) if m.type in ("error", "warning") else None)
         page.on("pageerror", lambda e: errs.append("pageerror: " + str(e)))
-        page.goto(URL, wait_until="load")
+        page.goto(url, wait_until="load")
         try:
-            page.wait_for_function("window.__ready === true", timeout=30000)
+            page.wait_for_function("window.__ready === true", timeout=40000)
         except Exception as e:  # noqa: BLE001
             print("NOT READY:", e)
             for line in errs[:30]:

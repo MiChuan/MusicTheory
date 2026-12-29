@@ -1,35 +1,30 @@
 """Lay out narration lines inside fixed 180 s segment windows.
 
-Reads  site/data/voice.json  (id, seg, text, dur)
-Writes site/data/timeline.json
+usage: python tools/build_timeline.py [--chapter ch02]
+
+Reads  site/.../voice.json  (id, seg, text, dur)
+Writes site/.../timeline.json
 """
 import json
 import os
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VOICE = os.path.join(ROOT, "site", "data", "voice.json")
-OUT = os.path.join(ROOT, "site", "data", "timeline.json")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from chcfg import get, from_argv  # noqa: E402
+
+ARGS = sys.argv[1:]
+CHAPTER = from_argv(ARGS)
+CFG = get(CHAPTER)
 
 FPS = 30
 TOTAL = 180.0
-
-# segment id -> (t0, t1) fixed anchors from the locked storyboard
-SEGMENTS = [
-    ("01", 0.0, 10.0),
-    ("02", 10.0, 52.0),
-    ("03", 52.0, 87.0),
-    ("04", 87.0, 132.0),
-    ("05", 132.0, 167.0),
-    ("06", 167.0, 180.0),
-]
-
-LEAD_IN = {"01": 3.0, "02": 0.7, "03": 0.7, "04": 0.7, "05": 0.7, "06": 0.8}
+SEGMENTS = CFG["segments"]
+LEAD_IN = CFG["lead_in"]
 LEAD_OUT_MIN = 0.8
 
 
 def main() -> None:
-    voice = json.load(open(VOICE, encoding="utf-8"))
+    voice = json.load(open(CFG["voice_out"], encoding="utf-8"))
     by_seg = {}
     for v in voice:
         by_seg.setdefault(v["seg"], []).append(v)
@@ -79,9 +74,9 @@ def main() -> None:
         "segments": [{"id": s, "t0": a, "t1": b} for s, a, b in SEGMENTS],
         "lines": lines,
     }
-    with open(OUT, "w", encoding="utf-8") as f:
+    with open(CFG["timeline_out"], "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
-    print("lines:", len(lines), "last end:", lines[-1]["t1"])
+    print("lines:", len(lines), "last end:", lines[-1]["t1"], f"[{CHAPTER}]")
     for w in warnings:
         print("WARN", w)
     if warnings:

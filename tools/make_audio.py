@@ -1,8 +1,10 @@
 """Generate narration mp3 per line with edge-tts, then measure durations.
 
+usage: python tools/make_audio.py [--chapter ch02] [--force]
+
 Outputs:
-  assets/audio/narration/<id>.mp3
-  site/data/voice.json   [{id, seg, text, tts, dur}]
+  assets/audio/<ch>/narration/<id>.mp3
+  site/<ch>/data/voice.json   [{id, seg, text, tts, dur}]
 """
 import asyncio
 import json
@@ -13,13 +15,19 @@ import sys
 
 import edge_tts
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from chcfg import get, from_argv  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VOICE_JSON = os.path.join(ROOT, "script", "voice.json")
-OUT_DIR = os.path.join(ROOT, "assets", "audio", "narration")
-SITE_DATA = os.path.join(ROOT, "site", "data")
 FFMPEG = os.path.join(ROOT, "tools", "ffmpeg.exe")
 
-FORCE = "--force" in sys.argv
+ARGS = sys.argv[1:]
+CHAPTER = from_argv(ARGS)
+CFG = get(CHAPTER)
+VOICE_JSON = CFG["voice_json"]
+OUT_DIR = CFG["audio_dir"]
+SITE_DATA = os.path.dirname(CFG["voice_out"])
+FORCE = "--force" in ARGS
 
 
 def probe_duration(path: str) -> float:
@@ -80,8 +88,8 @@ async def main() -> None:
         result.append(item)
         print(f"{lid}  {dur:6.2f}s  {len(line['text'])}字  {line['text'][:22]}", flush=True)
     total = sum(r["dur"] for r in result)
-    print(f"TOTAL speech {total:.2f}s, {len(result)} lines")
-    with open(os.path.join(SITE_DATA, "voice.json"), "w", encoding="utf-8") as f:
+    print(f"TOTAL speech {total:.2f}s, {len(result)} lines  [{CHAPTER}]")
+    with open(CFG["voice_out"], "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=1)
 
 

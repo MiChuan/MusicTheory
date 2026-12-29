@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>第二章 音律 · 李重光《音乐理论基础》</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "../vendor/three/three.module.min.js",
+    "three/addons/": "../vendor/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="frame">
+  <canvas id="gl" width="1920" height="1080"></canvas>
+
+  <div id="ui">
+    <div id="scrim"></div>
+
+    <div id="hud">
+      <div class="hud-l"><span class="dot"></span>李重光《音乐理论基础》<span class="sep">/</span>第二章 音律</div>
+      <div class="hud-r">EP.02</div>
+    </div>
+
+    <div id="labels"></div>
+
+    <div id="cards">
+      <div class="card cr" id="c-def">
+        <div class="k">定义</div>
+        <div class="hd">音律</div>
+        <div class="tx">乐音体系中各音的<b>绝对准确高度</b>及其相互关系</div>
+      </div>
+
+      <div class="card cr" id="c-half">
+        <div class="k">半音</div>
+        <div class="hd">×1.0595</div>
+        <div class="tx">2 的 12 次方根 ≈ 1.0595<br><span class="dim">八度均分成 12 份</span></div>
+      </div>
+
+      <div class="card cr" id="c-whole">
+        <div class="k">全音</div>
+        <div class="hd">×1.0595<sup>2</sup></div>
+        <div class="tx">12 个半音 ＝ 6 个全音</div>
+      </div>
+
+      <div class="card cr" id="c-ef">
+        <div class="k">基本音级中的半音</div>
+        <div class="hd">E–F · B–C</div>
+        <div class="tx">其余相邻基本音级都是全音</div>
+      </div>
+
+      <div class="bigcap" id="c-02end">
+        <div class="k">十二平均律</div>
+        <div class="hd">半音相等 · 转调自由</div>
+        <div class="tx">八度 → 12 个等距半音</div>
+      </div>
+
+      <div class="card cr" id="c-32">
+        <div class="k">第三分音 : 基音</div>
+        <div class="hd">3 : 2</div>
+        <div class="tx">纯五度 · 约 702 音分</div>
+      </div>
+
+      <div class="card cr" id="c-gap">
+        <div class="k">12 个五度 ≠ 7 个八度</div>
+        <div class="hd">≈ 23.46 音分</div>
+        <div class="tx">回不到起点，留下一条缝</div>
+      </div>
+
+      <div class="card cl" id="c-ruler">
+        <div class="k">五度相生律里，相邻音的距离</div>
+        <div class="ruler">
+          <span class="rg w" style="flex:204"></span>
+          <span class="rg w" style="flex:204"></span>
+          <span class="rg h" style="flex:90"></span>
+          <span class="rg w" style="flex:204"></span>
+          <span class="rg w" style="flex:204"></span>
+          <span class="rg w" style="flex:204"></span>
+          <span class="rg h" style="flex:90"></span>
+        </div>
+        <div class="rleg"><i class="sw w"></i>全音 204 音分　<i class="sw h"></i>小半音 90 音分</div>
+      </div>
+
+      <div class="bigcap right" id="c-03end">
+        <div class="k">五度相生律</div>
+        <div class="hd">五度很纯 · 转调却难</div>
+        <div class="tx">调性明确，半音宽窄不一</div>
+      </div>
+
+      <div class="card cr" id="c-54">
+        <div class="k">第五分音 : 基音</div>
+        <div class="hd">5 : 4</div>
+        <div class="tx">大三度 · 约 386 音分<br><span class="dim">十二平均律：400 音分</span></div>
+      </div>
+
+      <div class="card cr" id="c-456">
+        <div class="k">大三和弦</div>
+        <div class="hd">4 : 5 : 6</div>
+        <div class="tx">do · mi · sol 的频率比</div>
+      </div>
+
+      <div class="bigcap" id="c-04end">
+        <div class="k">纯律</div>
+        <div class="hd">为和弦而生</div>
+        <div class="tx">和弦协和丰满，转调更难</div>
+      </div>
+
+      <div class="card cr" id="c-ex">
+        <div class="k">半音 · 全音 各分两种</div>
+        <div class="exrow" data-k="nat-h"><b>自然半音</b><span>相邻音级</span><em>e–f</em></div>
+        <div class="exrow" data-k="nat-w"><b>自然全音</b><span>相邻音级</span><em>c–d</em></div>
+        <div class="exrow" data-k="chr-h"><b>变化半音</b><span>同一音级</span><em>c–♯c</em></div>
+        <div class="exrow" data-k="chr-w"><b>变化全音</b><span>同阶 / 隔一级</span><em>♯c–♭e</em></div>
+      </div>
+
+      <div class="bigcap" id="c-key">
+        <div class="k">分辨关键</div>
+        <div class="hd">相邻 → 自然</div>
+        <div class="tx">同一音级 → 变化</div>
+      </div>
+
+      <div class="card cr" id="c-eq">
+        <div class="k">等音</div>
+        <div class="hd">音高相同</div>
+        <div class="tx">写法与意义不同<br><span class="eqn" id="eq-a">十二平均律：完全重合</span><span class="eqn" id="eq-b">五度相生律：两个高度</span></div>
+      </div>
+    </div>
+
+    <div id="title">
+      <div class="t-kicker">CHAPTER 02</div>
+      <div class="t-main">音律</div>
+      <div class="t-line"></div>
+      <div class="t-sub">李重光《音乐理论基础》· 人民音乐出版社</div>
+    </div>
+
+    <div id="endcard">
+      <div class="e-kicker">NEXT · CHAPTER 03</div>
+      <div class="e-main">记谱法</div>
+      <div class="e-sub">音符与休止符 · 五线谱 · 谱号</div>
+    </div>
+
+    <div id="sub"><span class="bar"></span><span id="subTxt"></span></div>
+    <div id="tc">00:00 / 03:00</div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
