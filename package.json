@@ -1,25 +1,33 @@
 {
   "name": "musictheory",
   "version": "1.0.0",
-  "description": "Learn Music Theory from AI.",
-  "main": "index.js",
-  "directories": {
-    "doc": "docs"
-  },
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "private": true,
+  "description": "Procedural music-theory films for Li Chongguang's Music Theory Fundamentals, built with Three.js, HTML, CSS and JavaScript.",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "MiChuan (https://github.com/MiChuan)",
+  "homepage": "https://github.com/MiChuan/MusicTheory#readme",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/MiChuan/MusicTheory.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "bugs": {
     "url": "https://github.com/MiChuan/MusicTheory/issues"
   },
-  "homepage": "https://github.com/MiChuan/MusicTheory#readme",
+  "keywords": [
+    "music-theory",
+    "three.js",
+    "webgl",
+    "procedural-graphics",
+    "ffmpeg",
+    "playwright",
+    "education"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "serve": "python -m http.server 8123 --bind 127.0.0.1 --directory ."
+  },
   "dependencies": {
     "three": "^0.169.0"
   }

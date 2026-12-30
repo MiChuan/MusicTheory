@@ -1,74 +1,251 @@
 # MusicTheory
 
-Learn Music Theory from AI.
+**李重光《音乐理论基础》程序化教学短片 · Procedural teaching films for Li Chongguang's _Music Theory Fundamentals_**
 
-按李重光《音乐理论基础》（人民音乐出版社，ISBN 9787103003466）逐章制作程序化教学短片与课程封面。
-**全部画面由代码实时生成**：不加载任何外部 3D 模型、贴图、HDRI 或音频素材；配乐与音效为纯代码合成；
-旁白用 edge-tts 生成。文件体积较大的 mp4 / mp3 / png / ffmpeg 均不进版本库，可按下方命令本地重建。
+[![License](https://img.shields.io/badge/license-MITNC--1.0-orange.svg)](LICENSE)
+[![Three.js](https://img.shields.io/badge/Three.js-r169-000000.svg)](https://threejs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A522-339933.svg)](package.json)
 
-## 第一章 音及音高 · 180 秒解说影片 + 8K 课程海报
+中文 | [English](#english)
 
-| 文件 | 说明 |
-|---|---|
-| `dist/ch01_180s_1080p30.mp4` | 成片：180s / 1920×1080 / 30fps（5400 帧）/ H.264 + AAC / faststart |
-| `assets/poster/ch01_poster.png` | 课程海报：7680×4320（16:9，8K 原生渲染） |
-| `assets/poster/ch01_poster_web.jpg` | 海报网络版：2560×1440 |
-| `docs/ch01/storyboard.md` | 锁定版分镜脚本（逐句旁白 / 时间码 / 画面指令 / 音符数据） |
+---
 
-- **视觉语法**：音＝发光弦驻波；乐音/噪音＝规则驻波 vs 粒子云；乐音体系／音列／音级＝点云→圆柱→光轴；音的分组＝九层八度塔（c¹ 261.6Hz / a¹ 440Hz）；音域音区＝钢琴卷帘 + 三色温区间带。
-- **范围**：严格第一章四节；音律、等音、半音全音属第二章。
-- **工程**：`script/voice.json`、`site/`、`tools/{make_audio,build_timeline,make_mix,render_frames,build_video,poster,shot}.py`。
+## 目录
 
-## 第二章 音律 · 180 秒解说影片 + 8K 课程海报
+- [项目简介](#项目简介)
+- [课程进度](#课程进度)
+- [特性](#特性)
+- [各章视觉体系](#各章视觉体系)
+- [仓库结构](#仓库结构)
+- [环境要求](#环境要求)
+- [快速开始](#快速开始)
+- [重建与导出](#重建与导出)
+- [质量校验](#质量校验)
+- [设计文档](#设计文档)
+- [路线图](#路线图)
+- [贡献](#贡献)
+- [安全](#安全)
+- [许可证](#许可证)
+- [教材引用与免责声明](#教材引用与免责声明)
+- [致谢](#致谢)
+- [English](#english)
 
-| 文件 | 说明 |
-|---|---|
-| `dist/ch02_180s_2160p30.mp4` | 4K 母版：180s / 3840×2160 / 30fps（5400 帧）/ H.264 High@5.2 + AAC 224k / faststart |
-| `dist/ch02_180s_1080p30.mp4` | 1080p 发布版（由母版 Lanczos 转码） |
-| `assets/poster/ch02_poster.png` | 课程海报：7680×4320（16:9，8K 原生渲染）；另出 `_4k.png`、`_8k.jpg`、`_web.jpg` |
-| `docs/ch02/storyboard.md` | 锁定版分镜脚本（7 段 30 句，含三种律制数据表与分音列） |
+## 项目简介
 
-### 七段结构（180 s）
+本仓库按李重光《音乐理论基础》（人民音乐出版社，ISBN 9787103003466）的章节顺序，逐章制作 **180 秒解说影片** 与 **8K 课程海报**。
 
-| 段落 | 时间 | 内容要点 |
+- **画面 100% 由代码生成**：天空、海面、草地、光柱、光阶、乐谱符号等全部由 Three.js / WebGL 着色器、DOM/SVG 排版绘制；不加载任何外部 3D 模型、贴图、HDRI、音乐符号字体或音频素材。
+- **声音全部可复现**：旁白由 edge-tts 生成，配乐、提示音与听辨示例由 numpy 合成，全部脚本可在本地重建。
+- **只提交源码**：影片、海报、逐帧缓存、TTS 音频、ffmpeg 二进制等大文件被 `.gitignore` 排除，仓库只跟踪代码、配置与文档。
+
+> 演示视频与海报不随仓库分发。请按[重建与导出](#重建与导出)在本地生成，或查看仓库 Releases（如有发布）。
+
+## 课程进度
+
+| 章 | 教材内容 | 时长 | 成片规格 | 海报 | 分镜脚本 | 状态 |
+|---|---|---|---|---|---|---|
+| 第一章 | 音及音高（4 节） | 180 s | 1080p30 · H.264 + AAC | 8K 7680×4320 | [docs/ch01/storyboard.md](docs/ch01/storyboard.md) | ✅ 已交付 |
+| 第二章 | 音律（5 节） | 180 s | 4K 母版 + 1080p 发布版 | 8K 7680×4320 | [docs/ch02/storyboard.md](docs/ch02/storyboard.md) | ✅ 已交付 |
+| 第三章 | 记谱法（8 节） | 两集各 180 s（上集 1–4 节 / 下集 5–8 节） | 4K 母版 + 1080p 发布版 | 每集 8K 7680×4320 | [docs/ch03/storyboard.md](docs/ch03/storyboard.md) | 🚧 分镜已出，待确认 |
+| 第四章起 | 调式总论、五声调式、大小调式、音程、和弦…… | 180 s / 章 | 计划沿用 4K 管线 | — | — | ⏳ 规划中 |
+
+## 特性
+
+- **纯代码画面**：程序化天空、太阳、草地、海面、粒子与光柱；文字与乐谱符号走 DOM/SVG 层，不烘进 WebGL 纹理，8K 下依然锐利。
+- **先声后画**：旁白先用 TTS 合成并测量时长，回填 `timeline.json` 后再驱动画面；所有画面是时间 `t` 的纯函数（`window.__seek(t)`），任意一帧可单独重渲。
+- **断点续渲**：`render_frames.py` 跳过已存在的帧，可按帧区间重渲受影响的片段。
+- **多章复用**：`tools/chcfg.py` 集中管理各章路径与段落锚点，所有工具默认处理 `ch01`，用 `--chapter` 切换章节。
+- **可复现的声音**：配乐为加法合成与包络（BPM、和声进行、提示音、A/B 听辨均在脚本中定义）。
+- **可验证**：每章分镜含验收清单（时长、帧数、字幕对齐、符号几何、时值对齐等），`tools/shot.py` 可单帧抽检。
+
+## 各章视觉体系
+
+| 章 | 视觉世界 | 核心母题 |
 |---|---|---|
-| 01 开场 · 破晓 | 0:00–0:08 | 由第一章深空冷色经日出转入晴空草地；设问「一个八度为什么是十二份」 |
-| 02 十二平均律 | 0:08–0:48 | 12 级光阶；半音 2^(1/12)≈1.0595；E–F、B–C 为半音；收束成 12 格光环 |
-| 03 复合音 + 五度相生律 | 0:48–1:28 | 基音/泛音/分音列 1–16 → 第 3 分音 3:2；12 根光柱围成五度环，缺口约 23.46 音分 |
-| 04 纯律 | 1:28–1:58 | 第 5 分音 5:4；do/mi/sol 光柱 4:5:6；三束光交叠，换调错位（幽灵三角） |
-| 05 半音 · 全音 | 1:58–2:35 | 24 级石阶；自然半音/全音（实线桥）与变化半音/全音（竖向光柱、跨级桥） |
-| 06 等音 | 2:35–2:53 | ♯C/♭D：十二平均律里重合，五度相生律里是两个高度 |
-| 07 收束 | 2:53–3:00 | 三种律制图形同框；片尾卡「下一章 · 记谱法」 |
+| 第一章 音及音高 | 深空冰原 · 荧光绿线稿 | 发光弦驻波、噪声粒子云、光轴列、九层八度塔、钢琴卷帘 |
+| 第二章 音律 | 晴空草原 · 暖金日光 | 12 级光阶、分音列与五度环（23.46 音分缺口）、4:5:6 光三角、24 级石阶 |
+| 第三章 记谱法（规划） | 黄昏海岸 · 落日金橙 | 五道金色波光（五线谱）、潮位尺（变音记号）、潮汐往返（反复记号）、乐谱光板 |
 
-### 声音设计
+## 仓库结构
 
-- 旁白 30 句、实测语音 138.8 s，时间轴由 `build_timeline.py` 回填到 7 个固定窗口。
-- 配乐：BPM 82，Cmaj7–Am7–Fmaj7–G6 循环；木质拨弦琶音 + 暖 pad + 软低音 + 空气噪声床，全部 numpy 合成。
-- 两处干净 A/B 听辨（旁白留白处，伴奏自动让位）：五度相生律 702 音分 vs 平均律 700 音分（83.6 s）；纯律大三度 386 音分 vs 平均律 400 音分（113.2 s）。
-- 提示音与画面同一时刻：02 段七个自然音级、03 段光柱依次升起、04 段 4:5:6 大三和弦、05/06 段落点。
-
-### 多章工程约定
-
-- `tools/chcfg.py` 集中定义各章路径与段落锚点；所有工具默认 `ch01`，加 `--chapter ch02` 指向第二章。
-- `site/ch02/` 复用 `site/vendor/`（three 与后期通道）和 `site/js/util.js`；第二章自带 `stage.js`（暖色后期）与 `objects.js`（天空/太阳/草地/光柱/光阶/石阶等程序化物体）。
-- 4K 逐帧渲染使用 JPEG q98 帧（约 0.14 s/帧，5400 帧约 13 分钟），最终由 H.264 CRF17 编码。
-
-### 重建流程（第二章）
-
-```bash
-python tools/make_audio.py --chapter ch02       # 30 句旁白 → assets/audio/ch02/narration
-python tools/build_timeline.py --chapter ch02   # → site/ch02/data/timeline.json
-python tools/make_mix_ch02.py                   # 配乐+提示音+A/B → build/ch02/mix.wav
-python -m http.server 8123 --bind 127.0.0.1 --directory .   # 另开终端常驻
-python tools/render_frames.py --chapter ch02 --fmt jpg --q 98 --w 3840
-python tools/build_video.py --chapter ch02      # → dist/ch02_180s_2160p30.mp4 + 1080p
-python tools/poster.py --chapter ch02 --w 7680 --h 4320
+```
+.
+├─ README.md · LICENSE · package.json
+├─ CONTRIBUTING.md · CODE_OF_CONDUCT.md · SECURITY.md
+├─ docs/
+│  ├─ ch01/storyboard.md        第一章锁定分镜（逐句旁白 / 时间码 / 画面指令 / 音符数据）
+│  ├─ ch02/storyboard.md        第二章锁定分镜 + 实施记录
+│  └─ ch03/storyboard.md        第三章上下两集分镜（待确认）
+├─ script/
+│  ├─ voice.json                第一章旁白稿（26 句）
+│  └─ ch02/voice.json           第二章旁白稿（30 句）
+├─ site/                        可交互的 Three.js 影片工程
+│  ├─ index.html · css/ · js/   第一章成片（?render=1 进入逐帧导出模式）
+│  ├─ poster.html               第一章 8K 海报
+│  ├─ ch02/                     第二章成片与海报（结构同上，自带暖色舞台）
+│  └─ vendor/                   three@0.169 + examples 后期通道（本地副本）
+└─ tools/                       全流程脚本
+   ├─ chcfg.py                  多章路径 / 段落锚点配置
+   ├─ make_audio.py             edge-tts 逐句合成并测量时长
+   ├─ build_timeline.py         在固定段落窗口内排布旁白，生成 timeline.json
+   ├─ make_mix.py               ch01 混音（旁白 + 合成配乐）
+   ├─ make_mix_ch02.py          ch02 混音（含两处 A/B 听辨）
+   ├─ render_frames.py          Playwright + 逐帧截图（可断点续渲）
+   ├─ build_video.py            ffmpeg 编码（ch01 1080p；ch02 4K 母版 + 1080p）
+   ├─ poster.py                 8K 海报单帧输出
+   └─ shot.py                   单帧抽检
 ```
 
-单帧抽检：`python tools/shot.py "33,75,150" --chapter ch02`；海报预览可加 `--w 1920 --h 1080 --out build/ch02/poster_preview.png`。
+生成物目录（均在 `.gitignore` 中）：`dist/`（成片）、`assets/`（TTS 音频、海报及各尺寸）、`build/`（逐帧缓存、混音 wav、日志）。
 
-### 通用说明
+## 环境要求
 
-- **时间基准**：先声后画。画面全部是 `t` 的纯函数（`window.__seek(t)`），任何一帧可单独重渲；`render_frames.py` 可断点续渲。
-- **中文排版**走 DOM 层，不烘进 WebGL 纹理；三维标注用投影定位的 DOM 标签，8K 下依然锐利。
-- 第一章：`python tools/make_audio.py`（无参数）→ `build_timeline.py` → `make_mix.py` → `render_frames.py` → `build_video.py` → `poster.py`；输出 1080p 成片与 `ch01` 海报。
+- **操作系统**：当前渲染管线在 Windows 10/11 上验证（PowerShell / Git Bash）。macOS 与 Linux 可运行大部分脚本，但需把 `tools/*.py` 中的 `FFMPEG` 指向系统 `ffmpeg`（见下文）。
+- **Python 3.11+**（已在 3.13 验证）：`edge-tts`、`playwright`、`numpy`、`imageio-ffmpeg`
+- **Node.js ≥ 22**（仅用于重新获取 three 依赖；`site/vendor/` 已入库，可直接使用）
+- **Microsoft Edge**：Playwright 以 `channel="msedge"` 启动，无需另外下载 Chromium
+- **GPU**：支持 WebGL2 的显卡（已在 NVIDIA RTX 4060 Laptop，ANGLE D3D11 验证）
+- **网络**：首次构建旁白时需要访问 edge-tts 服务；渲染与后期全部离线
+
+`tools/*.py` 默认调用 `tools/ffmpeg.exe`（被 `.gitignore` 忽略），可用 `imageio-ffmpeg` 自带的二进制填入：
+
+```bash
+python -m pip install edge-tts playwright numpy imageio-ffmpeg
+python -c "import imageio_ffmpeg, shutil; shutil.copy(imageio_ffmpeg.get_ffmpeg_exe(), 'tools/ffmpeg.exe')"
+# macOS / Linux: 把 ffmpeg 可执行文件放到 tools/ffmpeg.exe，或将脚本中 FFMPEG 改为系统路径
+```
+
+## 快速开始
+
+```bash
+git clone https://github.com/MiChuan/MusicTheory.git
+cd MusicTheory
+python -m pip install edge-tts playwright numpy imageio-ffmpeg
+# 可选：重新拉取 three 依赖（site/vendor 已内置）
+npm install
+```
+
+启动本地静态服务并预览（另开一个终端保持运行）：
+
+```bash
+python -m http.server 8123 --bind 127.0.0.1 --directory .
+```
+
+| 页面 | 地址 |
+|---|---|
+| 第一章互动预览 | `http://127.0.0.1:8123/site/index.html` |
+| 第二章互动预览 | `http://127.0.0.1:8123/site/ch02/index.html` |
+
+预览模式：`空格` 播放/暂停，`←` / `→` 快退/快进 5 秒。链接后加 `?render=1` 进入逐帧导出模式（`window.__seek(t)`，供 `render_frames.py` / `shot.py` 使用）；加 `?render=1&w=3840` 以 4K 离屏尺寸渲染。
+
+## 重建与导出
+
+流程固定为「旁白 → 时间轴 → 混音 → 逐帧 → 成片 → 海报」，各步可单独重跑。
+
+### 第一章（1080p）
+
+```bash
+python tools/make_audio.py                      # 26 句旁白 → assets/audio/narration/
+python tools/build_timeline.py                  # → site/data/timeline.json
+python tools/make_mix.py                        # → build/mix.wav
+python tools/render_frames.py                   # 5400 帧 PNG → build/frames/
+python tools/build_video.py                     # → dist/ch01_180s_1080p30.mp4
+python tools/poster.py --w 7680 --h 4320        # → assets/poster/ch01_poster.png
+```
+
+### 第二章（4K 母版 + 1080p 发布版）
+
+```bash
+python tools/make_audio.py --chapter ch02              # 30 句旁白 → assets/audio/ch02/narration/
+python tools/build_timeline.py --chapter ch02          # → site/ch02/data/timeline.json
+python tools/make_mix_ch02.py                          # → build/ch02/mix.wav
+python tools/render_frames.py --chapter ch02 --fmt jpg --q 98 --w 3840   # 5400 帧 → build/ch02/frames/
+python tools/build_video.py --chapter ch02 --preset medium --crf 17      # → dist/ch02_180s_2160p30.mp4 + 1080p
+python tools/poster.py --chapter ch02 --w 7680 --h 4320                  # → assets/poster/ch02_poster.png
+```
+
+- 4K 逐帧使用 JPEG q98（实测 0.14 s/帧，5400 帧约 13 分钟、约 15 GB）；同分辨率 PNG 约 2.1 s/帧。JPEG 源在编码时用 `scale=in_range=full:out_range=tv:out_color_matrix=bt709` 转为 bt709 电视范围 yuv420p，避免全范围输出在部分播放器偏灰。
+- 编码 4K + 1080p 约 9 分钟（libx264 `medium`、CRF 17）。
+- 第三、四章等 4K 章节共用 `chcfg.py` 的配置；第三章建成后命令为 `--chapter ch03a` / `--chapter ch03b`（两集各 5400 帧、各一张 8K 海报）。
+
+### 单帧抽检与海报预览
+
+```bash
+python tools/shot.py "33,75,150" --chapter ch02            # 截 1920×1080 到 build/ch02/shots/
+python tools/shot.py "33" --chapter ch02 --w 3840          # 4K 单帧
+python tools/poster.py --chapter ch02 --w 1920 --h 1080 --out build/ch02/poster_preview.png
+```
+
+## 质量校验
+
+- **逐帧完整性**：`render_frames.py` 会跳过已存在的帧；重渲受影响区段前先删除对应区间文件。导出前可检查帧数是否为 5400 且无空文件。
+- **成片规格**：`ffmpeg -i <mp4>` 核对 180.00 s、分辨率、帧率、`yuv420p(tv, bt709)` 与音频流。
+- **内容验收**：每章分镜末尾的「验收清单」列有时长误差、字幕对齐、乐理数据读数、符号几何与听感示例等人工检查项。
+- **音画对齐**：听辨示例与提示音均以 `timeline.json` 的时间戳排布；混音后用 `ffmpeg -f f32le` 解码检查峰值与区间响度。
+
+本项目暂无自动化单元测试；欢迎补充截图比对或时间轴校验脚本（见 [CONTRIBUTING.md](CONTRIBUTING.md)）。
+
+## 设计文档
+
+- 第一章分镜：[docs/ch01/storyboard.md](docs/ch01/storyboard.md)
+- 第二章分镜与实施记录：[docs/ch02/storyboard.md](docs/ch02/storyboard.md)
+- 第三章分镜（上下两集，待确认）：[docs/ch03/storyboard.md](docs/ch03/storyboard.md)
+
+## 路线图
+
+- [x] 第一章 音及音高 · 180 s · 1080p + 8K 海报
+- [x] 第二章 音律 · 180 s · 4K 母版 + 1080p + 8K 海报 · 两处 A/B 听辨
+- [ ] 第三章 记谱法 · 两集各 180 s · 4K + 两集各一张 8K 海报（分镜待确认）
+- [ ] 第四章及以后（调式总论、五声调式、大小调式、音程、和弦……）
+- [ ] 可选：抽帧比对与时间轴校验自动化
+
+## 贡献
+
+欢迎提 Issue 与 Pull Request。开始之前请阅读：
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) — 开发流程、编码约定与 PR 检查清单
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — 社区行为准则（Contributor Covenant 2.1）
+- [SECURITY.md](SECURITY.md) — 漏洞报告方式与范围
+
+参与贡献即表示同意按本仓库 [LICENSE](LICENSE) 授权。
+
+## 安全
+
+请勿在公开 Issue 中提交漏洞细节，报告方式见 [SECURITY.md](SECURITY.md)。
+
+## 许可证
+
+本仓库采用作者自定义的 **MIT + NO CLAUDE License (MITNC-1.0)**，SPDX 标识符为 `LicenseRef-MITNC-1.0`，见 [LICENSE](LICENSE)。
+
+- 该许可基于 MIT，并附带「NO CLAUDE EXCLUSION」等附加条款，**不是 OSI 认可的标准开源许可**，GitHub 的许可识别不会自动匹配；请在引用时以 `LICENSE` 全文为准。
+- `package.json` 的 `license` 字段写作 `SEE LICENSE IN LICENSE`，指向本文件。
+- 若你希望项目采用 OSI 认可的许可以便更广泛复用，可考虑 Apache-2.0（Google 推荐的开源许可）或 MIT，需由版权人决定并替换 `LICENSE`。
+
+第三方依赖与其许可：three.js（MIT）、Playwright（Apache-2.0）、NumPy（BSD-3-Clause）、imageio-ffmpeg 与 ffmpeg（以各自发行版为准）、edge-tts（以该包元数据为准，并需遵守 Microsoft Edge 在线 TTS 服务条款）。使用本仓库生成的旁白与影片时，请自行遵守相应服务条款。
+
+## 教材引用与免责声明
+
+- 本项目是围绕李重光《音乐理论基础》（人民音乐出版社，ISBN 9787103003466；2022 年第二版 ISBN 9787103063514）制作的**独立学习与教学演示作品**，与作者、人民音乐出版社无任何隶属、合作或授权关系。
+- 教材中的体系、术语、定义与谱例思路来自原书，其著作权归作者与出版社所有。本仓库只包含自行编写的分镜、程序化画面代码、合成音频代码与 TTS 旁白，**不包含教材原文扫描件、原书插图或原谱例图像**。
+- 影片内容为教学演绎，可能存在简化或与某一印次不一致之处；学习与考试请以纸质教材为准。
+- 若版权方认为本项目不妥，请通过仓库 Issue 或 GitHub 联系维护者，我们会及时调整或移除相关内容。
+
+## 致谢
+
+- [Three.js](https://threejs.org/) — WebGL 渲染与后期通道
+- [Playwright](https://playwright.dev/) — 无头浏览器逐帧截图
+- [FFmpeg](https://ffmpeg.org/) — 编码与转码
+- [NumPy](https://numpy.org/) — 合成音频与数值计算
+- [edge-tts](https://github.com/rany2/edge-tts) — 旁白语音合成
+- 李重光《音乐理论基础》——课程内容依据
+
+## English
+
+**MusicTheory** turns chapters of Li Chongguang's _Music Theory Fundamentals_ (People's Music Publishing House, ISBN 9787103003466) into 180-second narrated films and 8K course posters. Every visual is generated in code with Three.js, WebGL shaders, DOM/SVG typography and procedural audio — no external models, textures, HDRI, musical-symbol fonts or audio samples are used. Narration is synthesised with edge-tts; music, cues and A/B tuning comparisons are synthesised with NumPy.
+
+- **Status**: Chapter 1 (Pitch & Notes, 1080p) and Chapter 2 (Temperament, 4K master + 1080p) are delivered; Chapter 3 (Notation, two 180 s episodes) has a locked storyboard awaiting review. Rendered media are intentionally gitignored — rebuild them locally with the scripts in `tools/`.
+- **Tech stack**: Three.js r169 (vendored), plain HTML/CSS/JS, Python 3.11+, Playwright + Edge (headless), FFmpeg, NumPy, edge-tts.
+- **Quick start**: install Python dependencies, place a bundled ffmpeg at `tools/ffmpeg.exe` (see 环境要求), serve the repository root on port 8123, then run the pipeline for a chapter (`--chapter ch02`, etc.).
+- **Docs**: see `docs/ch01`–`docs/ch03` for shot-by-shot storyboards, data tables and acceptance checklists.
+- **Contributing / Conduct / Security / License**: see [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SECURITY.md](SECURITY.md) and [LICENSE](LICENSE) (custom MITNC-1.0 licence, not OSI-approved).
+- **Textbook notice**: an independent educational project, not affiliated with or endorsed by the author or the publisher. Textbook terminology and structure are credited to the original work; no scanned pages or original figures are redistributed.
