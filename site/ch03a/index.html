@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>第三章 记谱法（上集）· 李重光《音乐理论基础（第二版）》</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "../vendor/three/three.module.min.js",
+    "three/addons/": "../vendor/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="frame">
+  <canvas id="gl" width="1920" height="1080"></canvas>
+
+  <div id="ui">
+    <div id="scrim"></div>
+
+    <svg id="birds" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+
+    <div id="hud">
+      <div class="hud-l"><span class="dot"></span>李重光《音乐理论基础（第二版）》<span class="sep">/</span>第三章 记谱法 · 上集</div>
+      <div class="hud-r">EP.03A</div>
+    </div>
+
+    <svg id="board" viewBox="0 0 1920 1080" width="1920" height="1080">
+      <g id="scenes"></g>
+    </svg>
+
+    <div id="labels"></div>
+
+    <div id="cards">
+      <div class="card" id="c-def">
+        <div class="k">第一节 · 定义</div>
+        <div class="hd">记谱法</div>
+        <div class="tx">用<b>书面形式</b>把音乐记录下来的方法</div>
+      </div>
+
+      <div class="card" id="c-symbol">
+        <div class="k">两类符号</div>
+        <div class="hd">音符 · 休止符</div>
+        <div class="tx"><b>音符</b>：记录音的长短<br><b>休止符</b>：记录音的间断</div>
+      </div>
+
+      <div class="card" id="c-shape">
+        <div class="k">只管长短</div>
+        <div class="hd">形状 ≠ 音高</div>
+        <div class="tx">音高由符头在五线谱上的<b>位置</b>决定<br><span class="dim">符号形状只表长短</span></div>
+      </div>
+
+      <div class="card" id="c-ladder">
+        <div class="k">时值关系</div>
+        <div class="hd">2 : 1</div>
+        <div class="tx">相邻两级，下一级总是上一级的一半<br><span class="dim">每一级 ÷ 2 · 七级 · 符尾 0–4</span></div>
+      </div>
+
+      <div class="card" id="c-eq">
+        <div class="k">换算</div>
+        <div class="hd">全 = 2 × 二分</div>
+        <div class="tx">较大的音符 = 最近的较小音符 × 2<br><span class="dim">休止符同理</span></div>
+      </div>
+
+      <div class="card" id="c-staff">
+        <div class="k">第二节 · 五线谱</div>
+        <div class="hd">五线 · 四间</div>
+        <div class="tx">五条平行横线，自下而上为第一线至第五线<br><span class="dim">线之间为间，共四个间</span></div>
+      </div>
+
+      <div class="card" id="c-ledger">
+        <div class="k">加线 · 加间</div>
+        <div class="hd">上加 / 下加</div>
+        <div class="tx">五线之外加短线，叫上加线、下加线<br><span class="dim">加线与五线之间，叫上加间、下加间</span></div>
+      </div>
+
+      <div class="card" id="c-pos">
+        <div class="k">符头位置</div>
+        <div class="hd">线上 / 间内</div>
+        <div class="tx">压在线上：线穿过符头中心<br>落在间内：符头夹在两线之间</div>
+      </div>
+
+      <div class="card" id="c-cd">
+        <div class="k">音高的坐标系</div>
+        <div class="hd">先定线 · 再认音</div>
+        <div class="tx">谱号定出基准线，位置才读得出音名</div>
+      </div>
+
+      <div class="card" id="c-anatomy">
+        <div class="k">第三节 · 写法</div>
+        <div class="hd sm">符头 · 符干 · 符尾</div>
+        <div class="tx">空心或实心椭圆 ＋ 垂直短线 ＋ 旗状标记</div>
+      </div>
+
+      <div class="card" id="c-flag">
+        <div class="k">符尾与附点</div>
+        <div class="hd">右 · 间内</div>
+        <div class="tx">符尾永远在符干<b>右边</b>，弯向符头<br>附点写在符头右边的<b>间内</b>，不压线</div>
+      </div>
+
+      <div class="card" id="c-stem">
+        <div class="k">符干方向</div>
+        <div class="hd">以第三线为界</div>
+        <div class="tx">三线以上 → 朝下，写左边<br>三线以下 → 朝上，写右边<br><span class="dim">恰在三线上 → 上下均可</span></div>
+      </div>
+
+      <div class="card" id="c-rest">
+        <div class="k">休止符写法</div>
+        <div class="hd">靠近第三线</div>
+        <div class="tx">单符干记谱中，休止符永远写在靠近三线处</div>
+      </div>
+
+      <div class="card" id="c-voice">
+        <div class="k">多声部</div>
+        <div class="hd">上朝上 · 下朝下</div>
+        <div class="tx">双符干记谱：高声部符干朝上，低声部朝下</div>
+      </div>
+
+      <div class="card" id="c-clef">
+        <div class="k">第四节 · 谱号</div>
+        <div class="hd">先有谱号</div>
+        <div class="tx">谱号确定五线谱上各线、各间的音名</div>
+      </div>
+
+      <div class="card" id="c-g">
+        <div class="k">G 谱号 · 高音谱号</div>
+        <div class="hd">二线 = g¹</div>
+        <div class="tx">盘在第二线上，第二线是小字一组的 g</div>
+      </div>
+
+      <div class="card" id="c-f">
+        <div class="k">F 谱号 · 低音谱号</div>
+        <div class="hd">四线 = f</div>
+        <div class="tx">起笔圆点落在第四线，第四线是小字组的 f</div>
+      </div>
+
+      <div class="card" id="c-c">
+        <div class="k">C 谱号</div>
+        <div class="hd">三线 / 四线</div>
+        <div class="tx">三线 = c¹：<b>中音谱号</b><br>四线 = c¹：<b>次中音谱号</b></div>
+      </div>
+
+      <div class="card" id="c-same">
+        <div class="k">同一条线</div>
+        <div class="hd">四种读法</div>
+        <div class="tx">二线 → g¹ / 大字组 B / 小字组 a / 小字组 f<br><span class="dim">换谱号，同一个位置音高完全不同</span></div>
+      </div>
+
+      <div class="bigcap" id="b-02">
+        <div class="k">第一节</div>
+        <div class="hd">音符与休止符</div>
+        <div class="tx">只记长短 · 2 : 1 的七级时值</div>
+      </div>
+
+      <div class="bigcap" id="b-03">
+        <div class="k">第二节</div>
+        <div class="hd">五线谱</div>
+        <div class="tx">五线四间 · 加线加间 · 音高的坐标系</div>
+      </div>
+
+      <div class="bigcap" id="b-04">
+        <div class="k">第三节</div>
+        <div class="hd">音符与休止符的写法</div>
+        <div class="tx">符头 · 符干 · 符尾 · 方向 · 位置</div>
+      </div>
+
+      <div class="bigcap" id="b-05">
+        <div class="k">第四节</div>
+        <div class="hd">谱号</div>
+        <div class="tx">G / F / C · 四个基准</div>
+      </div>
+    </div>
+
+    <div id="title">
+      <div class="t-kicker">CHAPTER 03 · 上集</div>
+      <div class="t-main">记谱法</div>
+      <div class="t-line"></div>
+      <div class="t-sub">第 1–4 节 · 音符与休止符 · 五线谱 · 写法 · 谱号</div>
+      <div class="t-src">李重光《音乐理论基础（第二版）》· 人民音乐出版社</div>
+    </div>
+
+    <div id="endcard">
+      <div class="e-kicker">NEXT · 下集</div>
+      <div class="e-main">记谱法（二）</div>
+      <div class="e-sub">增长音值的补充记号 · 变音记号 · 省略记号 · 演奏法的记号</div>
+    </div>
+
+    <div id="sub"><span class="bar"></span><span id="subTxt"></span></div>
+    <div id="tc">00:00 / 03:00</div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

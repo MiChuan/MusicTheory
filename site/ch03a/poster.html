@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>第三章 记谱法（上集）· 课程海报</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/poster.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "../vendor/three/three.module.min.js",
+    "three/addons/": "../vendor/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="frame">
+  <canvas id="gl" width="1920" height="1080"></canvas>
+  <div id="ui">
+    <div id="pscrim"></div>
+
+    <div id="phud">
+      <span class="dot"></span>李重光《音乐理论基础（第二版）》<span class="sep">/</span>第三章 记谱法 · 上集
+      <span class="r">EP.03A · 180s</span>
+    </div>
+
+    <div id="ptitle">
+      <div class="pk">CHAPTER 03 · 上集</div>
+      <div class="pm">记谱法</div>
+      <div class="prule"></div>
+      <div class="ps">音符与休止符 · 五线谱 · 写法 · 谱号</div>
+      <div class="pd">第 1–4 节 —— 声音消失以后，乐谱把它留下</div>
+    </div>
+
+    <div id="pdata">
+      <div class="row"><b>2 : 1</b><span>相邻两级时值<br>下一级减半</span></div>
+      <div class="row"><b>7 级</b><span>全音符 → 六十四分<br>符尾 0–4 条</span></div>
+      <div class="row"><b>5 线 4 间</b><span>五线谱<br>另加上加线 / 下加线</span></div>
+      <div class="row"><b>4 谱号</b><span>G 高音 · F 低音<br>C 中音 · C 次中音</span></div>
+      <div class="row"><b>g¹</b><span>高音谱号 第二线<br>小字一组 g</span></div>
+      <div class="row"><b>c¹</b><span>中音谱号 第三线<br>C 谱号基准</span></div>
+    </div>
+
+    <svg id="pboard" viewBox="0 0 1920 1080" width="1920" height="1080">
+      <g id="art"></g>
+    </svg>
+
+    <div id="labels"></div>
+    <div id="pfoot">第一章 音及音高　→　第二章 音律　→　第三章 记谱法　→　第四章 调式总论<span class="r">记法标准 · 中国音乐家协会通行规范</span></div>
+  </div>
+</div>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var w = parseInt(q.get('w') || '7680', 10);
+    var h = parseInt(q.get('h') || '4320', 10);
+    var k = w / 1920;
+    var c = document.getElementById('gl');
+    c.width = w; c.height = h;
+    c.style.width = '1920px'; c.style.height = '1080px';
+    document.documentElement.style.width = w + 'px';
+    document.documentElement.style.height = h + 'px';
+    document.body.style.width = w + 'px';
+    document.body.style.height = h + 'px';
+    var f = document.getElementById('frame');
+    f.style.left = '0'; f.style.top = '0';
+    f.style.transformOrigin = '0 0';
+    f.style.transform = 'scale(' + k + ')';
+  })();
+</script>
+<script type="module" src="js/poster.js"></script>
+</body>
+</html>

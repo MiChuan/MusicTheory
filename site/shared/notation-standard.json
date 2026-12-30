@@ -1,0 +1,78 @@
+{
+  "version": "1.0",
+  "effectiveFrom": "ch03",
+  "source": {
+    "book": "李重光《音乐理论基础（第二版）》，人民音乐出版社，2022-10，ISBN 978-7-103-06351-4",
+    "notation": "中国音乐家协会（音乐考级基本乐理）通行规范"
+  },
+  "tokens": {
+    "amber": "#ffb45c",
+    "warm": "#fff1d6",
+    "pool": "rgba(10,26,32,0.72)",
+    "ink": "#fff4e2",
+    "ok": "#8ff0b4",
+    "bad": "#ff6f4e",
+    "staff": "rgba(255,205,140,0.78)",
+    "gap": 46
+  },
+  "octaves": [
+    { "name": "大字二组", "letter": "upperC", "sub": 2, "sup": 0, "example": "C₂" },
+    { "name": "大字一组", "letter": "upperC", "sub": 1, "sup": 0, "example": "C₁" },
+    { "name": "大字组", "letter": "upper", "sub": 0, "sup": 0, "example": "C" },
+    { "name": "小字组", "letter": "lower", "sub": 0, "sup": 0, "example": "c" },
+    { "name": "小字一组", "letter": "lower", "sub": 0, "sup": 1, "example": "c¹" },
+    { "name": "小字二组", "letter": "lower", "sub": 0, "sup": 2, "example": "c²" },
+    { "name": "小字三组", "letter": "lower", "sub": 0, "sup": 3, "example": "c³" },
+    { "name": "小字四组", "letter": "lower", "sub": 0, "sup": 4, "example": "c⁴" },
+    { "name": "小字五组", "letter": "lower", "sub": 0, "sup": 5, "example": "c⁵" }
+  ],
+  "accidentals": [
+    { "id": "sharp", "sym": "♯", "name": "升记号", "effect": "+1", "semitones": 1, "spoken": "升", "screen": "♯" },
+    { "id": "flat", "sym": "♭", "name": "降记号", "effect": "-1", "semitones": -1, "spoken": "降", "screen": "♭" },
+    { "id": "dsharp", "sym": "×", "name": "重升记号", "effect": "+2", "semitones": 2, "spoken": "重升", "screen": "×" },
+    { "id": "dflat", "sym": "♭♭", "name": "重降记号", "effect": "-2", "semitones": -2, "spoken": "重降", "screen": "♭♭" },
+    { "id": "natural", "sym": "♮", "name": "还原记号", "effect": "0", "semitones": 0, "spoken": "还原", "screen": "♮" }
+  ],
+  "durations": [
+    { "id": "w", "name": "全音符", "beats": 4, "tails": 0, "head": "hollow", "rest": "全休止符" },
+    { "id": "h", "name": "二分音符", "beats": 2, "tails": 0, "head": "hollow", "rest": "二分休止符" },
+    { "id": "q", "name": "四分音符", "beats": 1, "tails": 0, "head": "solid", "rest": "四分休止符" },
+    { "id": "8", "name": "八分音符", "beats": 0.5, "tails": 1, "head": "solid", "rest": "八分休止符" },
+    { "id": "16", "name": "十六分音符", "beats": 0.25, "tails": 2, "head": "solid", "rest": "十六分休止符" },
+    { "id": "32", "name": "三十二分音符", "beats": 0.125, "tails": 3, "head": "solid", "rest": "三十二分休止符" },
+    { "id": "64", "name": "六十四分音符", "beats": 0.0625, "tails": 4, "head": "solid", "rest": "六十四分休止符" }
+  ],
+  "clefs": [
+    { "id": "G", "kind": "G", "name": "G 谱号", "alias": "高音谱号", "line": 2, "pitch": "g¹", "lines": ["e¹", "g¹", "b¹", "d²", "f²"], "spaces": ["f¹", "a¹", "c²", "e²"] },
+    { "id": "F", "kind": "F", "name": "F 谱号", "alias": "低音谱号", "line": 4, "pitch": "f", "lines": ["G", "B", "d", "f", "a"], "spaces": ["A", "c", "e", "g"] },
+    { "id": "C3", "kind": "C", "name": "C 谱号", "alias": "中音谱号", "line": 3, "pitch": "c¹", "lines": ["f", "a", "c¹", "e¹", "g¹"], "spaces": ["g", "b", "d¹", "f¹"] },
+    { "id": "C4", "kind": "C", "name": "C 谱号", "alias": "次中音谱号", "line": 4, "pitch": "c¹", "lines": ["d", "f", "a", "c¹", "e¹"], "spaces": ["e", "g", "b", "d¹"] }
+  ],
+  "abbr": [
+    { "id": "8va", "name": "移高八度记号", "screen": "8va", "scope": "虚线范围内移高八度", "above": true },
+    { "id": "8vb", "name": "移低八度记号", "screen": "8vb", "scope": "虚线范围内移低八度", "above": false },
+    { "id": "rep8", "name": "重复八度记号", "screen": "8", "scope": "该音高八度（上）或低八度（下）重复", "above": true },
+    { "id": "multirest", "name": "长休止记号", "screen": "𝄺", "scope": "第三线粗横块 + 小节数", "above": true },
+    { "id": "tremolo", "name": "震音记号", "screen": "///", "scope": "快速均匀重复或交替，斜线数 = 符尾数", "above": false },
+    { "id": "repeat", "name": "反复记号", "screen": "‖: :‖", "scope": "记号以内整段反复", "above": false }
+  ],
+  "articulations": [
+    { "id": "slur", "name": "连音奏法", "mark": "弧线", "count": 1, "meaning": "线内各音连贯" },
+    { "id": "staccato", "name": "断音奏法", "mark": "圆点", "count": 3, "meaning": "短促、断开" },
+    { "id": "staccatissimo", "name": "断音奏法", "mark": "倒三角", "count": 3, "meaning": "更短促" },
+    { "id": "portato", "name": "断音奏法", "mark": "圆点 + 弧线", "count": 3, "meaning": "半连音，稍分开" },
+    { "id": "tenuto", "name": "保持音奏法", "mark": "短横", "count": 2, "meaning": "稍强奏，充分保持时值" },
+    { "id": "tenuto-dot", "name": "保持音奏法", "mark": "短横 + 圆点", "count": 2, "meaning": "稍强奏，各音稍分离" },
+    { "id": "gliss", "name": "滑音奏法", "mark": "曲线或箭头", "count": 1, "meaning": "由一音滑向另一音" },
+    { "id": "arpeggio", "name": "琶音奏法", "mark": "垂直曲线", "count": 1, "meaning": "和弦各音由下而上快速弹出" }
+  ],
+  "tts": {
+    "♯": "升", "♭": "降", "×": "重升", "♭♭": "重降", "♮": "还原",
+    "8va": "移高八度", "8vb": "移低八度", "2:1": "二比一"
+  },
+  "audio": {
+    "bpm": 72,
+    "standardPitch": 440,
+    "middleC": 261.63
+  }
+}

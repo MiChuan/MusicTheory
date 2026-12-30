@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>第三章 记谱法（下集）· 李重光《音乐理论基础（第二版）》</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "../vendor/three/three.module.min.js",
+    "three/addons/": "../vendor/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="frame">
+  <canvas id="gl" width="1920" height="1080"></canvas>
+
+  <div id="ui">
+    <div id="scrim"></div>
+
+    <svg id="birds" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+
+    <div id="hud">
+      <div class="hud-l"><span class="dot"></span>李重光《音乐理论基础（第二版）》<span class="sep">/</span>第三章 记谱法 · 下集</div>
+      <div class="hud-r">EP.03B</div>
+    </div>
+
+    <svg id="board" viewBox="0 0 1920 1080" width="1920" height="1080">
+      <g id="scenes"></g>
+    </svg>
+
+    <div id="labels"></div>
+
+    <div id="cards">
+      <div class="card" id="c-plus">
+        <div class="k">第五节 · 三种记号</div>
+        <div class="hd sm">增长音值的补充记号</div>
+        <div class="tx"><b>附点</b> · <b>延音线</b> · <b>延长记号</b></div>
+      </div>
+
+      <div class="card" id="c-dot">
+        <div class="k">附点</div>
+        <div class="hd">+ 1/2</div>
+        <div class="tx">带一个附点，增长原时值的二分之一<br><span class="dim">写在符头右边的小圆点</span></div>
+      </div>
+
+      <div class="card" id="c-ddot">
+        <div class="k">双附点</div>
+        <div class="hd">+ 3/4</div>
+        <div class="tx">增长原时值的四分之三<br><span class="dim">附点也适用于休止符</span></div>
+      </div>
+
+      <div class="card" id="c-tie">
+        <div class="k">延音线</div>
+        <div class="hd">同音高 · 相加</div>
+        <div class="tx">连音高相同的音，唱成一个音，时值等于总和</div>
+      </div>
+
+      <div class="card" id="c-tie2">
+        <div class="k">单声部写法</div>
+        <div class="hd">符干反侧</div>
+        <div class="tx">符干朝上 → 弧线在下<br>符干朝下 → 弧线在上</div>
+      </div>
+
+      <div class="card" id="c-fermata">
+        <div class="k">延长记号</div>
+        <div class="hd">半圆 + 点</div>
+        <div class="tx">按风格或演奏意图，<b>自由延长</b>时值</div>
+      </div>
+
+      <div class="card" id="c-acc">
+        <div class="k">第六节 · 五种</div>
+        <div class="hd">变音记号</div>
+        <div class="tx">用来升高或降低基本音级的记号<br><span class="dim">♯ · ♭ · × · ♭♭ · ♮</span></div>
+      </div>
+
+      <div class="card" id="c-acc2">
+        <div class="k">升 · 降</div>
+        <div class="hd">± 半音</div>
+        <div class="tx">♯ 升高半音（升号）<br>♭ 降低半音（降号）</div>
+      </div>
+
+      <div class="card" id="c-acc3">
+        <div class="k">重升 · 重降</div>
+        <div class="hd">± 全音</div>
+        <div class="tx">× 升高两个半音（重升）<br>♭♭ 降低两个半音（重降）</div>
+      </div>
+
+      <div class="card" id="c-nat">
+        <div class="k">还原记号</div>
+        <div class="hd">♮ 回到本音</div>
+        <div class="tx">把已经升高或降低的音还原</div>
+      </div>
+
+      <div class="card" id="c-key">
+        <div class="k">调号</div>
+        <div class="hd">谱号之后</div>
+        <div class="tx">写在谱号后面的变音记号<br>对后面的同名音都有效</div>
+      </div>
+
+      <div class="card" id="c-accid">
+        <div class="k">临时变音记号</div>
+        <div class="hd">本小节 · 同高度</div>
+        <div class="tx">只在本小节内、同高度的音有效<br><span class="dim">越过小节线复位；延音线跨小节例外</span></div>
+      </div>
+
+      <div class="card" id="c-abbr">
+        <div class="k">第七节 · 五类</div>
+        <div class="hd sm">省略记号</div>
+        <div class="tx">八度 · 重复八度<br>长休止 · 震音 · 反复</div>
+      </div>
+
+      <div class="card" id="c-8va">
+        <div class="k">移高 / 移低八度</div>
+        <div class="hd">8 + 虚线</div>
+        <div class="tx">记在上方：移高八度<br>记在下方：移低八度<br><span class="dim">虚线范围内全部有效</span></div>
+      </div>
+
+      <div class="card" id="c-rep8">
+        <div class="k">重复八度</div>
+        <div class="hd">单个 8</div>
+        <div class="tx">上方：高八度重复<br>下方：低八度重复</div>
+      </div>
+
+      <div class="card" id="c-rest">
+        <div class="k">长休止</div>
+        <div class="hd">第三线 · 小节数</div>
+        <div class="tx">第三线上一个粗横块，上面的数字是休止的小节数</div>
+      </div>
+
+      <div class="card" id="c-trem">
+        <div class="k">震音</div>
+        <div class="hd">斜线 = 符尾数</div>
+        <div class="tx">一音或和弦、两音或和弦快速均匀重复或交替</div>
+      </div>
+
+      <div class="card" id="c-repeat">
+        <div class="k">反复</div>
+        <div class="hd">三种写法</div>
+        <div class="tx">音型斜线 · 小节点加斜线 · <span class="dim">‖: :‖</span> 整段反复</div>
+      </div>
+
+      <div class="card" id="c-play">
+        <div class="k">第八节 · 五类</div>
+        <div class="hd sm">演奏法的记号</div>
+        <div class="tx">连音 · 断音 · 保持音<br>滑音 · 琶音</div>
+      </div>
+
+      <div class="card" id="c-slur">
+        <div class="k">连音 · 断音</div>
+        <div class="hd">连贯 / 短促</div>
+        <div class="tx">连音线：线内不同音高奏得连贯<br>断音：音与音断开、短促</div>
+      </div>
+
+      <div class="card" id="c-stac">
+        <div class="k">断音三种</div>
+        <div class="hd">· ▼ ⌒</div>
+        <div class="tx">圆点：短促<br>倒三角：更短<br>圆点 + 弧线：半连，稍分开</div>
+      </div>
+
+      <div class="card" id="c-ten">
+        <div class="k">保持音两种</div>
+        <div class="hd sm">短横 / 短横 + 点</div>
+        <div class="tx">短横：稍强奏，充分保持时值<br>短横 + 点：各音稍分离</div>
+      </div>
+
+      <div class="card" id="c-arp">
+        <div class="k">琶音 · 滑音</div>
+        <div class="hd">由下而上</div>
+        <div class="tx">琶音：垂直曲线，和弦各音由下而上快速弹出<br>滑音：曲线或箭头，由一音滑向另一音</div>
+      </div>
+
+      <div class="bigcap" id="b-05">
+        <div class="k">第五节</div>
+        <div class="hd">增长音值的补充记号</div>
+        <div class="tx">附点 · 延音线 · 延长记号</div>
+      </div>
+
+      <div class="bigcap" id="b-06">
+        <div class="k">第六节</div>
+        <div class="hd">变音记号</div>
+        <div class="tx">♯ ♭ × ♭♭ ♮ · 调号与临时记号</div>
+      </div>
+
+      <div class="bigcap" id="b-07">
+        <div class="k">第七节</div>
+        <div class="hd">省略记号</div>
+        <div class="tx">八度 · 重复八度<br>长休止 · 震音 · 反复</div>
+      </div>
+
+      <div class="bigcap" id="b-08">
+        <div class="k">第八节</div>
+        <div class="hd">演奏法的记号</div>
+        <div class="tx">连音 · 断音 · 保持音 · 滑音 · 琶音</div>
+      </div>
+    </div>
+
+    <div id="title">
+      <div class="t-kicker">CHAPTER 03 · 下集</div>
+      <div class="t-main">记谱法</div>
+      <div class="t-line"></div>
+      <div class="t-sub">第 5–8 节 · 增长音值 · 变音 · 省略 · 演奏法</div>
+      <div class="t-src">李重光《音乐理论基础（第二版）》· 人民音乐出版社</div>
+    </div>
+
+    <div id="endcard">
+      <div class="e-kicker">NEXT · CHAPTER 04</div>
+      <div class="e-main">调式总论</div>
+      <div class="e-sub">调式 · 音阶 · 调 · 调性</div>
+    </div>
+
+    <div id="sub"><span class="bar"></span><span id="subTxt"></span></div>
+    <div id="tc">00:00 / 03:00</div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
