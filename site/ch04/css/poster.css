@@ -1,0 +1,47 @@
+:root {
+  --amber: #ffcf8a;
+  --warm: #fff3dd;
+  --blue: #9fe6ff;
+  --violet: #b79bff;
+  --dim: rgba(255, 236, 208, 0.80);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; background: #04070f; overflow: hidden; font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Source Han Sans CN', sans-serif; -webkit-font-smoothing: antialiased; user-select: none; }
+#frame { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: #04070f; }
+#gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+#ui { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+
+#pscrim {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(96deg, rgba(3, 6, 16, 0.92) 0%, rgba(3, 6, 16, 0.78) 28%, rgba(3, 6, 16, 0.34) 46%, rgba(3, 6, 16, 0.0) 60%),
+    linear-gradient(0deg, rgba(3, 5, 14, 0.88) 0%, rgba(3, 5, 14, 0.38) 26%, rgba(3, 5, 14, 0.0) 44%),
+    linear-gradient(180deg, rgba(3, 6, 16, 0.50) 0%, rgba(3, 6, 16, 0.0) 14%);
+}
+
+#phud { position: absolute; left: 60px; right: 60px; top: 40px; font-size: 23px; letter-spacing: 3px; color: rgba(255, 246, 232, 0.94); font-weight: 300; text-shadow: 0 2px 14px rgba(2, 5, 16, 0.9); }
+#phud .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 16px var(--amber); margin-right: 16px; vertical-align: middle; }
+#phud .sep { margin: 0 14px; opacity: 0.45; }
+#phud .r { float: right; font-family: Consolas, 'JetBrains Mono', monospace; color: rgba(255, 214, 158, 0.95); letter-spacing: 4px; }
+
+#ptitle { position: absolute; left: 96px; top: 112px; width: 840px; }
+.pk { font-size: 26px; letter-spacing: 11px; color: #ffe0b4; margin-bottom: 10px; text-shadow: 0 2px 12px rgba(2, 5, 16, 0.9); }
+.pm { font-size: 164px; font-weight: 600; letter-spacing: 22px; color: #fff4e2; line-height: 1.05; text-shadow: 0 6px 40px rgba(2, 5, 16, 0.82), 0 0 90px rgba(255, 180, 92, 0.22); }
+.prule { width: 420px; height: 2px; margin: 14px 0 12px; background: linear-gradient(90deg, rgba(255, 207, 138, 0.95), rgba(255, 207, 138, 0)); }
+.ps { font-size: 31px; letter-spacing: 3px; color: rgba(255, 240, 222, 0.96); font-weight: 400; text-shadow: 0 2px 14px rgba(2, 5, 16, 0.9); }
+.pd { font-size: 23px; letter-spacing: 2px; color: rgba(255, 226, 192, 0.84); margin-top: 8px; text-shadow: 0 2px 12px rgba(2, 5, 16, 0.9); }
+
+#pdata { position: absolute; right: 62px; top: 96px; width: 790px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+#pdata .row { display: flex; align-items: baseline; gap: 10px; padding: 14px 14px 15px; background: rgba(7, 14, 36, 0.74); border-left: 2px solid rgba(255, 207, 138, 0.8); }
+#pdata .row b { font-size: 34px; color: #ffd9a3; font-weight: 500; white-space: nowrap; letter-spacing: 1px; }
+#pdata .row span { font-size: 20px; white-space: nowrap; color: var(--dim); letter-spacing: 1px; line-height: 1.34; }
+#pdata .rm { font-family: 'Times New Roman', Georgia, 'Songti SC', serif; }
+
+#pboard { position: absolute; left: 0; top: 0; }
+#labels { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+#pboard text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; }
+#pboard text.rm { font-family: 'Times New Roman', Georgia, 'Songti SC', serif; }
+.pl { position: absolute; white-space: nowrap; text-align: center; }
+.pl b { display: block; font-weight: 400; font-size: 27px; letter-spacing: 1px; color: #fff4e2; text-shadow: 0 2px 12px rgba(2, 5, 16, 0.95); }
+#pfoot { position: absolute; left: 96px; right: 70px; bottom: 22px; font-size: 21px; letter-spacing: 3px; color: rgba(255, 230, 200, 0.72); }
+#pfoot .r { float: right; font-family: Consolas, monospace; letter-spacing: 2px; }

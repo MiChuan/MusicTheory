@@ -47,8 +47,28 @@ export const STD = {
     F: { name: 'F 谱号', alias: '低音谱号', line: 4 },
     C3: { name: 'C 谱号', alias: '中音谱号', line: 3 },
     C4: { name: 'C 谱号', alias: '次中音谱号', line: 4 }
-  }
+  },
+  degrees: [
+    { n: 1, roman: 'Ⅰ', name: '主音', stable: true, primary: true },
+    { n: 2, roman: 'Ⅱ', name: '上主音', stable: false, primary: false },
+    { n: 3, roman: 'Ⅲ', name: '中音', stable: true, primary: false },
+    { n: 4, roman: 'Ⅳ', name: '下属音', stable: false, primary: true },
+    { n: 5, roman: 'Ⅴ', name: '属音', stable: true, primary: true },
+    { n: 6, roman: 'Ⅵ', name: '下中音', stable: false, primary: false },
+    { n: 7, roman: 'Ⅶ', name: '导音', stable: false, primary: false }
+  ]
 };
+
+// 调式音级（第四章起）：1..7 -> { roman, name, stable, primary }
+export function degree(n) {
+  const d = STD.degrees.find((x) => x.n === n);
+  if (!d) throw new Error('bad degree: ' + n);
+  return d;
+}
+export function degreeLabel(n, withName = true) {
+  const d = degree(n);
+  return withName ? d.roman + ' 级 · ' + d.name : d.roman;
+}
 
 const SUP = ['', '¹', '²', '³', '⁴', '⁵'];
 const SUB = ['', '₁', '₂'];

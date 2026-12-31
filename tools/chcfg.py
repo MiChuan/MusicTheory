@@ -113,6 +113,32 @@ CHAPTERS = {
         ],
         "lead_in": {"01": 1.0, "02": 0.8, "03": 0.8, "04": 0.8, "05": 0.8, "06": 0.8},
     },
+    "ch04": {
+        "voice_json": "script/ch04/voice.json",
+        "audio_dir": "assets/audio/ch04/narration",
+        "voice_out": "site/ch04/data/voice.json",
+        "timeline_out": "site/ch04/data/timeline.json",
+        "build": "build/ch04",
+        "mix": "build/ch04/mix.wav",
+        "frames": "build/ch04/frames",
+        "url": "http://127.0.0.1:8123/site/ch04/index.html",
+        "poster_url": "http://127.0.0.1:8123/site/ch04/poster.html",
+        "poster_out": "assets/poster/ch04_poster.png",
+        "out": "dist/ch04_180s_2160p30.mp4",
+        "out_1080": "dist/ch04_180s_1080p30.mp4",
+        "out_w": 3840,
+        "out_h": 2160,
+        "full": True,
+        "segments": [
+            ("01", 0.0, 11.0),
+            ("02", 11.0, 57.0),
+            ("03", 57.0, 115.0),
+            ("04", 115.0, 134.0),
+            ("05", 134.0, 165.0),
+            ("06", 165.0, 180.0),
+        ],
+        "lead_in": {"01": 1.0, "02": 0.8, "03": 0.8, "04": 0.8, "05": 0.8, "06": 0.8},
+    },
 }
 
 

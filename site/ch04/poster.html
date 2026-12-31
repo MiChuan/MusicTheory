@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>第四章 调式总论 · 课程海报</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/poster.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "../vendor/three/three.module.min.js",
+    "three/addons/": "../vendor/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="frame">
+  <canvas id="gl" width="1920" height="1080"></canvas>
+  <div id="ui">
+    <div id="pscrim"></div>
+
+    <div id="phud">
+      <span class="dot"></span>李重光《音乐理论基础（第二版）》<span class="sep">/</span>第四章 调式总论
+      <span class="r">EP.04 · 180s</span>
+    </div>
+
+    <div id="ptitle">
+      <div class="pk">CHAPTER 04</div>
+      <div class="pm">调式总论</div>
+      <div class="prule"></div>
+      <div class="ps">调式 · 音阶 · 调 · 调性</div>
+      <div class="pd">第 1–4 节 —— 一群音，为什么围着一颗主音</div>
+    </div>
+
+    <div id="pdata">
+      <div class="row"><b class="rm">Ⅰ – Ⅶ</b><span>七个调式音级</span></div>
+      <div class="row"><b class="rm">Ⅰ Ⅲ Ⅴ</b><span>稳定音级 · 主音最稳</span></div>
+      <div class="row"><b class="rm">Ⅰ Ⅳ Ⅴ</b><span>正音级 · 调式的支柱</span></div>
+      <div class="row"><b class="rm" style="font-size:34px">Ⅳ 正而不稳</b><span class="rm" style="font-size:23px;color:#ffe9cf">Ⅲ 稳而副</span></div>
+      <div class="row"><b style="font-size:32px">C 大调 · a 小调</b><span>调名 = 主音 + 调式</span></div>
+      <div class="row"><b>4 个词</b><span>调式 · 音阶 · 调 · 调性</span></div>
+    </div>
+
+    <svg id="pboard" viewBox="0 0 1920 1080" width="1920" height="1080">
+      <defs>
+        <radialGradient id="gA" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff2d6" stop-opacity="1"/>
+          <stop offset="22%" stop-color="#ffcf8a" stop-opacity="0.85"/>
+          <stop offset="55%" stop-color="#ffb45c" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="#ff9a3c" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="gB" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#eafaff" stop-opacity="1"/>
+          <stop offset="24%" stop-color="#9fe6ff" stop-opacity="0.8"/>
+          <stop offset="58%" stop-color="#5cc0ff" stop-opacity="0.24"/>
+          <stop offset="100%" stop-color="#3a8cff" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="gW" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+          <stop offset="26%" stop-color="#e8f0ff" stop-opacity="0.7"/>
+          <stop offset="60%" stop-color="#9db8f0" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#6f8cd8" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g id="art"></g>
+    </svg>
+
+    <div id="labels"></div>
+    <div id="pfoot">第一章 音及音高　→　第二章 音律　→　第三章 记谱法　→　第四章 调式总论　→　第五章 五声音阶调式<span class="r">记法标准 · 中国音乐家协会通行规范</span></div>
+  </div>
+</div>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var w = parseInt(q.get('w') || '7680', 10);
+    var h = parseInt(q.get('h') || '4320', 10);
+    var k = w / 1920;
+    var c = document.getElementById('gl');
+    c.width = w; c.height = h;
+    c.style.width = '1920px'; c.style.height = '1080px';
+    document.documentElement.style.width = w + 'px';
+    document.documentElement.style.height = h + 'px';
+    document.body.style.width = w + 'px';
+    document.body.style.height = h + 'px';
+    var f = document.getElementById('frame');
+    f.style.left = '0'; f.style.top = '0';
+    f.style.transformOrigin = '0 0';
+    f.style.transform = 'scale(' + k + ')';
+  })();
+</script>
+<script type="module" src="js/poster.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+"""Derive script/<ch>/voice.json and site/<ch>/data/focus.json from docs/<ch>/page-script.json.
+
+usage: python tools/course_to_voice.py --chapter ch04
+
+The course design package (course-outline.json / page-script.json / voiceover.md) is the
+single source of truth; this script bridges it to the film pipeline:
+  script/<ch>/voice.json       narration lines for make_audio.py (id s<page>-<k>)
+  site/<ch>/data/focus.json    narration line -> page + spotlight targets (used by show.js)
+  site/<ch>/data/page-script.json  copy for the renderer (served next to timeline.json)
+"""
+import json
+import os
+import re
+import shutil
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from chcfg import get, from_argv  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ARGS = sys.argv[1:]
+CHAPTER = from_argv(ARGS)
+CFG = get(CHAPTER)
+
+VOICE = "zh-CN-XiaoxiaoNeural"
+RATE = "+0%"
+
+# spoken-form tweaks for TTS only (the on-screen text stays untouched)
+TTS_RULES = [
+    (r"C\s*大调", "C大调"),
+    (r"a\s*小调", "a小调"),
+    (r"G\s*大调", "G大调"),
+    (r"e\s*小调", "e小调"),
+    (r"C\s*宫", "C宫"),
+    (r"[\u3000\s]+", ""),
+]
+
+
+def to_tts(text: str) -> str:
+    out = text
+    for pat, rep in TTS_RULES:
+        out = re.sub(pat, rep, out)
+    return out
+
+
+def main() -> None:
+    src = os.path.join(ROOT, "docs", CHAPTER, "page-script.json")
+    ps = json.load(open(src, encoding="utf-8"))
+    data_dir = os.path.dirname(CFG["voice_out"])
+    os.makedirs(data_dir, exist_ok=True)
+    os.makedirs(os.path.dirname(CFG["voice_json"]), exist_ok=True)
+
+    lines = []
+    focus = {"pages": [], "lines": []}
+    for sc in ps["scenes"]:
+        page_no = sc["order"]
+        pending = []
+        k = 0
+        for act in sc["actions"]:
+            if act["type"] == "action":
+                params = act.get("params", {})
+                if act.get("name") == "spotlight" and params.get("elementId"):
+                    pending.append(params["elementId"])
+            elif act["type"] == "text":
+                k += 1
+                lid = "s%02d-%d" % (page_no, k)
+                text = act["content"].strip()
+                lines.append({
+                    "id": lid,
+                    "seg": sc["segment"],
+                    "page": sc["id"],
+                    "text": text,
+                    "tts": to_tts(text),
+                })
+                focus["lines"].append({
+                    "id": lid,
+                    "page": sc["id"],
+                    "pageNo": page_no,
+                    "dur": sc["duration"],
+                    "targets": pending,
+                })
+                pending = []
+        focus["pages"].append({
+            "id": sc["id"],
+            "order": page_no,
+            "segment": sc["segment"],
+            "title": sc["title"],
+            "duration": sc["duration"],
+            "lines": ["s%02d-%d" % (page_no, i + 1) for i in range(k)],
+        })
+
+    with open(CFG["voice_json"], "w", encoding="utf-8") as f:
+        json.dump({"voice": VOICE, "rate": RATE, "lines": lines}, f, ensure_ascii=False, indent=1)
+    with open(os.path.join(data_dir, "focus.json"), "w", encoding="utf-8") as f:
+        json.dump(focus, f, ensure_ascii=False, indent=1)
+    shutil.copyfile(src, os.path.join(data_dir, "page-script.json"))
+
+    total = sum(len(l["text"].replace(" ", "")) for l in lines)
+    print("[%s] pages %d lines %d chars %d  (~%.1fs speech)" % (
+        CHAPTER, len(focus["pages"]), len(lines), total, total / 4.3))
+    for l in lines:
+        print("  %s [%s] %2d字  %s | tts: %s" % (l["id"], l["seg"], len(l["text"]), l["text"], l["tts"]))
+
+
+if __name__ == "__main__":
+    main()

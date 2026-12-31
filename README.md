@@ -48,13 +48,16 @@
 | 第二章 | 音律（5 节） | 180 s | 4K 母版 + 1080p 发布版 | 8K 7680×4320 | [docs/ch02/storyboard.md](docs/ch02/storyboard.md) | ✅ 已交付 |
 | 第三章 · 上集 | 记谱法 第 1–4 节（音符与休止符 / 五线谱 / 写法 / 谱号） | 180 s | 4K 母版 + 1080p 发布版 | 8K 7680×4320 | [docs/ch03/storyboard.md](docs/ch03/storyboard.md) | ✅ 已交付 |
 | 第三章 · 下集 | 记谱法 第 5–8 节（增长音值 / 变音记号 / 省略记号 / 演奏法的记号） | 180 s | 4K 母版 + 1080p 发布版 | 8K 7680×4320 | [docs/ch03/storyboard.md](docs/ch03/storyboard.md) | ✅ 已交付 |
-| 第四章起 | 调式总论、五声调式、大小调式、音程、和弦…… | 180 s / 章 | 计划沿用 4K 管线 | — | — | ⏳ 规划中 |
+| 第四章 | 调式总论（4 节：调式 音阶 调 调性 / 调式音级及其特性 / 多声部音乐中的调式关系 / 调式的多样性及其表现意义） | 180 s | 4K 母版 + 1080p 发布版 | 8K 7680×4320 | [docs/ch04/storyboard.md](docs/ch04/storyboard.md) + [设计包](docs/ch04/page-script.json) | ✅ 已交付 |
+| 第五章起 | 五声音阶调式、大小调式、音程、和弦…… | 180 s / 章 | 计划沿用 4K 管线 | — | — | ⏳ 规划中 |
 
 ## 特性
 
 - **纯代码画面**：程序化天空、太阳、草地、海面、粒子与光柱；文字与乐谱符号走 DOM/SVG 层，不烘进 WebGL 纹理，8K 下依然锐利。
 - **自绘乐谱符号库**：`site/shared/notation.js` 以 SVG `<path>` 手绘谱号、符头、符干、符尾、七种休止符、变音记号、连音/延音弧线、延长记号、断音/保持音、琶音/滑音、八度虚线、斜线等约 30 个字形，不使用任何音乐符号字体；`site/shared/notation-standard.json` 是记法与音名的唯一数据源（音组上标/下标、线位编码、读法表）。
 - **共享海景舞台**：`site/shared/ocean.js` 提供落日天空、涌浪海面、浪花沙滩、海雾粒子与海鸥，`site/shared/stage3.js` 提供统一的调色、bloom、颗粒与暗角，两集共用。
+- **共享星野舞台**：`site/shared/space.js` 提供程序化星穹（银河带 + 星云）、三级星点（远 / 亮 / 暖）与近景星尘；`stage3.js` 新增 `uWarm` 调色开关，ch04 用冷调星空。
+- **课程设计包先行**：第四章起按 `ai-course-generation` 的课程设计法则手写 `course-outline.json` / `page-script.json` / `voiceover.md`，`tools/check_course.py` 做 P0 规则校验，`tools/course_to_voice.py` 把页面脚本的 `text` 动作派生为 TTS 旁白与 spotlight 时间表。
 - **先声后画**：旁白先用 TTS 合成并测量时长，回填 `timeline.json` 后再驱动画面；所有画面是时间 `t` 的纯函数（`window.__seek(t)`），任意一帧可单独重渲。
 - **断点续渲**：`render_frames.py` 跳过已存在的帧，可按帧区间重渲受影响的片段。
 - **多章复用**：`tools/chcfg.py` 集中管理各章路径与段落锚点，所有工具默认处理 `ch01`，用 `--chapter` 切换章节。
@@ -68,6 +71,7 @@
 | 第一章 音及音高 | 深空冰原 · 荧光绿线稿 | 发光弦驻波、噪声粒子云、光轴列、九层八度塔、钢琴卷帘 |
 | 第二章 音律 | 晴空草原 · 暖金日光 | 12 级光阶、分音列与五度环（23.46 音分缺口）、4:5:6 光三角、24 级石阶 |
 | 第三章 记谱法（上下集） | 黄昏海岸 · 落日金橙 | 乐谱光板（SVG 谱面）、七级时值阶梯与休止符台阶、第三线高亮与符干方向对照、四谱号同线异读、半音格（变音记号）、八度虚线/长休止/震音/反复、演奏法图鉴 |
+| 第四章 调式总论 | 靛蓝星野 · 琥珀主星 | 主星与星座环、C/a 两条音阶阶梯、七音级半圆（Ⅰ–Ⅶ 衬线罗马数字 + 名称）、支撑三角与「倾向→解决」引力弧、稳定 / 正音级两行点阵、旋律 / 低音双轨 A/B、三组色彩星座、收束星带 |
 
 ## 仓库结构
 
@@ -79,18 +83,24 @@
 │  ├─ ch01/storyboard.md        第一章锁定分镜（逐句旁白 / 时间码 / 画面指令 / 音符数据）
 │  ├─ ch02/storyboard.md        第二章锁定分镜 + 实施记录
 │  ├─ ch03/storyboard.md        第三章上下两集分镜 v2（第二版 + 协会规范口径）+ 实施记录
-│  └─ notation-standard.md      记谱与符号标准（全系列统一，含 TTS 读音表）
+│  ├─ ch04/storyboard.md        第四章分镜（9 页）+ 实施记录
+│  ├─ ch04/course-outline.json  第四章课程大纲（9 页 slide，skill 格式）
+│  ├─ ch04/page-script.json     第四章页面脚本（1000×562.5 元素 + actions）
+│  ├─ ch04/voiceover.md         第四章口播稿（与 page-script text 逐字一致）
+│  └─ notation-standard.md      记谱与符号标准（全系列统一，含 §15 调式音级与调名、TTS 读音表）
 ├─ script/
 │  ├─ voice.json                第一章旁白稿（26 句）
 │  ├─ ch02/voice.json           第二章旁白稿（30 句）
 │  ├─ ch03a/voice.json          第三章上集旁白稿（27 句）
-│  └─ ch03b/voice.json          第三章下集旁白稿（27 句）
+│  ├─ ch03b/voice.json          第三章下集旁白稿（27 句）
+│  └─ ch04/voice.json           第四章旁白稿（28 句，由 course_to_voice.py 派生）
 ├─ site/                        可交互的 Three.js 影片工程
 │  ├─ index.html · css/ · js/   第一章成片（?render=1 进入逐帧导出模式）
 │  ├─ poster.html               第一章 8K 海报
 │  ├─ ch02/                     第二章成片与海报（结构同上，自带暖色舞台）
 │  ├─ ch03a/ · ch03b/           第三章上下集成片与海报（黄昏海岸 + 乐谱光板）
-│  ├─ shared/                   共享模块：notation.js（符号库）· notation-standard.json · ocean.js · stage3.js · kit.js
+│  ├─ ch04/                     第四章成片与海报（靛蓝星野 + 七音级半圆；页面由 page-script.json 驱动）
+│  ├─ shared/                   共享模块：notation.js（符号库）· notation-standard.json · ocean.js · space.js（星野）· stage3.js · kit.js
 │  └─ vendor/                   three@0.169 + examples 后期通道（本地副本）
 └─ tools/                       全流程脚本
    ├─ chcfg.py                  多章路径 / 段落锚点配置
@@ -99,8 +109,11 @@
    ├─ make_mix.py               ch01 混音（旁白 + 合成配乐）
    ├─ make_mix_ch02.py          ch02 混音（含两处 A/B 听辨）
    ├─ make_mix_ch03.py          ch03a / ch03b 混音（海浪床 + 随谱面触发的示范音）
+   ├─ make_mix_ch04.py          ch04 混音（星野环境声 + 音阶 / 解决 / A-B 低音 / 三段色彩乐句）
+   ├─ check_course.py           课程设计包 P0 规则校验（--chapter ch04）
+   ├─ course_to_voice.py        从 page-script 派生 voice.json 与 focus.json
    ├─ render_frames.py          Playwright + 逐帧截图（可断点续渲）
-   ├─ build_video.py            ffmpeg 编码（ch01 1080p；ch02、ch03a、ch03b 4K 母版 + 1080p）
+   ├─ build_video.py            ffmpeg 编码（ch01 1080p；ch02、ch03a、ch03b、ch04 4K 母版 + 1080p）
    ├─ poster.py                 8K 海报单帧输出
    └─ shot.py                   单帧抽检
 ```
@@ -146,6 +159,7 @@ python -m http.server 8123 --bind 127.0.0.1 --directory .
 | 第二章互动预览 | `http://127.0.0.1:8123/site/ch02/index.html` |
 | 第三章上集预览 | `http://127.0.0.1:8123/site/ch03a/index.html` |
 | 第三章下集预览 | `http://127.0.0.1:8123/site/ch03b/index.html` |
+| 第四章预览 | `http://127.0.0.1:8123/site/ch04/index.html` |
 
 预览模式：`空格` 播放/暂停，`←` / `→` 快退/快进 5 秒。链接后加 `?render=1` 进入逐帧导出模式（`window.__seek(t)`，供 `render_frames.py` / `shot.py` 使用）；加 `?render=1&w=3840` 以 4K 离屏尺寸渲染。
 
@@ -193,7 +207,23 @@ done
 - 第三章实测：单集 5400 帧约 11 分钟（0.12 s/帧，JPEG q98，约 9.2 GB）；海浪与乐谱光板叠加后仍保持这一速度。
 - 声音设计：BPM 72、F 大调分解和弦与 pad，叠加程序化海浪噪声床；随画面触发的示范音全部按 `timeline.json` 时间排布（时值七级阶梯、九条线位、四种谱号同线异音、附点/延音线/延长记号、半音格升降、调号与临时记号、8va、震音、反复、连音/断音/保持音/琶音/滑音）。
 - 符号与读法一律取自 `site/shared/notation.js`，其内嵌数据与 `site/shared/notation-standard.json` 保持一致（可用 Node 导入比对，见[质量校验](#质量校验)）。
-- 第四、五章等 4K 章节共用 `chcfg.py` 的配置（`--chapter ch04` …）。
+### 第四章（调式总论，4K 母版 + 1080p 发布版）
+
+```bash
+python tools/check_course.py --chapter ch04        # 设计包 P0 校验（0 error）
+python tools/course_to_voice.py --chapter ch04     # page-script → script/ch04/voice.json + site/ch04/data/focus.json
+python tools/make_audio.py --chapter ch04          # 28 句旁白 → assets/audio/ch04/narration/
+python tools/build_timeline.py --chapter ch04      # → site/ch04/data/timeline.json
+python tools/make_mix_ch04.py --chapter ch04       # → build/ch04/mix.wav（星野配乐 + 示范音）
+python tools/render_frames.py --chapter ch04 --fmt jpg --q 98 --w 3840   # 5400 帧 → build/ch04/frames/
+python tools/build_video.py --chapter ch04 --preset medium --crf 17      # → dist/ch04_180s_2160p30.mp4 + 1080p
+python tools/poster.py --chapter ch04 --w 7680 --h 4320                  # → assets/poster/ch04_poster.png
+```
+
+- 第四章实测：5400 帧 16.5 分钟（0.18 s/帧，JPEG q98，9.25 GB）；旁白 28 句实测 142.35s，各段尾余量 1.1–6.7 s；编码 7.8 分钟 → 4K 母版 320.0 MB、1080p 57.2 MB；8K 海报单帧 12.2 s（24.3 MB）。
+- 页面文字直接读取 `site/ch04/data/page-script.json`（1000×562.5 设计坐标 ×1.92），spotlight 转为非目标文字压暗 52% + 目标左侧光条；舞台为 `space.js` 星野 + SVG 星图（主星环、七音级半圆、引力弧、两行点阵、双轨、三组星座、收束星带）。
+- 声音：BPM 72、C–Am–F–G 循环 + 随机高音闪粒 + 高通星风床；七音星座、两套音阶、七音级、稳定和弦与四组解决、低音 C–F–G、旋律 A/B 双低音、大调/小调/五声三段色彩乐句、收尾主和弦琶音全部按 `timeline.json` 触发。
+- 第五章等后续 4K 章节共用 `chcfg.py` 的配置（`--chapter ch05` …）。
 
 ### 单帧抽检与海报预览
 
@@ -218,6 +248,7 @@ python tools/poster.py --chapter ch02 --w 1920 --h 1080 --out build/ch02/poster_
 - 第一章分镜：[docs/ch01/storyboard.md](docs/ch01/storyboard.md)
 - 第二章分镜与实施记录：[docs/ch02/storyboard.md](docs/ch02/storyboard.md)
 - 第三章分镜（上下两集，定稿 v2）：[docs/ch03/storyboard.md](docs/ch03/storyboard.md)
+- 第四章分镜与课程设计包：[docs/ch04/storyboard.md](docs/ch04/storyboard.md) · [course-outline.json](docs/ch04/course-outline.json) · [page-script.json](docs/ch04/page-script.json) · [voiceover.md](docs/ch04/voiceover.md)
 - 记谱与符号标准（全系列统一）：[docs/notation-standard.md](docs/notation-standard.md)
 
 ## 路线图
@@ -225,7 +256,8 @@ python tools/poster.py --chapter ch02 --w 1920 --h 1080 --out build/ch02/poster_
 - [x] 第一章 音及音高 · 180 s · 1080p + 8K 海报
 - [x] 第二章 音律 · 180 s · 4K 母版 + 1080p + 8K 海报 · 两处 A/B 听辨
 - [x] 第三章 记谱法 · 上/下集各 180 s · 4K 母版 + 1080p + 每集一张 8K 海报 · 自绘 SVG 谱面符号库
-- [ ] 第四章及以后（调式总论、五声调式、大小调式、音程、和弦……）
+- [x] 第四章 调式总论 · 180 s · 4K 母版 + 1080p + 8K 海报 · 课程设计包（大纲 / 页面脚本 / 口播稿）+ 星野舞台
+- [ ] 第五章及以后（五声音阶调式、大小调式、音程、和弦……）
 - [ ] 可选：抽帧比对与时间轴校验自动化
 
 ## 贡献
@@ -273,7 +305,7 @@ python tools/poster.py --chapter ch02 --w 1920 --h 1080 --out build/ch02/poster_
 
 **MusicTheory** turns chapters of Li Chongguang's _Music Theory Fundamentals_ (People's Music Publishing House, ISBN 9787103003466) into 180-second narrated films and 8K course posters. Every visual is generated in code with Three.js, WebGL shaders, DOM/SVG typography and procedural audio — no external models, textures, HDRI, musical-symbol fonts or audio samples are used. Narration is synthesised with edge-tts; music, cues and A/B tuning comparisons are synthesised with NumPy.
 
-- **Status**: Chapters 1–2 and both Chapter 3 episodes (Notation, parts 1–4 and 5–8, 4K master + 1080p + 8K posters) are delivered. Chapter 3 onwards follows the 2022 second edition (ISBN 9787103063514) and the notation conventions documented in `docs/notation-standard.md`. Rendered media are intentionally gitignored — rebuild them locally with the scripts in `tools/`.
+- **Status**: Chapters 1–2, both Chapter 3 episodes (Notation, parts 1–4 and 5–8) and Chapter 4 (Mode overview: mode / scale / key / tonality, scale degrees, modes in multi-part music, diversity of modes) are delivered with 4K master + 1080p + 8K posters. Chapter 3 onwards follows the 2022 second edition (ISBN 9787103063514) and the notation conventions documented in `docs/notation-standard.md` (incl. §15 mode-degree notation Ⅰ–Ⅶ). Chapter 4 is driven by the course design package in `docs/ch04/`. Rendered media are intentionally gitignored — rebuild them locally with the scripts in `tools/`.
 - **Tech stack**: Three.js r169 (vendored), plain HTML/CSS/JS, Python 3.11+, Playwright + Edge (headless), FFmpeg, NumPy, edge-tts.
 - **Quick start**: install Python dependencies, place a bundled ffmpeg at `tools/ffmpeg.exe` (see 环境要求), serve the repository root on port 8123, then run the pipeline for a chapter (`--chapter ch02`, etc.).
 - **Docs**: see `docs/ch01`–`docs/ch03` for shot-by-shot storyboards, data tables and acceptance checklists.

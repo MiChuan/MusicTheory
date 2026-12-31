@@ -1,0 +1,363 @@
+{
+ "pages": [
+  {
+   "id": "scene_1",
+   "order": 1,
+   "segment": "01",
+   "title": "夜空中的中心",
+   "duration": 11,
+   "lines": [
+    "s01-1",
+    "s01-2"
+   ]
+  },
+  {
+   "id": "scene_2",
+   "order": 2,
+   "segment": "02",
+   "title": "调式：一群音围着一颗星",
+   "duration": 21,
+   "lines": [
+    "s02-1",
+    "s02-2",
+    "s02-3"
+   ]
+  },
+  {
+   "id": "scene_3",
+   "order": 3,
+   "segment": "02",
+   "title": "音阶 · 调 · 调性",
+   "duration": 25,
+   "lines": [
+    "s03-1",
+    "s03-2",
+    "s03-3",
+    "s03-4"
+   ]
+  },
+  {
+   "id": "scene_4",
+   "order": 4,
+   "segment": "03",
+   "title": "七个调式音级",
+   "duration": 27,
+   "lines": [
+    "s04-1",
+    "s04-2",
+    "s04-3",
+    "s04-4"
+   ]
+  },
+  {
+   "id": "scene_5",
+   "order": 5,
+   "segment": "03",
+   "title": "稳定与不稳定",
+   "duration": 16,
+   "lines": [
+    "s05-1",
+    "s05-2"
+   ]
+  },
+  {
+   "id": "scene_6",
+   "order": 6,
+   "segment": "03",
+   "title": "正音级与副音级",
+   "duration": 15,
+   "lines": [
+    "s06-1",
+    "s06-2",
+    "s06-3"
+   ]
+  },
+  {
+   "id": "scene_7",
+   "order": 7,
+   "segment": "04",
+   "title": "多声部中的调式关系",
+   "duration": 19,
+   "lines": [
+    "s07-1",
+    "s07-2",
+    "s07-3"
+   ]
+  },
+  {
+   "id": "scene_8",
+   "order": 8,
+   "segment": "05",
+   "title": "调式的多样性",
+   "duration": 31,
+   "lines": [
+    "s08-1",
+    "s08-2",
+    "s08-3",
+    "s08-4",
+    "s08-5"
+   ]
+  },
+  {
+   "id": "scene_9",
+   "order": 9,
+   "segment": "06",
+   "title": "收束 · 下一章",
+   "duration": 15,
+   "lines": [
+    "s09-1",
+    "s09-2"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "s01-1",
+   "page": "scene_1",
+   "pageNo": 1,
+   "dur": 11,
+   "targets": [
+    "s1_star"
+   ]
+  },
+  {
+   "id": "s01-2",
+   "page": "scene_1",
+   "pageNo": 1,
+   "dur": 11,
+   "targets": [
+    "s1_hint"
+   ]
+  },
+  {
+   "id": "s02-1",
+   "page": "scene_2",
+   "pageNo": 2,
+   "dur": 21,
+   "targets": [
+    "s2_ring"
+   ]
+  },
+  {
+   "id": "s02-2",
+   "page": "scene_2",
+   "pageNo": 2,
+   "dur": 21,
+   "targets": [
+    "s2_k4"
+   ]
+  },
+  {
+   "id": "s02-3",
+   "page": "scene_2",
+   "pageNo": 2,
+   "dur": 21,
+   "targets": [
+    "s2_note"
+   ]
+  },
+  {
+   "id": "s03-1",
+   "page": "scene_3",
+   "pageNo": 3,
+   "dur": 25,
+   "targets": [
+    "s3_r2"
+   ]
+  },
+  {
+   "id": "s03-2",
+   "page": "scene_3",
+   "pageNo": 3,
+   "dur": 25,
+   "targets": [
+    "s3_r3"
+   ]
+  },
+  {
+   "id": "s03-3",
+   "page": "scene_3",
+   "pageNo": 3,
+   "dur": 25,
+   "targets": [
+    "s3_r4"
+   ]
+  },
+  {
+   "id": "s03-4",
+   "page": "scene_3",
+   "pageNo": 3,
+   "dur": 25,
+   "targets": [
+    "s3_ex"
+   ]
+  },
+  {
+   "id": "s04-1",
+   "page": "scene_4",
+   "pageNo": 4,
+   "dur": 27,
+   "targets": [
+    "s4_arc"
+   ]
+  },
+  {
+   "id": "s04-2",
+   "page": "scene_4",
+   "pageNo": 4,
+   "dur": 27,
+   "targets": [
+    "s4_d1"
+   ]
+  },
+  {
+   "id": "s04-3",
+   "page": "scene_4",
+   "pageNo": 4,
+   "dur": 27,
+   "targets": [
+    "s4_d567"
+   ]
+  },
+  {
+   "id": "s04-4",
+   "page": "scene_4",
+   "pageNo": 4,
+   "dur": 27,
+   "targets": [
+    "s4_d5"
+   ]
+  },
+  {
+   "id": "s05-1",
+   "page": "scene_5",
+   "pageNo": 5,
+   "dur": 16,
+   "targets": [
+    "s5_stable"
+   ]
+  },
+  {
+   "id": "s05-2",
+   "page": "scene_5",
+   "pageNo": 5,
+   "dur": 16,
+   "targets": [
+    "s5_arcs"
+   ]
+  },
+  {
+   "id": "s06-1",
+   "page": "scene_6",
+   "pageNo": 6,
+   "dur": 15,
+   "targets": [
+    "s6_grid"
+   ]
+  },
+  {
+   "id": "s06-2",
+   "page": "scene_6",
+   "pageNo": 6,
+   "dur": 15,
+   "targets": [
+    "s6_cross"
+   ]
+  },
+  {
+   "id": "s06-3",
+   "page": "scene_6",
+   "pageNo": 6,
+   "dur": 15,
+   "targets": [
+    "s6_note"
+   ]
+  },
+  {
+   "id": "s07-1",
+   "page": "scene_7",
+   "pageNo": 7,
+   "dur": 19,
+   "targets": [
+    "s7_dual"
+   ]
+  },
+  {
+   "id": "s07-2",
+   "page": "scene_7",
+   "pageNo": 7,
+   "dur": 19,
+   "targets": [
+    "s7_low"
+   ]
+  },
+  {
+   "id": "s07-3",
+   "page": "scene_7",
+   "pageNo": 7,
+   "dur": 19,
+   "targets": []
+  },
+  {
+   "id": "s08-1",
+   "page": "scene_8",
+   "pageNo": 8,
+   "dur": 31,
+   "targets": [
+    "s8_title"
+   ]
+  },
+  {
+   "id": "s08-2",
+   "page": "scene_8",
+   "pageNo": 8,
+   "dur": 31,
+   "targets": [
+    "s8_g1"
+   ]
+  },
+  {
+   "id": "s08-3",
+   "page": "scene_8",
+   "pageNo": 8,
+   "dur": 31,
+   "targets": [
+    "s8_g2"
+   ]
+  },
+  {
+   "id": "s08-4",
+   "page": "scene_8",
+   "pageNo": 8,
+   "dur": 31,
+   "targets": [
+    "s8_note"
+   ]
+  },
+  {
+   "id": "s08-5",
+   "page": "scene_8",
+   "pageNo": 8,
+   "dur": 31,
+   "targets": []
+  },
+  {
+   "id": "s09-1",
+   "page": "scene_9",
+   "pageNo": 9,
+   "dur": 15,
+   "targets": [
+    "s9_l1"
+   ]
+  },
+  {
+   "id": "s09-2",
+   "page": "scene_9",
+   "pageNo": 9,
+   "dur": 15,
+   "targets": [
+    "s9_next"
+   ]
+  }
+ ]
+}

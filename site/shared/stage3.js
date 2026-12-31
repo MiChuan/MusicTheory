@@ -15,7 +15,8 @@ const FinalShader = {
     uGrain: { value: 0.045 },
     uVig: { value: 0.30 },
     uFade: { value: 1 },
-    uScan: { value: 0.14 }
+    uScan: { value: 0.14 },
+    uWarm: { value: 1.0 }
   },
   vertexShader: /* glsl */`
     varying vec2 vUv;
@@ -24,7 +25,7 @@ const FinalShader = {
   fragmentShader: /* glsl */`
     precision highp float;
     uniform sampler2D tDiffuse;
-    uniform float uTime, uGrain, uVig, uFade, uScan;
+    uniform float uTime, uGrain, uVig, uFade, uScan, uWarm;
     uniform vec2 uRes;
     varying vec2 vUv;
     float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
@@ -38,8 +39,8 @@ const FinalShader = {
       col.g = texture2D(tDiffuse, uv).g;
       col.b = texture2D(tDiffuse, uv - d * ca).b;
       // warm sunset grade: amber highlights, slightly lifted warm shadows
-      col = mix(col, col * vec3(1.045, 1.0, 0.935), 0.9);
-      col += vec3(0.010, 0.005, 0.0) * (1.0 - smoothstep(0.0, 0.5, dot(col, vec3(0.33))));
+      col = mix(col, col * vec3(1.045, 1.0, 0.935), 0.9 * uWarm);
+      col += vec3(0.010, 0.005, 0.0) * (1.0 - smoothstep(0.0, 0.5, dot(col, vec3(0.33)))) * uWarm;
       // faint horizontal scan pattern (series DNA, very light)
       float sl = 0.5 + 0.5 * sin(gl_FragCoord.y * 3.14159265 * 0.5);
       col *= 1.0 - uScan * 0.035 * sl;
