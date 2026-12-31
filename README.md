@@ -244,8 +244,9 @@ python tools/poster.py --chapter ch02 --w 1920 --h 1080 --out build/ch02/poster_
 
 ## 许可证
 
-本仓库采用作者自定义的 **MIT + NO CLAUDE License (MITNC-1.0)**，SPDX 标识符为 `LicenseRef-MITNC-1.0`，见 [LICENSE](LICENSE)。
+本仓库采用项目版权人自定义的 **MIT + NO CLAUDE License (MITNC-1.0)**，SPDX 标识符为 `LicenseRef-MITNC-1.0`，见 [LICENSE](LICENSE)。
 
+- **版权人**：CodeAnt（`Copyright (c) 2026 CodeAnt`）。
 - 该许可基于 MIT，并附带「NO CLAUDE EXCLUSION」等附加条款，**不是 OSI 认可的标准开源许可**，GitHub 的许可识别不会自动匹配；请在引用时以 `LICENSE` 全文为准。
 - `package.json` 的 `license` 字段写作 `SEE LICENSE IN LICENSE`，指向本文件。
 - 若你希望项目采用 OSI 认可的许可以便更广泛复用，可考虑 Apache-2.0（Google 推荐的开源许可）或 MIT，需由版权人决定并替换 `LICENSE`。
@@ -276,5 +277,5 @@ python tools/poster.py --chapter ch02 --w 1920 --h 1080 --out build/ch02/poster_
 - **Tech stack**: Three.js r169 (vendored), plain HTML/CSS/JS, Python 3.11+, Playwright + Edge (headless), FFmpeg, NumPy, edge-tts.
 - **Quick start**: install Python dependencies, place a bundled ffmpeg at `tools/ffmpeg.exe` (see 环境要求), serve the repository root on port 8123, then run the pipeline for a chapter (`--chapter ch02`, etc.).
 - **Docs**: see `docs/ch01`–`docs/ch03` for shot-by-shot storyboards, data tables and acceptance checklists.
-- **Contributing / Conduct / Security / License**: see [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SECURITY.md](SECURITY.md) and [LICENSE](LICENSE) (custom MITNC-1.0 licence, not OSI-approved).
+- **Contributing / Conduct / Security / License**: see [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SECURITY.md](SECURITY.md) and [LICENSE](LICENSE) (custom MITNC-1.0 licence, copyright © 2026 CodeAnt; not OSI-approved).
 - **Textbook notice**: an independent educational project, not affiliated with or endorsed by the author or the publisher. Textbook terminology and structure are credited to the original work; no scanned pages or original figures are redistributed.
