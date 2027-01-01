@@ -14,6 +14,7 @@
 
 - [项目简介](#项目简介)
 - [课程进度](#课程进度)
+- [交付清单](#交付清单)
 - [特性](#特性)
 - [各章视觉体系](#各章视觉体系)
 - [仓库结构](#仓库结构)
@@ -34,6 +35,8 @@
 
 本仓库按李重光《音乐理论基础》的章节顺序，逐章制作 **180 秒解说影片** 与 **8K 课程海报**。第一章、第二章依据 1962 年版（ISBN 9787103003466）；自第三章起依据 **《音乐理论基础（第二版）》**（人民音乐出版社 2022-10，ISBN 9787103063514），记谱符号与音名标注统一遵循 **中国音乐家协会通行规范**（见 [docs/notation-standard.md](docs/notation-standard.md)）。
 
+目前已完成第一至第五章：**8 集 180 秒影片 + 8 张海报**（第三章拆上下集、第五章拆上中下三集），另含 4 张 4K 母版。前四章海报为 16:9 8K（7680×4320），第五章三张为 4:3 8K（7680×5760，适配视频号封面）。
+
 - **画面 100% 由代码生成**：天空、海面、草地、光柱、光阶、乐谱符号等全部由 Three.js / WebGL 着色器、DOM/SVG 排版绘制；不加载任何外部 3D 模型、贴图、HDRI、音乐符号字体或音频素材。
 - **声音全部可复现**：旁白由 edge-tts 生成，配乐、提示音与听辨示例由 numpy 合成，全部脚本可在本地重建。
 - **只提交源码**：影片、海报、逐帧缓存、TTS 音频、ffmpeg 二进制等大文件被 `.gitignore` 排除，仓库只跟踪代码、配置与文档。
@@ -53,6 +56,25 @@
 | 第五章 · 中集 | 第 4–6 节（六声调式 / 七声调式 / 阶名与音级标记） | 180 s | 1080p30 · H.264 + AAC | 4:3 8K 7680×5760 | [docs/ch05b/storyboard.md](docs/ch05b/storyboard.md) | ✅ 已交付 |
 | 第五章 · 下集 | 第 7–9 节（同宫系统各调 / 升降号调 调的五度循环 / 应用及其表现特性） | 180 s | 1080p30 · H.264 + AAC | 4:3 8K 7680×5760 | [docs/ch05c/storyboard.md](docs/ch05c/storyboard.md) | ✅ 已交付 |
 | 第六章起 | 大调式和小调式、音程、和弦…… | 180 s / 章 | 计划沿用 | — | — | ⏳ 规划中 |
+
+## 交付清单
+
+以下文件由 `tools/` 脚本在本地生成，**均被 `.gitignore` 排除，不随仓库分发**；文件名与规格可用于复现后核对。
+
+| 成片（`dist/`） | 规格 | 大小 |
+|---|---|---|
+| `ch01_180s_1080p30.mp4` | 1920×1080 | 250 MB |
+| `ch02_180s_2160p30.mp4` / `ch02_180s_1080p30.mp4` | 4K 母版 / 1080p | 1014 MB / 207 MB |
+| `ch03a_180s_2160p30.mp4` / `ch03a_180s_1080p30.mp4` | 4K 母版 / 1080p | 287 MB / 52 MB |
+| `ch03b_180s_2160p30.mp4` / `ch03b_180s_1080p30.mp4` | 4K 母版 / 1080p | 281 MB / 51 MB |
+| `ch04_180s_2160p30.mp4` / `ch04_180s_1080p30.mp4` | 4K 母版 / 1080p | 306 MB / 55 MB |
+| `ch05a_180s_1080p30.mp4` | 1920×1080 | 114 MB |
+| `ch05b_180s_1080p30.mp4` | 1920×1080 | 88 MB |
+| `ch05c_180s_1080p30.mp4` | 1920×1080 | 116 MB |
+
+统一编码：180.00 s / 5400 帧 / 30 fps / H.264 High `yuv420p(tv, bt709)` + AAC 224 kbps 48 kHz stereo，faststart。
+
+海报位于 `assets/poster/`，每集四档：`<章>_poster.png`（8K 源）、`_4k.png`（3840×2160 或 3840×2880）、`_8k.jpg`、`_web.jpg`（2560 宽）。共 8 套，其中第五章三套为 4:3。
 
 ## 特性
 
@@ -125,10 +147,10 @@
    ├─ gen_ch05_packages.py      第五章三集设计包的手写内容源（生成 docs/ch05a|b|c/*.json 与 voiceover.md）
    ├─ check_course.py           课程设计包 P0 规则校验（--chapter ch04|ch05a|ch05b|ch05c）
    ├─ course_to_voice.py        从 page-script 派生 voice.json 与 focus.json（ch05 启用阶名读音替换）
-   ├─ localserve.py             渲染工具进程内本地静态服务（临时端口）
-   ├─ render_frames.py          Playwright + 逐帧截图（可断点续渲）
-   ├─ build_video.py            ffmpeg 编码（ch01 1080p；ch02、ch03a、ch03b、ch04 4K 母版 + 1080p）
-   ├─ poster.py                 8K 海报单帧输出
+   ├─ localserve.py             渲染工具进程内临时静态服务（shot / poster / render_frames 自动调用，无需常驻 http.server）
+   ├─ render_frames.py          Playwright + 逐帧截图（断点续渲；--workers 多进程 / --fmt / --q / --w / --from / --to）
+   ├─ build_video.py            ffmpeg 编码（ch01、ch05a/b/c 1080p；ch02、ch03a、ch03b、ch04 4K 母版 + 1080p）
+   ├─ poster.py                 8K 海报单帧输出（16:9 7680×4320 或第五章 4:3 7680×5760）
    └─ shot.py                   单帧抽检
 ```
 
@@ -166,6 +188,8 @@ npm install
 ```bash
 python -m http.server 8123 --bind 127.0.0.1 --directory .
 ```
+
+上面的常驻服务仅供浏览器交互预览；`render_frames.py` / `shot.py` / `poster.py` 会通过 `tools/localserve.py` 在各自进程内自起临时端口的静态服务，不需要它常驻。
 
 | 页面 | 地址 |
 |---|---|
@@ -292,6 +316,7 @@ python tools/poster.py --chapter ch02 --w 1920 --h 1080 --out build/ch02/poster_
 - [x] 第三章 记谱法 · 上/下集各 180 s · 4K 母版 + 1080p + 每集一张 8K 海报 · 自绘 SVG 谱面符号库
 - [x] 第四章 调式总论 · 180 s · 4K 母版 + 1080p + 8K 海报 · 课程设计包（大纲 / 页面脚本 / 口播稿）+ 星野舞台
 - [x] 第五章 以五声音阶为基础的各种调式 · 上中下三集各 180 s · 1080p 成片 + 每集 4:3 8K 海报 · 白昼海面舞台 · 五声阶名标准 §16
+- [ ] 教材书页核对：第三至五章部分正文措辞、第二版具体页码与例曲；第五章第六节音级标记写法、第八节 15 个宫系统列法（各章分镜 §4 已标注待核对，不影响成片结构）
 - [ ] 第六章及以后（大调式和小调式、音程、和弦……）
 - [ ] 可选：抽帧比对与时间轴校验自动化
 
@@ -340,9 +365,9 @@ python tools/poster.py --chapter ch02 --w 1920 --h 1080 --out build/ch02/poster_
 
 **MusicTheory** turns chapters of Li Chongguang's _Music Theory Fundamentals_ (People's Music Publishing House, ISBN 9787103003466) into 180-second narrated films and 8K course posters. Every visual is generated in code with Three.js, WebGL shaders, DOM/SVG typography and procedural audio — no external models, textures, HDRI, musical-symbol fonts or audio samples are used. Narration is synthesised with edge-tts; music, cues and A/B tuning comparisons are synthesised with NumPy.
 
-- **Status**: Chapters 1–2, Chapter 3 (two episodes), Chapter 4 (Mode overview) and Chapter 5 (Pentatonic modes, three episodes: 五声调式 / 偏音与六声七声 / 同宫系统与五度循环) are delivered. Chapter 5 ships as 1080p episodes with 4:3 8K posters and a shared daytime-sea stage; its pentatonic terms are specified in `docs/notation-standard.md` §16. Chapter 3 onwards follows the 2022 second edition (ISBN 9787103063514) and the notation conventions documented in `docs/notation-standard.md` (incl. §15 mode-degree notation Ⅰ–Ⅶ). Chapter 4 is driven by the course design package in `docs/ch04/`. Rendered media are intentionally gitignored — rebuild them locally with the scripts in `tools/`.
+- **Status**: Chapters 1–5 are delivered — 8 narrated 180-second episodes and 8 posters in total (Ch.1, Ch.2, Ch.3 ×2, Ch.4, Ch.5 ×3), plus four 4K masters. Chapter 5 (Pentatonic modes) ships as three 1080p episodes with 4:3 8K posters (7680×5760) and a shared daytime-sea stage; its terms are specified in `docs/notation-standard.md` §16. Chapter 3 onwards follows the 2022 second edition (ISBN 9787103063514) and the notation conventions in `docs/notation-standard.md` (incl. §15 mode degrees Ⅰ–Ⅶ). Chapters 4–5 are driven by course design packages (`course-outline.json` / `page-script.json` / `voiceover.md`). Rendered media are intentionally gitignored — see the deliverables table above for the file list and rebuild them locally with the scripts in `tools/`.
 - **Tech stack**: Three.js r169 (vendored), plain HTML/CSS/JS, Python 3.11+, Playwright + Edge (headless), FFmpeg, NumPy, edge-tts.
 - **Quick start**: install Python dependencies, place a bundled ffmpeg at `tools/ffmpeg.exe` (see 环境要求), serve the repository root on port 8123, then run the pipeline for a chapter (`--chapter ch02`, etc.).
-- **Docs**: see `docs/ch01`–`docs/ch03` for shot-by-shot storyboards, data tables and acceptance checklists.
+- **Docs**: see `docs/ch01`–`docs/ch05c` for shot-by-shot storyboards, data tables, acceptance checklists and implementation notes, plus `docs/notation-standard.md` (§15 mode degrees, §16 pentatonic terms).
 - **Contributing / Conduct / Security / License**: see [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SECURITY.md](SECURITY.md) and [LICENSE](LICENSE) (custom MITNC-1.0 licence, copyright © 2026 CodeAnt; not OSI-approved).
 - **Textbook notice**: an independent educational project, not affiliated with or endorsed by the author or the publisher. Textbook terminology and structure are credited to the original work; no scanned pages or original figures are redistributed.
