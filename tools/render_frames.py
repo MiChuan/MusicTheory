@@ -16,6 +16,7 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from chcfg import get  # noqa: E402
+import localserve  # noqa: E402
 
 ARGS = [
     "--no-proxy-server",
@@ -35,7 +36,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def work(job):
     cfg, f0, f1, fmt, fps, vw, q = job
     vh = round(vw * 9 / 16)
-    url = cfg["url"] + "?render=1&w=%d" % vw
+    _srv, _origin = localserve.start()
+    url = localserve.rewrite(cfg["url"], _origin) + "?render=1&w=%d" % vw
     outdir = cfg["frames"]
     os.makedirs(outdir, exist_ok=True)
     ext = "jpg" if fmt == "jpg" else "png"

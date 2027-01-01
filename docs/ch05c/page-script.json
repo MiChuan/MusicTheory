@@ -1,0 +1,837 @@
+{
+  "schema": "musictheory.ch05c.page-script/1",
+  "courseTitle": "同宫系统与五度循环：五声调式的应用",
+  "canvas": {
+    "w": 1000,
+    "h": 562.5,
+    "margin": 50
+  },
+  "zones": {
+    "hudBottom": 44,
+    "subtitleTop": 500,
+    "contentBottomMax": 495,
+    "note": "页面元素一律落在 50–950 × 50–495；500–562.5 留给影片字幕条；HUD 在 0–44。渲染时 ×1.92 映射到 1920×1080。"
+  },
+  "tokens": {
+    "ink": "#eaf7f6",
+    "accent": "#7fe3d0",
+    "sub": "#d8eef0",
+    "note": "rgba(216,238,240,0.72)",
+    "warm": "#ffe0b8"
+  },
+  "stageNote": "stage 是影片的 3D/SVG 视觉层，不属于 slide 文本元素；spotlight 的 elementId 可指向 elements 或 stage.targets。",
+  "scenes": [
+    {
+      "id": "scene_1",
+      "order": 1,
+      "segment": "01",
+      "title": "同宫与五度",
+      "duration": 8,
+      "elements": [
+        {
+          "id": "s1_kicker",
+          "type": "text",
+          "left": 60,
+          "top": 96,
+          "width": 300,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:#7fe3d0;\">第五章 · 下集</p>"
+        },
+        {
+          "id": "s1_title",
+          "type": "text",
+          "left": 60,
+          "top": 150,
+          "width": 540,
+          "height": 76,
+          "html": "<p style=\"font-size:36px;color:#eaf7f6;\"><strong>同宫与五度</strong></p>"
+        },
+        {
+          "id": "s1_sub",
+          "type": "text",
+          "left": 60,
+          "top": 244,
+          "width": 760,
+          "height": 58,
+          "html": "<p style=\"font-size:24px;color:#d8eef0;\">一个宫音，五个调</p>"
+        },
+        {
+          "id": "s1_hint",
+          "type": "text",
+          "left": 60,
+          "top": 318,
+          "width": 760,
+          "height": 49,
+          "html": "<p style=\"font-size:18px;color:#ffe0b8;\">同宫系统 · 调的五度循环 · 应用</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "深海蓝洞：环礁上五个泊位亮起，外圈十五个刻度围成五度环",
+        "targets": [
+          "s1_ring"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s1_ring"
+          }
+        },
+        {
+          "type": "text",
+          "content": "你好。一个宫音，五个调。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s1_ring"
+          }
+        },
+        {
+          "type": "text",
+          "content": "看同宫与五度循环。"
+        }
+      ]
+    },
+    {
+      "id": "scene_2",
+      "order": 2,
+      "segment": "02",
+      "title": "同宫系统",
+      "duration": 28,
+      "elements": [
+        {
+          "id": "s2_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#eaf7f6;\"><strong>同宫系统</strong></p>"
+        },
+        {
+          "id": "s2_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">宫音相同的五种调式</p>"
+        },
+        {
+          "id": "s2_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">C 宫系统：C 宫 D 商 E 角 G 徵 A 羽</p>"
+        },
+        {
+          "id": "s2_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">同一组音，主音不同</p>"
+        },
+        {
+          "id": "s2_r4",
+          "type": "text",
+          "left": 60,
+          "top": 290,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">五个调式共用一个宫音</p>"
+        },
+        {
+          "id": "s2_note",
+          "type": "text",
+          "left": 60,
+          "top": 358,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(216,238,240,0.72);\">同宫系统：音列相同、调号相同</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "环礁五泊位：中央标宫音 C，五个泊位 C 宫 / D 商 / E 角 / G 徵 / A 羽 依次亮起并以潮线相连",
+        "targets": [
+          "s2_samegong"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s2_samegong"
+          }
+        },
+        {
+          "type": "text",
+          "content": "宫音相同的五种调式，合起来叫同宫系统。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s2_samegong"
+          }
+        },
+        {
+          "type": "text",
+          "content": "以 C 为宫：C 宫、D 商、E 角、G 徵、A 羽。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s2_samegong"
+          }
+        },
+        {
+          "type": "text",
+          "content": "它们用同一组音，只是主音各不相同。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s2_samegong"
+          }
+        },
+        {
+          "type": "text",
+          "content": "五个调式，共用一个宫音。"
+        }
+      ]
+    },
+    {
+      "id": "scene_3",
+      "order": 3,
+      "segment": "03",
+      "title": "同宫的关系",
+      "duration": 24,
+      "elements": [
+        {
+          "id": "s3_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#eaf7f6;\"><strong>同宫的关系</strong></p>"
+        },
+        {
+          "id": "s3_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">宫音：相同</p>"
+        },
+        {
+          "id": "s3_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">音列：相同 → 调号相同</p>"
+        },
+        {
+          "id": "s3_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">主音：不同 → 调式不同</p>"
+        },
+        {
+          "id": "s3_note",
+          "type": "text",
+          "left": 60,
+          "top": 306,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(216,238,240,0.72);\">同宫系统调号相同；同主音调调号不同</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "环礁上两栏对照：同宫系统（宫音同·调号同·主音异）／同主音调（主音同·宫音异·调号异）",
+        "targets": [
+          "s3_rel"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s3_rel"
+          }
+        },
+        {
+          "type": "text",
+          "content": "同宫系统各调，宫音相同，音列也相同。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s3_rel"
+          }
+        },
+        {
+          "type": "text",
+          "content": "所以调号相同，只是主音不同。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s3_rel"
+          }
+        },
+        {
+          "type": "text",
+          "content": "这和同主音调正好相反。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s3_rel"
+          }
+        },
+        {
+          "type": "text",
+          "content": "一个同宫，一个同主音，别弄混。"
+        }
+      ]
+    },
+    {
+      "id": "scene_4",
+      "order": 4,
+      "segment": "04",
+      "title": "升号调",
+      "duration": 30,
+      "elements": [
+        {
+          "id": "s4_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#eaf7f6;\"><strong>升号调</strong></p>"
+        },
+        {
+          "id": "s4_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">G 宫 1♯　D 宫 2♯　A 宫 3♯</p>"
+        },
+        {
+          "id": "s4_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">E 宫 4♯　B 宫 5♯</p>"
+        },
+        {
+          "id": "s4_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">F♯ 宫 6♯　C♯ 宫 7♯</p>"
+        },
+        {
+          "id": "s4_note",
+          "type": "text",
+          "left": 60,
+          "top": 306,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(216,238,240,0.72);\">宫音上行五度 → 加一个升号；一个宫系统共用一个调号</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "环礁七泊位顺时针依次亮起，标注 G 宫 1♯ 至 C♯ 宫 7♯",
+        "targets": [
+          "s4_sharp"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s4_sharp"
+          }
+        },
+        {
+          "type": "text",
+          "content": "以宫音为准，向上走纯五度，就多一个升号。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s4_sharp"
+          }
+        },
+        {
+          "type": "text",
+          "content": "G 宫一个升号，D 宫两个，A 宫三个。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s4_sharp"
+          }
+        },
+        {
+          "type": "text",
+          "content": "再往上：E 宫四个，B 宫五个，升 F 宫六个，升 C 宫七个。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s4_sharp"
+          }
+        },
+        {
+          "type": "text",
+          "content": "每个宫系统里，五个调式共用同一个调号。"
+        }
+      ]
+    },
+    {
+      "id": "scene_5",
+      "order": 5,
+      "segment": "05",
+      "title": "调的五度循环",
+      "duration": 30,
+      "elements": [
+        {
+          "id": "s5_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#eaf7f6;\"><strong>调的五度循环</strong></p>"
+        },
+        {
+          "id": "s5_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">向上五度 → 升号 ＋1</p>"
+        },
+        {
+          "id": "s5_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">向下五度 → 降号 ＋1</p>"
+        },
+        {
+          "id": "s5_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">十五个宫系统围成一圈</p>"
+        },
+        {
+          "id": "s5_note",
+          "type": "text",
+          "left": 60,
+          "top": 306,
+          "width": 880,
+          "height": 70,
+          "html": "<p style=\"font-size:16px;color:rgba(216,238,240,0.72);\">升号：G D A E B F♯ C♯</p><p style=\"font-size:16px;color:rgba(216,238,240,0.72);\">降号：F B♭ E♭ A♭ D♭ G♭ C♭</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "十五格五度环：C 宫在正上方，顺时针 G D A E B F♯ C♯、逆时针 F B♭ E♭ A♭ D♭ G♭ C♭，逐格点亮",
+        "targets": [
+          "s5_circle"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s5_circle"
+          }
+        },
+        {
+          "type": "text",
+          "content": "把调按纯五度排成一个圈，就是调的五度循环。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s5_circle"
+          }
+        },
+        {
+          "type": "text",
+          "content": "向右，升号一个个加上去；向左，降号一个个加上去。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s5_circle"
+          }
+        },
+        {
+          "type": "text",
+          "content": "一共十五个宫系统，转一圈，回到 C。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s5_circle"
+          }
+        },
+        {
+          "type": "text",
+          "content": "降号那一边：F、降 B、降 E、降 A、降 D、降 G、降 C。"
+        }
+      ]
+    },
+    {
+      "id": "scene_6",
+      "order": 6,
+      "segment": "06",
+      "title": "怎么听，怎么用",
+      "duration": 30,
+      "elements": [
+        {
+          "id": "s6_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#eaf7f6;\"><strong>怎么听，怎么用</strong></p>"
+        },
+        {
+          "id": "s6_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">徵调式、宫调式：明亮、开朗</p>"
+        },
+        {
+          "id": "s6_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">羽调式：柔美、深沉</p>"
+        },
+        {
+          "id": "s6_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">商调式、角调式：较少见</p>"
+        },
+        {
+          "id": "s6_note",
+          "type": "text",
+          "left": 60,
+          "top": 306,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(216,238,240,0.72);\">偏音多作润饰、经过、辅助，让五声更丰富</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "深海三个光团：宫徵暖白、羽深青、商角暗蓝，各配一段波形光带",
+        "targets": [
+          "s6_color",
+          "s6_note"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s6_color"
+          }
+        },
+        {
+          "type": "text",
+          "content": "五声调式里，徵调式和宫调式最明快。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s6_color"
+          }
+        },
+        {
+          "type": "text",
+          "content": "羽调式柔和、深沉；商调式和角调式用得少。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s6_note"
+          }
+        },
+        {
+          "type": "text",
+          "content": "偏音常用来润饰旋律，让五声更丰富。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s6_note"
+          }
+        },
+        {
+          "type": "text",
+          "content": "民族风格，就藏在这些选择里。"
+        }
+      ]
+    },
+    {
+      "id": "scene_7",
+      "order": 7,
+      "segment": "07",
+      "title": "记住三句话",
+      "duration": 20,
+      "elements": [
+        {
+          "id": "s7_title",
+          "type": "text",
+          "left": 60,
+          "top": 70,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#eaf7f6;\"><strong>记住三句话</strong></p>"
+        },
+        {
+          "id": "s7_l1",
+          "type": "text",
+          "left": 60,
+          "top": 158,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">同宫系统：宫音相同，调号相同</p>"
+        },
+        {
+          "id": "s7_l2",
+          "type": "text",
+          "left": 60,
+          "top": 214,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">五度循环：上行加升号，下行加降号</p>"
+        },
+        {
+          "id": "s7_l3",
+          "type": "text",
+          "left": 60,
+          "top": 270,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">五声调式：谁当主音，就是哪种调式</p>"
+        },
+        {
+          "id": "s7_note",
+          "type": "text",
+          "left": 60,
+          "top": 340,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(216,238,240,0.72);\">宫音定调号：15 个宫系统 × 5 个调式</p>"
+        },
+        {
+          "id": "s7_next",
+          "type": "text",
+          "left": 60,
+          "top": 402,
+          "width": 720,
+          "height": 58,
+          "html": "<p style=\"font-size:24px;color:#7fe3d0;\"><strong>下一章 · 大调式和小调式</strong></p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "十五格五度环收拢成深海一条光环，片尾卡淡入",
+        "targets": [
+          "s7_l1",
+          "s7_l2"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s7_l1"
+          }
+        },
+        {
+          "type": "text",
+          "content": "宫音相同、调号相同，是同宫系统。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s7_l2"
+          }
+        },
+        {
+          "type": "text",
+          "content": "宫音上行加升号，下行加降号，围成五度圈。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s7_l3"
+          }
+        },
+        {
+          "type": "text",
+          "content": "五声调式，只看谁当主音。"
+        }
+      ]
+    },
+    {
+      "id": "scene_8",
+      "order": 8,
+      "segment": "08",
+      "title": "下一章",
+      "duration": 10,
+      "elements": [
+        {
+          "id": "s8_title",
+          "type": "text",
+          "left": 60,
+          "top": 70,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#eaf7f6;\"><strong>下一章</strong></p>"
+        },
+        {
+          "id": "s8_l1",
+          "type": "text",
+          "left": 60,
+          "top": 156,
+          "width": 860,
+          "height": 58,
+          "html": "<p style=\"font-size:24px;color:#d8eef0;\">大调式 · 小调式</p>"
+        },
+        {
+          "id": "s8_l2",
+          "type": "text",
+          "left": 60,
+          "top": 222,
+          "width": 860,
+          "height": 58,
+          "html": "<p style=\"font-size:24px;color:#d8eef0;\">作品中调的明确法</p>"
+        },
+        {
+          "id": "s8_l3",
+          "type": "text",
+          "left": 60,
+          "top": 292,
+          "width": 860,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffe0b8;\">从五声，走进七声的大世界</p>"
+        },
+        {
+          "id": "s8_note",
+          "type": "text",
+          "left": 60,
+          "top": 360,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(216,238,240,0.72);\">第六章 · 大调式和小调式</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "深海渐亮、片尾卡淡入，结束全章",
+        "targets": [
+          "s8_next"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s8_next"
+          }
+        },
+        {
+          "type": "text",
+          "content": "下一章，大调式和小调式。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s8_next"
+          }
+        },
+        {
+          "type": "text",
+          "content": "从五声，走进七声的大世界。"
+        }
+      ]
+    }
+  ]
+}

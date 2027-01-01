@@ -1,0 +1,816 @@
+{
+  "schema": "musictheory.ch05b.page-script/1",
+  "courseTitle": "偏音与六声七声调式：阶名与标记",
+  "canvas": {
+    "w": 1000,
+    "h": 562.5,
+    "margin": 50
+  },
+  "zones": {
+    "hudBottom": 44,
+    "subtitleTop": 500,
+    "contentBottomMax": 495,
+    "note": "页面元素一律落在 50–950 × 50–495；500–562.5 留给影片字幕条；HUD 在 0–44。渲染时 ×1.92 映射到 1920×1080。"
+  },
+  "tokens": {
+    "ink": "#eaf7f6",
+    "accent": "#7fe3d0",
+    "sub": "#d8eef0",
+    "note": "rgba(216,238,240,0.72)",
+    "warm": "#ffe0b8"
+  },
+  "stageNote": "stage 是影片的 3D/SVG 视觉层，不属于 slide 文本元素；spotlight 的 elementId 可指向 elements 或 stage.targets。",
+  "scenes": [
+    {
+      "id": "scene_1",
+      "order": 1,
+      "segment": "01",
+      "title": "偏音",
+      "duration": 8,
+      "elements": [
+        {
+          "id": "s1_kicker",
+          "type": "text",
+          "left": 60,
+          "top": 96,
+          "width": 300,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:#7fe3d0;\">第五章 · 中集</p>"
+        },
+        {
+          "id": "s1_title",
+          "type": "text",
+          "left": 60,
+          "top": 150,
+          "width": 540,
+          "height": 76,
+          "html": "<p style=\"font-size:36px;color:#eaf7f6;\"><strong>偏音</strong></p>"
+        },
+        {
+          "id": "s1_sub",
+          "type": "text",
+          "left": 60,
+          "top": 244,
+          "width": 760,
+          "height": 58,
+          "html": "<p style=\"font-size:24px;color:#d8eef0;\">五个音之外，再加两个音</p>"
+        },
+        {
+          "id": "s1_hint",
+          "type": "text",
+          "left": 60,
+          "top": 318,
+          "width": 760,
+          "height": 49,
+          "html": "<p style=\"font-size:18px;color:#ffe0b8;\">六声调式 · 七声调式 · 阶名与标记</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "正午浅海：水下礁盘上五颗老礁石之间，两块新礁（清角、变宫位置）缓缓亮起",
+        "targets": [
+          "s1_pian"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s1_pian"
+          }
+        },
+        {
+          "type": "text",
+          "content": "你好。五个音之外，还能加音。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s1_pian"
+          }
+        },
+        {
+          "type": "text",
+          "content": "看六声与七声。"
+        }
+      ]
+    },
+    {
+      "id": "scene_2",
+      "order": 2,
+      "segment": "02",
+      "title": "六声调式",
+      "duration": 28,
+      "elements": [
+        {
+          "id": "s2_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#eaf7f6;\"><strong>六声调式</strong></p>"
+        },
+        {
+          "id": "s2_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">五声 ＋ 清角 → 五种</p>"
+        },
+        {
+          "id": "s2_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">五声 ＋ 变宫 → 五种</p>"
+        },
+        {
+          "id": "s2_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">合计：十种六声调式</p>"
+        },
+        {
+          "id": "s2_note",
+          "type": "text",
+          "left": 60,
+          "top": 306,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(216,238,240,0.72);\">偏音只作辅助与色彩，不能当主音</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "浅海礁盘：五颗青绿老礁，两块珊瑚橙新礁分别标注「清角」「变宫」，下方两行计数（5 + 5 = 10）",
+        "targets": [
+          "s2_six"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s2_six"
+          }
+        },
+        {
+          "type": "text",
+          "content": "在五声调式上，加一个偏音，就是六声调式。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s2_six"
+          }
+        },
+        {
+          "type": "text",
+          "content": "加清角，得到五种；加变宫，也得到五种。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s2_six"
+          }
+        },
+        {
+          "type": "text",
+          "content": "合起来，一共十种六声调式。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s2_note"
+          }
+        },
+        {
+          "type": "text",
+          "content": "偏音只起辅助和色彩作用，不能当主音。"
+        }
+      ]
+    },
+    {
+      "id": "scene_3",
+      "order": 3,
+      "segment": "03",
+      "title": "两块新礁石",
+      "duration": 24,
+      "elements": [
+        {
+          "id": "s3_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#eaf7f6;\"><strong>两块新礁石</strong></p>"
+        },
+        {
+          "id": "s3_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">清角 = 角音上方小二度</p>"
+        },
+        {
+          "id": "s3_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">变宫 = 宫音下方小二度</p>"
+        },
+        {
+          "id": "s3_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">以 C 为宫：清角 F，变宫 B</p>"
+        },
+        {
+          "id": "s3_note",
+          "type": "text",
+          "left": 60,
+          "top": 306,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(216,238,240,0.72);\">清角嵌在角与徵之间；变宫嵌在羽与宫之间</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "五声环上角—徵、羽—宫两段亮出缝隙，两块新礁嵌入并标注清角、变宫",
+        "targets": [
+          "s3_pos"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s3_pos"
+          }
+        },
+        {
+          "type": "text",
+          "content": "清角在角音上方小二度，填进角和徵之间。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s3_pos"
+          }
+        },
+        {
+          "type": "text",
+          "content": "变宫在宫音下方小二度，填进羽和宫之间。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s3_pos"
+          }
+        },
+        {
+          "type": "text",
+          "content": "所以六声调式，听起来仍是五声的味道。"
+        }
+      ]
+    },
+    {
+      "id": "scene_4",
+      "order": 4,
+      "segment": "04",
+      "title": "七声调式",
+      "duration": 26,
+      "elements": [
+        {
+          "id": "s4_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#eaf7f6;\"><strong>七声调式</strong></p>"
+        },
+        {
+          "id": "s4_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">五声 ＋ 两个偏音</p>"
+        },
+        {
+          "id": "s4_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">清乐 · 雅乐 · 燕乐</p>"
+        },
+        {
+          "id": "s4_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">每类五种，共十五种</p>"
+        },
+        {
+          "id": "s4_note",
+          "type": "text",
+          "left": 60,
+          "top": 306,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(216,238,240,0.72);\">偏音四个：清角 · 变徵 · 变宫 · 闰</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "浅海礁盘上五颗老礁加两块新礁，三条小环分别对应清乐、雅乐、燕乐的组合",
+        "targets": [
+          "s4_seven"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s4_seven"
+          }
+        },
+        {
+          "type": "text",
+          "content": "加两个偏音，就是七声调式。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s4_seven"
+          }
+        },
+        {
+          "type": "text",
+          "content": "按照所加偏音的不同，分成三类。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s4_seven"
+          }
+        },
+        {
+          "type": "text",
+          "content": "清乐、雅乐、燕乐，每一类各五种。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s4_seven"
+          }
+        },
+        {
+          "type": "text",
+          "content": "合起来，一共十五种七声调式。"
+        }
+      ]
+    },
+    {
+      "id": "scene_5",
+      "order": 5,
+      "segment": "05",
+      "title": "三类七声",
+      "duration": 32,
+      "elements": [
+        {
+          "id": "s5_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#eaf7f6;\"><strong>三类七声</strong></p>"
+        },
+        {
+          "id": "s5_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">清乐：清角 ＋ 变宫（最常用）</p>"
+        },
+        {
+          "id": "s5_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">雅乐：变徵 ＋ 变宫</p>"
+        },
+        {
+          "id": "s5_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">燕乐：清角 ＋ 闰</p>"
+        },
+        {
+          "id": "s5_note",
+          "type": "text",
+          "left": 60,
+          "top": 306,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(216,238,240,0.72);\">以 C 为宫：清乐 F、B　雅乐 F♯、B　燕乐 F、B♭</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "三条并排七点光带：清乐（F B）、雅乐（F♯ B）、燕乐（F B♭），偏音两点珊瑚橙高亮",
+        "targets": [
+          "s5_three"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s5_three"
+          }
+        },
+        {
+          "type": "text",
+          "content": "清乐，加清角和变宫，也是最常用的七声。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s5_three"
+          }
+        },
+        {
+          "type": "text",
+          "content": "雅乐，加变徵和变宫，变徵比徵音低半音。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s5_three"
+          }
+        },
+        {
+          "type": "text",
+          "content": "燕乐，加清角和闰，闰比宫音低一个大二度。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s5_three"
+          }
+        },
+        {
+          "type": "text",
+          "content": "以 C 为宫，三类只差在第四级和第七级。"
+        }
+      ]
+    },
+    {
+      "id": "scene_6",
+      "order": 6,
+      "segment": "06",
+      "title": "九个阶名",
+      "duration": 28,
+      "elements": [
+        {
+          "id": "s6_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#eaf7f6;\"><strong>九个阶名</strong></p>"
+        },
+        {
+          "id": "s6_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">正音：宫 商 角 徵 羽</p>"
+        },
+        {
+          "id": "s6_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">偏音：清角 变徵 变宫 闰</p>"
+        },
+        {
+          "id": "s6_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">标记按音级：Ⅰ宫 Ⅳ清角 ♯Ⅳ变徵 ♭Ⅶ闰</p>"
+        },
+        {
+          "id": "s6_note",
+          "type": "text",
+          "left": 60,
+          "top": 306,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(216,238,240,0.72);\">以 C 为宫：C D E F G A B；偏音 F♯ 与 B♭</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "九星阶名图：自左到右按音级排 Ⅰ–Ⅶ（含 ♯Ⅳ、♭Ⅶ），正音青绿、偏音珊瑚橙，下方写阶名",
+        "targets": [
+          "s6_names"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s6_names"
+          }
+        },
+        {
+          "type": "text",
+          "content": "宫、商、角、徵、羽，叫正音。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s6_names"
+          }
+        },
+        {
+          "type": "text",
+          "content": "清角、变徵、变宫、闰，叫偏音，一共四个。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s6_names"
+          }
+        },
+        {
+          "type": "text",
+          "content": "它们各有音级标记，按调式音级来写。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s6_names"
+          }
+        },
+        {
+          "type": "text",
+          "content": "正音是骨架，偏音是色彩。"
+        }
+      ]
+    },
+    {
+      "id": "scene_7",
+      "order": 7,
+      "segment": "07",
+      "title": "记住三句话",
+      "duration": 22,
+      "elements": [
+        {
+          "id": "s7_title",
+          "type": "text",
+          "left": 60,
+          "top": 70,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#eaf7f6;\"><strong>记住三句话</strong></p>"
+        },
+        {
+          "id": "s7_l1",
+          "type": "text",
+          "left": 60,
+          "top": 158,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">六声 ＝ 五声 ＋ 1 个偏音</p>"
+        },
+        {
+          "id": "s7_l2",
+          "type": "text",
+          "left": 60,
+          "top": 214,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">七声 ＝ 五声 ＋ 2 个偏音</p>"
+        },
+        {
+          "id": "s7_l3",
+          "type": "text",
+          "left": 60,
+          "top": 270,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">清乐 · 雅乐 · 燕乐，各五种</p>"
+        },
+        {
+          "id": "s7_note",
+          "type": "text",
+          "left": 60,
+          "top": 340,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(216,238,240,0.72);\">偏音：清角 · 变徵 · 变宫 · 闰</p>"
+        },
+        {
+          "id": "s7_next",
+          "type": "text",
+          "left": 60,
+          "top": 402,
+          "width": 720,
+          "height": 58,
+          "html": "<p style=\"font-size:24px;color:#7fe3d0;\"><strong>下一集 · 同宫系统与五度循环</strong></p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "浅海过渡到深海：礁盘下沉，远处出现环礁轮廓，片尾卡淡入「下一集 · 同宫系统与五度循环」",
+        "targets": [
+          "s7_l1",
+          "s7_l3"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s7_l1"
+          }
+        },
+        {
+          "type": "text",
+          "content": "六声加一个偏音，七声加两个偏音。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s7_l3"
+          }
+        },
+        {
+          "type": "text",
+          "content": "清乐、雅乐、燕乐，偏音各不相同。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s7_note"
+          }
+        },
+        {
+          "type": "text",
+          "content": "记住这四个名字：清角、变徵、变宫、闰。"
+        }
+      ]
+    },
+    {
+      "id": "scene_8",
+      "order": 8,
+      "segment": "08",
+      "title": "下一集",
+      "duration": 12,
+      "elements": [
+        {
+          "id": "s8_title",
+          "type": "text",
+          "left": 60,
+          "top": 70,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#eaf7f6;\"><strong>下一集</strong></p>"
+        },
+        {
+          "id": "s8_l1",
+          "type": "text",
+          "left": 60,
+          "top": 156,
+          "width": 860,
+          "height": 58,
+          "html": "<p style=\"font-size:24px;color:#d8eef0;\">同宫系统各调</p>"
+        },
+        {
+          "id": "s8_l2",
+          "type": "text",
+          "left": 60,
+          "top": 222,
+          "width": 860,
+          "height": 58,
+          "html": "<p style=\"font-size:24px;color:#d8eef0;\">调的五度循环</p>"
+        },
+        {
+          "id": "s8_l3",
+          "type": "text",
+          "left": 60,
+          "top": 292,
+          "width": 860,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffe0b8;\">五声调式的应用与表现特性</p>"
+        },
+        {
+          "id": "s8_note",
+          "type": "text",
+          "left": 60,
+          "top": 360,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(216,238,240,0.72);\">同一个宫音，五个调式，一个圈</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "深海环礁亮起，环礁上五个泊位与远处的五度环，片尾卡淡入",
+        "targets": [
+          "s8_next"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s8_next"
+          }
+        },
+        {
+          "type": "text",
+          "content": "下一集，看同宫系统的五个调。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s8_next"
+          }
+        },
+        {
+          "type": "text",
+          "content": "还有调的五度循环。"
+        }
+      ]
+    }
+  ]
+}

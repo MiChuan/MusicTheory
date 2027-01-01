@@ -1,0 +1,348 @@
+{
+ "pages": [
+  {
+   "id": "scene_1",
+   "order": 1,
+   "segment": "01",
+   "title": "同宫与五度",
+   "duration": 8,
+   "lines": [
+    "s01-1",
+    "s01-2"
+   ]
+  },
+  {
+   "id": "scene_2",
+   "order": 2,
+   "segment": "02",
+   "title": "同宫系统",
+   "duration": 28,
+   "lines": [
+    "s02-1",
+    "s02-2",
+    "s02-3",
+    "s02-4"
+   ]
+  },
+  {
+   "id": "scene_3",
+   "order": 3,
+   "segment": "03",
+   "title": "同宫的关系",
+   "duration": 24,
+   "lines": [
+    "s03-1",
+    "s03-2",
+    "s03-3",
+    "s03-4"
+   ]
+  },
+  {
+   "id": "scene_4",
+   "order": 4,
+   "segment": "04",
+   "title": "升号调",
+   "duration": 30,
+   "lines": [
+    "s04-1",
+    "s04-2",
+    "s04-3",
+    "s04-4"
+   ]
+  },
+  {
+   "id": "scene_5",
+   "order": 5,
+   "segment": "05",
+   "title": "调的五度循环",
+   "duration": 30,
+   "lines": [
+    "s05-1",
+    "s05-2",
+    "s05-3",
+    "s05-4"
+   ]
+  },
+  {
+   "id": "scene_6",
+   "order": 6,
+   "segment": "06",
+   "title": "怎么听，怎么用",
+   "duration": 30,
+   "lines": [
+    "s06-1",
+    "s06-2",
+    "s06-3",
+    "s06-4"
+   ]
+  },
+  {
+   "id": "scene_7",
+   "order": 7,
+   "segment": "07",
+   "title": "记住三句话",
+   "duration": 20,
+   "lines": [
+    "s07-1",
+    "s07-2",
+    "s07-3"
+   ]
+  },
+  {
+   "id": "scene_8",
+   "order": 8,
+   "segment": "08",
+   "title": "下一章",
+   "duration": 10,
+   "lines": [
+    "s08-1",
+    "s08-2"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "s01-1",
+   "page": "scene_1",
+   "pageNo": 1,
+   "dur": 8,
+   "targets": [
+    "s1_ring"
+   ]
+  },
+  {
+   "id": "s01-2",
+   "page": "scene_1",
+   "pageNo": 1,
+   "dur": 8,
+   "targets": [
+    "s1_ring"
+   ]
+  },
+  {
+   "id": "s02-1",
+   "page": "scene_2",
+   "pageNo": 2,
+   "dur": 28,
+   "targets": [
+    "s2_samegong"
+   ]
+  },
+  {
+   "id": "s02-2",
+   "page": "scene_2",
+   "pageNo": 2,
+   "dur": 28,
+   "targets": [
+    "s2_samegong"
+   ]
+  },
+  {
+   "id": "s02-3",
+   "page": "scene_2",
+   "pageNo": 2,
+   "dur": 28,
+   "targets": [
+    "s2_samegong"
+   ]
+  },
+  {
+   "id": "s02-4",
+   "page": "scene_2",
+   "pageNo": 2,
+   "dur": 28,
+   "targets": [
+    "s2_samegong"
+   ]
+  },
+  {
+   "id": "s03-1",
+   "page": "scene_3",
+   "pageNo": 3,
+   "dur": 24,
+   "targets": [
+    "s3_rel"
+   ]
+  },
+  {
+   "id": "s03-2",
+   "page": "scene_3",
+   "pageNo": 3,
+   "dur": 24,
+   "targets": [
+    "s3_rel"
+   ]
+  },
+  {
+   "id": "s03-3",
+   "page": "scene_3",
+   "pageNo": 3,
+   "dur": 24,
+   "targets": [
+    "s3_rel"
+   ]
+  },
+  {
+   "id": "s03-4",
+   "page": "scene_3",
+   "pageNo": 3,
+   "dur": 24,
+   "targets": [
+    "s3_rel"
+   ]
+  },
+  {
+   "id": "s04-1",
+   "page": "scene_4",
+   "pageNo": 4,
+   "dur": 30,
+   "targets": [
+    "s4_sharp"
+   ]
+  },
+  {
+   "id": "s04-2",
+   "page": "scene_4",
+   "pageNo": 4,
+   "dur": 30,
+   "targets": [
+    "s4_sharp"
+   ]
+  },
+  {
+   "id": "s04-3",
+   "page": "scene_4",
+   "pageNo": 4,
+   "dur": 30,
+   "targets": [
+    "s4_sharp"
+   ]
+  },
+  {
+   "id": "s04-4",
+   "page": "scene_4",
+   "pageNo": 4,
+   "dur": 30,
+   "targets": [
+    "s4_sharp"
+   ]
+  },
+  {
+   "id": "s05-1",
+   "page": "scene_5",
+   "pageNo": 5,
+   "dur": 30,
+   "targets": [
+    "s5_circle"
+   ]
+  },
+  {
+   "id": "s05-2",
+   "page": "scene_5",
+   "pageNo": 5,
+   "dur": 30,
+   "targets": [
+    "s5_circle"
+   ]
+  },
+  {
+   "id": "s05-3",
+   "page": "scene_5",
+   "pageNo": 5,
+   "dur": 30,
+   "targets": [
+    "s5_circle"
+   ]
+  },
+  {
+   "id": "s05-4",
+   "page": "scene_5",
+   "pageNo": 5,
+   "dur": 30,
+   "targets": [
+    "s5_circle"
+   ]
+  },
+  {
+   "id": "s06-1",
+   "page": "scene_6",
+   "pageNo": 6,
+   "dur": 30,
+   "targets": [
+    "s6_color"
+   ]
+  },
+  {
+   "id": "s06-2",
+   "page": "scene_6",
+   "pageNo": 6,
+   "dur": 30,
+   "targets": [
+    "s6_color"
+   ]
+  },
+  {
+   "id": "s06-3",
+   "page": "scene_6",
+   "pageNo": 6,
+   "dur": 30,
+   "targets": [
+    "s6_note"
+   ]
+  },
+  {
+   "id": "s06-4",
+   "page": "scene_6",
+   "pageNo": 6,
+   "dur": 30,
+   "targets": [
+    "s6_note"
+   ]
+  },
+  {
+   "id": "s07-1",
+   "page": "scene_7",
+   "pageNo": 7,
+   "dur": 20,
+   "targets": [
+    "s7_l1"
+   ]
+  },
+  {
+   "id": "s07-2",
+   "page": "scene_7",
+   "pageNo": 7,
+   "dur": 20,
+   "targets": [
+    "s7_l2"
+   ]
+  },
+  {
+   "id": "s07-3",
+   "page": "scene_7",
+   "pageNo": 7,
+   "dur": 20,
+   "targets": [
+    "s7_l3"
+   ]
+  },
+  {
+   "id": "s08-1",
+   "page": "scene_8",
+   "pageNo": 8,
+   "dur": 10,
+   "targets": [
+    "s8_next"
+   ]
+  },
+  {
+   "id": "s08-2",
+   "page": "scene_8",
+   "pageNo": 8,
+   "dur": 10,
+   "targets": [
+    "s8_next"
+   ]
+  }
+ ]
+}

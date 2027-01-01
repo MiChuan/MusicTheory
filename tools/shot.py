@@ -11,17 +11,15 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from chcfg import get  # noqa: E402
+import localserve  # noqa: E402
 
 ARGS = [
     "--no-proxy-server",
     "--ignore-gpu-blocklist",
-    "--enable-gpu-rasterization",
     "--use-gl=angle",
     "--use-angle=d3d11",
     "--force-device-scale-factor=1",
     "--hide-scrollbars",
-    "--disable-lcd-text",
-    "--font-render-hinting=none",
 ]
 
 
@@ -39,7 +37,8 @@ def main():
     os.makedirs(outdir, exist_ok=True)
     vw = a.w
     vh = round(vw * 9 / 16)
-    url = cfg["url"] + "?render=1&w=%d" % vw + ("&" + a.q if a.q else "")
+    srv, _origin = localserve.start()
+    url = localserve.rewrite(cfg["url"], _origin) + "?render=1&w=%d" % vw + ("&" + a.q if a.q else "")
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="msedge", headless=True, args=ARGS)
         page = browser.new_page(viewport={"width": vw, "height": vh}, device_scale_factor=1)
@@ -52,7 +51,7 @@ def main():
         except Exception as e:  # noqa: BLE001
             print("NOT READY:", e)
             for line in errs[:30]:
-                print("  ", line)
+                print("  ", line, flush=True)
             browser.close()
             sys.exit(1)
         gl = page.evaluate(
@@ -60,17 +59,18 @@ def main():
             " if (!g) return 'no webgl2'; const d = g.getExtension('WEBGL_debug_renderer_info');"
             " return d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : 'unknown'; }"
         )
-        print("GL:", gl)
+        print("GL:", gl, flush=True)
         for t in times:
             t0 = time.time()
             page.evaluate("(t) => window.__seek(t)", t)
             page.wait_for_timeout(30)
             path = os.path.join(outdir, "t_%06.2f.png" % t)
             page.screenshot(path=path, type="png")
-            print("shot %.2f  %.0f ms -> %s" % (t, (time.time() - t0) * 1000, path))
+            print("shot %.2f  %.0f ms -> %s" % (t, (time.time() - t0) * 1000, path), flush=True)
         for line in errs[:30]:
             print("LOG:", line)
         browser.close()
+    srv.shutdown()
 
 
 if __name__ == "__main__":

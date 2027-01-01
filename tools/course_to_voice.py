@@ -36,8 +36,20 @@ TTS_RULES = [
 ]
 
 
+# Chapter 05 (五声性调式) reading rules: 徵 zhǐ, 角 jué; solfege as 哆来咪索拉
+TTS_CH05 = [
+    (r"徵", "纸"),
+    (r"角", "决"),
+    (r"do\s*[、,，]\s*re\s*[、,，]\s*mi\s*[、,，]\s*sol\s*[、,，]\s*la", "哆、来、咪、索、拉"),
+    (r"do\s+re\s+mi\s+sol\s+la", "哆来咪索拉"),
+]
+
+
 def to_tts(text: str) -> str:
     out = text
+    if CHAPTER.startswith("ch05"):
+        for pat, rep in TTS_CH05:
+            out = re.sub(pat, rep, out)
     for pat, rep in TTS_RULES:
         out = re.sub(pat, rep, out)
     return out

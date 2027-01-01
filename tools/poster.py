@@ -11,6 +11,7 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from chcfg import get  # noqa: E402
+import localserve  # noqa: E402
 
 ARGS = ["--no-proxy-server", "--ignore-gpu-blocklist", "--enable-gpu-rasterization",
         "--use-gl=angle", "--use-angle=d3d11", "--force-device-scale-factor=1",
@@ -27,7 +28,8 @@ def main():
     cfg = get(a.chapter)
     out = a.out or cfg["poster_out"]
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    url = cfg["poster_url"] + "?w=%d&h=%d" % (a.w, a.h)
+    _srv, _origin = localserve.start()
+    url = localserve.rewrite(cfg["poster_url"], _origin) + "?w=%d&h=%d" % (a.w, a.h)
     with sync_playwright() as p:
         b = p.chromium.launch(channel="msedge", headless=True, args=ARGS)
         pg = b.new_page(viewport={"width": a.w, "height": a.h}, device_scale_factor=1)

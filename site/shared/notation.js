@@ -48,6 +48,13 @@ export const STD = {
     C3: { name: 'C 谱号', alias: '中音谱号', line: 3 },
     C4: { name: 'C 谱号', alias: '次中音谱号', line: 4 }
   },
+  wusheng: {
+    zheng: ['宫', '商', '角', '徵', '羽'],
+    pian: ['清角', '变徵', '变宫', '闰'],
+    imarks: { '清角': 'Ⅳ', '变徵': '♯Ⅳ', '变宫': 'Ⅶ', '闰': '♭Ⅶ' },
+    six: { 清角: 5, 变宫: 5 },
+    seven: { 清乐: ['清角', '变宫'], 雅乐: ['变徵', '变宫'], 燕乐: ['清角', '闰'] }
+  },
   degrees: [
     { n: 1, roman: 'Ⅰ', name: '主音', stable: true, primary: true },
     { n: 2, roman: 'Ⅱ', name: '上主音', stable: false, primary: false },
@@ -58,6 +65,14 @@ export const STD = {
     { n: 7, roman: 'Ⅶ', name: '导音', stable: false, primary: false }
   ]
 };
+
+// 五声阶名（第五章起）
+export function wuSheng(part = 'zheng') {
+  return STD.wusheng[part] || STD.wusheng.zheng;
+}
+export function pianMark(name) {
+  return STD.wusheng.imarks[name] || '';
+}
 
 // 调式音级（第四章起）：1..7 -> { roman, name, stable, primary }
 export function degree(n) {

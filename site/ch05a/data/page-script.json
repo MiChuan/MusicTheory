@@ -1,0 +1,861 @@
+{
+  "schema": "musictheory.ch05a.page-script/1",
+  "courseTitle": "五声调式：五声音阶、五种调式与音级特性",
+  "canvas": {
+    "w": 1000,
+    "h": 562.5,
+    "margin": 50
+  },
+  "zones": {
+    "hudBottom": 44,
+    "subtitleTop": 500,
+    "contentBottomMax": 495,
+    "note": "页面元素一律落在 50–950 × 50–495；500–562.5 留给影片字幕条；HUD 在 0–44。渲染时 ×1.92 映射到 1920×1080。"
+  },
+  "tokens": {
+    "ink": "#eaf7f6",
+    "accent": "#7fe3d0",
+    "sub": "#d8eef0",
+    "note": "rgba(216,238,240,0.72)",
+    "warm": "#ffe0b8"
+  },
+  "stageNote": "stage 是影片的 3D/SVG 视觉层，不属于 slide 文本元素；spotlight 的 elementId 可指向 elements 或 stage.targets。",
+  "scenes": [
+    {
+      "id": "scene_1",
+      "order": 1,
+      "segment": "01",
+      "title": "五声调式",
+      "duration": 10,
+      "elements": [
+        {
+          "id": "s1_kicker",
+          "type": "text",
+          "left": 60,
+          "top": 96,
+          "width": 300,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:#7fe3d0;\">第五章 · 上集</p>"
+        },
+        {
+          "id": "s1_title",
+          "type": "text",
+          "left": 60,
+          "top": 150,
+          "width": 540,
+          "height": 76,
+          "html": "<p style=\"font-size:36px;color:#eaf7f6;\"><strong>五声调式</strong></p>"
+        },
+        {
+          "id": "s1_sub",
+          "type": "text",
+          "left": 60,
+          "top": 244,
+          "width": 760,
+          "height": 58,
+          "html": "<p style=\"font-size:24px;color:#d8eef0;\">五个音，也能写出一条河</p>"
+        },
+        {
+          "id": "s1_hint",
+          "type": "text",
+          "left": 60,
+          "top": 318,
+          "width": 760,
+          "height": 49,
+          "html": "<p style=\"font-size:18px;color:#ffe0b8;\">五声音阶 · 五种调式 · 音级特性</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "晨光海面：五颗发光礁石沿弧线排开，最左一颗最大最亮，海面有缓慢波光与白浪",
+        "targets": [
+          "s1_ring"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s1_ring"
+          }
+        },
+        {
+          "type": "text",
+          "content": "你好。五个音，也能写出一整条河。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s1_hint"
+          }
+        },
+        {
+          "type": "text",
+          "content": "这一集，看五声调式。"
+        }
+      ]
+    },
+    {
+      "id": "scene_2",
+      "order": 2,
+      "segment": "02",
+      "title": "五声音阶",
+      "duration": 26,
+      "elements": [
+        {
+          "id": "s2_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#eaf7f6;\"><strong>五声音阶</strong></p>"
+        },
+        {
+          "id": "s2_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">按纯五度，连生五次</p>"
+        },
+        {
+          "id": "s2_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">五个音收进一个八度</p>"
+        },
+        {
+          "id": "s2_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">由低到高：宫 商 角 徵 羽</p>"
+        },
+        {
+          "id": "s2_r4",
+          "type": "text",
+          "left": 60,
+          "top": 290,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">唱名：do re mi sol la</p>"
+        },
+        {
+          "id": "s2_note",
+          "type": "text",
+          "left": 60,
+          "top": 358,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(216,238,240,0.72);\">阶名与唱名一一对应：宫=do，商=re，角=mi，徵=sol，羽=la</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "五度相生链：五根光柱按纯五度向右上升起，随后收拢成一八度内的五颗星，依次亮出宫商角徵羽",
+        "targets": [
+          "s2_fifths",
+          "s2_scale"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s2_fifths"
+          }
+        },
+        {
+          "type": "text",
+          "content": "从宫音起，连续向上生出五个纯五度，就得到五个音。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s2_scale"
+          }
+        },
+        {
+          "type": "text",
+          "content": "把这五个音收进同一个八度，就是五声音阶。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s2_scale"
+          }
+        },
+        {
+          "type": "text",
+          "content": "它们叫宫、商、角、徵、羽，唱名是 do、re、mi、sol、la。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s2_note"
+          }
+        },
+        {
+          "type": "text",
+          "content": "阶名读准了，后面的调式就好认了。"
+        }
+      ]
+    },
+    {
+      "id": "scene_3",
+      "order": 3,
+      "segment": "03",
+      "title": "五个音的台阶",
+      "duration": 24,
+      "elements": [
+        {
+          "id": "s3_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#eaf7f6;\"><strong>五个音的台阶</strong></p>"
+        },
+        {
+          "id": "s3_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">宫 — 商　大二度</p>"
+        },
+        {
+          "id": "s3_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">商 — 角　大二度</p>"
+        },
+        {
+          "id": "s3_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">角 — 徵　小三度</p>"
+        },
+        {
+          "id": "s3_r4",
+          "type": "text",
+          "left": 60,
+          "top": 290,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">徵 — 羽　大二度</p>"
+        },
+        {
+          "id": "s3_r5",
+          "type": "text",
+          "left": 60,
+          "top": 342,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">羽 — 宫　小三度</p>"
+        },
+        {
+          "id": "s3_note",
+          "type": "text",
+          "left": 60,
+          "top": 410,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(216,238,240,0.72);\">没有半音、没有三整音；宫—角为唯一大三度</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "五声环：五颗星围成一圈，宫—角一条金色大三度弧高亮，其余四段标大二度／小三度",
+        "targets": [
+          "s3_ring",
+          "s3_big3"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s3_ring"
+          }
+        },
+        {
+          "type": "text",
+          "content": "相邻两音之间，只有大二度和小三度。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s3_ring"
+          }
+        },
+        {
+          "type": "text",
+          "content": "没有半音，也没有三整音，所以听起来平和。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s3_big3"
+          }
+        },
+        {
+          "type": "text",
+          "content": "宫到角的大三度，是五声调式里唯一的大三度。"
+        }
+      ]
+    },
+    {
+      "id": "scene_4",
+      "order": 4,
+      "segment": "04",
+      "title": "五种五声调式",
+      "duration": 28,
+      "elements": [
+        {
+          "id": "s4_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#eaf7f6;\"><strong>五种五声调式</strong></p>"
+        },
+        {
+          "id": "s4_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">宫调式　以宫为主音</p>"
+        },
+        {
+          "id": "s4_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">商调式　以商为主音</p>"
+        },
+        {
+          "id": "s4_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">角调式　以角为主音</p>"
+        },
+        {
+          "id": "s4_r4",
+          "type": "text",
+          "left": 60,
+          "top": 290,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">徵调式　以徵为主音</p>"
+        },
+        {
+          "id": "s4_r5",
+          "type": "text",
+          "left": 60,
+          "top": 342,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">羽调式　以羽为主音</p>"
+        },
+        {
+          "id": "s4_note",
+          "type": "text",
+          "left": 60,
+          "top": 410,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(216,238,240,0.72);\">以 C 为宫：C 宫 · D 商 · E 角 · G 徵 · A 羽</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "海面五颗礁石围成环，主星依次在宫商角徵羽之间轮转点亮，中央浮出调名（C 宫 · D 商 · E 角 · G 徵 · A 羽）",
+        "targets": [
+          "s4_five"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s4_five"
+          }
+        },
+        {
+          "type": "text",
+          "content": "五声音阶里，每个音都能当主音。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s4_five"
+          }
+        },
+        {
+          "type": "text",
+          "content": "以哪个音为主音，就叫哪种调式。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s4_five"
+          }
+        },
+        {
+          "type": "text",
+          "content": "宫、商、角、徵、羽，一共五种五声调式。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s4_note"
+          }
+        },
+        {
+          "type": "text",
+          "content": "都以 C 为宫：C 宫、D 商、E 角、G 徵、A 羽。"
+        }
+      ]
+    },
+    {
+      "id": "scene_5",
+      "order": 5,
+      "segment": "05",
+      "title": "同主音调",
+      "duration": 26,
+      "elements": [
+        {
+          "id": "s5_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#eaf7f6;\"><strong>同主音调</strong></p>"
+        },
+        {
+          "id": "s5_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">主音相同，宫音不同</p>"
+        },
+        {
+          "id": "s5_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">五种调式各用一组音</p>"
+        },
+        {
+          "id": "s5_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">调号不同，色彩也不同</p>"
+        },
+        {
+          "id": "s5_note",
+          "type": "text",
+          "left": 60,
+          "top": 306,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(216,238,240,0.72);\">以 C 为主音：C 宫 · C 商 · C 角 · C 徵 · C 羽</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "同主音：中央主星固定为 C，五组五角礁环依次点亮，每组被点亮为宫音的一角位置各不相同",
+        "targets": [
+          "s5_same"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s5_same"
+          }
+        },
+        {
+          "type": "text",
+          "content": "主音相同、宫音不同的五种调式，叫同主音调。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s5_same"
+          }
+        },
+        {
+          "type": "text",
+          "content": "都拿 C 当主音，宫音却各不相同。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s5_same"
+          }
+        },
+        {
+          "type": "text",
+          "content": "宫音不同，调号不同，色彩也不同。"
+        }
+      ]
+    },
+    {
+      "id": "scene_6",
+      "order": 6,
+      "segment": "06",
+      "title": "五声调式的音级",
+      "duration": 28,
+      "elements": [
+        {
+          "id": "s6_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#eaf7f6;\"><strong>五声调式的音级</strong></p>"
+        },
+        {
+          "id": "s6_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">主音：最稳定</p>"
+        },
+        {
+          "id": "s6_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">四、五级：支撑主音，较稳定</p>"
+        },
+        {
+          "id": "s6_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#7fe3d0;\">其余音级：不稳定，趋向稳定音</p>"
+        },
+        {
+          "id": "s6_r4",
+          "type": "text",
+          "left": 60,
+          "top": 290,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">多声部：看和声配置</p>"
+        },
+        {
+          "id": "s6_note",
+          "type": "text",
+          "left": 60,
+          "top": 358,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(216,238,240,0.72);\">小三度也算级进，这是五声旋律的特点</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "五声环：主星加外环脉动，四、五级向主音连支撑弧；羽—宫、角—徵两段小三度标「级进」",
+        "targets": [
+          "s6_support"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s6_support"
+          }
+        },
+        {
+          "type": "text",
+          "content": "五声调式里，主音最稳定。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s6_support"
+          }
+        },
+        {
+          "type": "text",
+          "content": "四、五级音从上下支撑主音，也较稳定。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s6_support"
+          }
+        },
+        {
+          "type": "text",
+          "content": "其余的音不稳定，常向稳定音进行。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s6_support"
+          }
+        },
+        {
+          "type": "text",
+          "content": "多声部里，哪个音稳定，还要看和声怎么配。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s6_note"
+          }
+        },
+        {
+          "type": "text",
+          "content": "小三度也算级进，这是五声旋律的特点。"
+        }
+      ]
+    },
+    {
+      "id": "scene_7",
+      "order": 7,
+      "segment": "07",
+      "title": "记住三句话",
+      "duration": 20,
+      "elements": [
+        {
+          "id": "s7_title",
+          "type": "text",
+          "left": 60,
+          "top": 70,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#eaf7f6;\"><strong>记住三句话</strong></p>"
+        },
+        {
+          "id": "s7_l1",
+          "type": "text",
+          "left": 60,
+          "top": 158,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">五声：宫 商 角 徵 羽，只有大二度和小三度</p>"
+        },
+        {
+          "id": "s7_l2",
+          "type": "text",
+          "left": 60,
+          "top": 214,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">五种调式：谁当主音，就是哪种调式</p>"
+        },
+        {
+          "id": "s7_l3",
+          "type": "text",
+          "left": 60,
+          "top": 270,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#d8eef0;\">音级稳定：看主音，也看和声</p>"
+        },
+        {
+          "id": "s7_note",
+          "type": "text",
+          "left": 60,
+          "top": 340,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(216,238,240,0.72);\">阶名读音：徵 zhǐ · 角 jué</p>"
+        },
+        {
+          "id": "s7_next",
+          "type": "text",
+          "left": 60,
+          "top": 402,
+          "width": 720,
+          "height": 58,
+          "html": "<p style=\"font-size:24px;color:#7fe3d0;\"><strong>下一集 · 偏音与六声七声</strong></p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "五颗星连成一条起伏的潮线，海面渐亮，为下一集的偏音礁石留出画面",
+        "targets": [
+          "s7_l1",
+          "s7_l2"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s7_l1"
+          }
+        },
+        {
+          "type": "text",
+          "content": "五声：宫、商、角、徵、羽，只有大二度和小三度。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s7_l2"
+          }
+        },
+        {
+          "type": "text",
+          "content": "五种调式，只看谁当主音。"
+        }
+      ]
+    },
+    {
+      "id": "scene_8",
+      "order": 8,
+      "segment": "08",
+      "title": "下一集",
+      "duration": 18,
+      "elements": [
+        {
+          "id": "s8_title",
+          "type": "text",
+          "left": 60,
+          "top": 70,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#eaf7f6;\"><strong>下一集</strong></p>"
+        },
+        {
+          "id": "s8_l1",
+          "type": "text",
+          "left": 60,
+          "top": 156,
+          "width": 860,
+          "height": 58,
+          "html": "<p style=\"font-size:24px;color:#d8eef0;\">偏音：清角 · 变徵 · 变宫 · 闰</p>"
+        },
+        {
+          "id": "s8_l2",
+          "type": "text",
+          "left": 60,
+          "top": 222,
+          "width": 860,
+          "height": 58,
+          "html": "<p style=\"font-size:24px;color:#d8eef0;\">六声调式 · 七声调式</p>"
+        },
+        {
+          "id": "s8_l3",
+          "type": "text",
+          "left": 60,
+          "top": 292,
+          "width": 860,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffe0b8;\">阶名与音级标记</p>"
+        },
+        {
+          "id": "s8_note",
+          "type": "text",
+          "left": 60,
+          "top": 360,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(216,238,240,0.72);\">在五声的缝隙里，再放进两块新礁石</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "海面远处浮出两块新礁影子（角—徵之间、羽—宫之间），片尾卡淡入",
+        "targets": [
+          "s8_next"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s8_next"
+          }
+        },
+        {
+          "type": "text",
+          "content": "下一集，加进偏音，看六声和七声调式。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s8_next"
+          }
+        },
+        {
+          "type": "text",
+          "content": "再认一认阶名和它们的标记。"
+        }
+      ]
+    }
+  ]
+}

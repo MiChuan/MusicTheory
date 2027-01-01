@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>第五章 五声调式（中集）· 李重光《音乐理论基础（第二版）》</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "../vendor/three/three.module.min.js",
+    "three/addons/": "../vendor/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="frame">
+  <canvas id="gl" width="1920" height="1080"></canvas>
+
+  <div id="ui">
+    <div id="scrim"></div>
+
+    <div id="hud">
+      <div class="hud-l"><span class="dot"></span>李重光《音乐理论基础（第二版）》<span class="sep">/</span>第五章 以五声音阶为基础的各种调式 · 中集</div>
+      <div class="hud-r">EP.05B</div>
+    </div>
+
+    <svg id="board" viewBox="0 0 1920 1080" width="1920" height="1080">
+      <defs>
+        <radialGradient id="gAmber" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff2d6" stop-opacity="1"/>
+          <stop offset="22%" stop-color="#ffcf8a" stop-opacity="0.85"/>
+          <stop offset="55%" stop-color="#ffb45c" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="#ff9a3c" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="gBlue" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#eafaff" stop-opacity="1"/>
+          <stop offset="24%" stop-color="#9fe6ff" stop-opacity="0.8"/>
+          <stop offset="58%" stop-color="#5cc0ff" stop-opacity="0.24"/>
+          <stop offset="100%" stop-color="#3a8cff" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="gViolet" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f1ecff" stop-opacity="1"/>
+          <stop offset="24%" stop-color="#b79bff" stop-opacity="0.8"/>
+          <stop offset="58%" stop-color="#8a6cff" stop-opacity="0.24"/>
+          <stop offset="100%" stop-color="#5d3cff" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="gWhite" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+          <stop offset="26%" stop-color="#e8f0ff" stop-opacity="0.7"/>
+          <stop offset="60%" stop-color="#9db8f0" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#6f8cd8" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="gWarm" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fffaf0" stop-opacity="1"/>
+          <stop offset="26%" stop-color="#ffe9c9" stop-opacity="0.72"/>
+          <stop offset="62%" stop-color="#ffcf8a" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#ffb45c" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="glowS" x="-80%" y="-80%" width="260%" height="260%">
+          <feGaussianBlur stdDeviation="6" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="glowM" x="-80%" y="-80%" width="260%" height="260%">
+          <feGaussianBlur stdDeviation="14" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <g id="scenes"></g>
+    </svg>
+    <div id="pages"></div>
+
+
+    <div id="labels"></div>
+
+    <div id="endcard">
+      <div class="e-kicker">NEXT · 下集</div>
+      <div class="e-main">同宫与五度</div>
+      <div class="e-sub">同宫系统 · 调的五度循环 · 应用与表现特性</div>
+    </div>
+
+    <div id="sub"><span class="bar"></span><span id="subTxt"></span></div>
+    <div id="tc">00:00 / 03:00</div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
