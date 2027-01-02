@@ -1,0 +1,995 @@
+{
+  "schema": "musictheory.ch06a.page-script/1",
+  "courseTitle": "大调式与小调式：自然、和声、旋律三种形式",
+  "canvas": {
+    "w": 1000,
+    "h": 562.5,
+    "margin": 50
+  },
+  "zones": {
+    "hudBottom": 44,
+    "subtitleTop": 500,
+    "contentBottomMax": 495,
+    "note": "页面元素一律落在 50–950 × 50–495；500–562.5 留给影片字幕条；HUD 在 0–44。渲染时 ×1.92 映射到 1920×1080。"
+  },
+  "tokens": {
+    "ink": "#f4f8ff",
+    "accent": "#ffcf8f",
+    "sub": "#cfe1f5",
+    "note": "rgba(207,225,245,0.76)",
+    "warm": "#ffe6c0",
+    "ice": "#a8dcff",
+    "coral": "#ff9a86"
+  },
+  "stageNote": "stage 是影片的 3D/SVG 视觉层，不属于 slide 文本元素；spotlight 的 elementId 可指向 elements 或 stage.targets。",
+  "scenes": [
+    {
+      "id": "scene_1",
+      "order": 1,
+      "segment": "01",
+      "title": "大调式与小调式",
+      "duration": 12,
+      "elements": [
+        {
+          "id": "s1_kicker",
+          "type": "text",
+          "left": 60,
+          "top": 96,
+          "width": 300,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:#a8dcff;\">第六章 · 上集</p>"
+        },
+        {
+          "id": "s1_title",
+          "type": "text",
+          "left": 60,
+          "top": 150,
+          "width": 540,
+          "height": 76,
+          "html": "<p style=\"font-size:36px;color:#f4f8ff;\"><strong>大调式与小调式</strong></p>"
+        },
+        {
+          "id": "s1_sub",
+          "type": "text",
+          "left": 60,
+          "top": 244,
+          "width": 760,
+          "height": 58,
+          "html": "<p style=\"font-size:24px;color:#cfe1f5;\">同一座山，向阳坡明亮，背阴坡幽暗</p>"
+        },
+        {
+          "id": "s1_hint",
+          "type": "text",
+          "left": 60,
+          "top": 318,
+          "width": 760,
+          "height": 49,
+          "html": "<p style=\"font-size:18px;color:#ffe6c0;\">大调三种 · 小调三种 · 音级名称</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "山脚晨雾：右侧雪山山体，向阳坡暖金、背阴坡蓝紫；坡面各标「向阳坡 · 大调」「背阴坡 · 小调」",
+        "targets": [
+          "s1_slope",
+          "s1_hint"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s1_slope"
+          }
+        },
+        {
+          "type": "text",
+          "content": "你好。同一座雪山，向阳坡明亮，背阴坡幽暗。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s1_hint"
+          }
+        },
+        {
+          "type": "text",
+          "content": "这一集，看大调式和小调式。"
+        }
+      ]
+    },
+    {
+      "id": "scene_2",
+      "order": 2,
+      "segment": "02",
+      "title": "自然大调",
+      "duration": 26,
+      "elements": [
+        {
+          "id": "s2_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#f4f8ff;\"><strong>自然大调</strong></p>"
+        },
+        {
+          "id": "s2_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffcf8f;\">全 全 半 全 全 全 半</p>"
+        },
+        {
+          "id": "s2_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">C 大调：C D E F G A B C</p>"
+        },
+        {
+          "id": "s2_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffcf8f;\">Ⅰ — Ⅲ 大三度，明亮开朗</p>"
+        },
+        {
+          "id": "s2_r4",
+          "type": "text",
+          "left": 60,
+          "top": 290,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">第八个音，是高八度的主音</p>"
+        },
+        {
+          "id": "s2_note",
+          "type": "text",
+          "left": 60,
+          "top": 358,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(207,225,245,0.76);\">全音宽、半音窄：E–F 与 B–C 之间是半音</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "向阳坡七级雪阶：C D E F G A B C，半音处（E–F、B–C）台阶窄；Ⅰ—Ⅲ 金色大三度弧",
+        "targets": [
+          "s2_steps",
+          "s2_third",
+          "s2_note"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s2_steps"
+          }
+        },
+        {
+          "type": "text",
+          "content": "从主音出发，按全、全、半、全、全、全、半的顺序往上排，就是自然大调。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s2_steps"
+          }
+        },
+        {
+          "type": "text",
+          "content": "C 大调是它最清楚的样板。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s2_third"
+          }
+        },
+        {
+          "type": "text",
+          "content": "主音到第三级，是大三度，听起来明亮、开朗。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s2_note"
+          }
+        },
+        {
+          "type": "text",
+          "content": "七个音各不相同，第八个音，就是高八度的主音。"
+        }
+      ]
+    },
+    {
+      "id": "scene_3",
+      "order": 3,
+      "segment": "03",
+      "title": "和声大调",
+      "duration": 16,
+      "elements": [
+        {
+          "id": "s3_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#f4f8ff;\"><strong>和声大调</strong></p>"
+        },
+        {
+          "id": "s3_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffcf8f;\">降低 Ⅵ 级：A → A♭</p>"
+        },
+        {
+          "id": "s3_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">C 和声大调：C D E F G A♭ B C</p>"
+        },
+        {
+          "id": "s3_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffcf8f;\">♭Ⅵ — Ⅶ：增二度</p>"
+        },
+        {
+          "id": "s3_r4",
+          "type": "text",
+          "left": 60,
+          "top": 290,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">色彩：柔和、偏暗</p>"
+        },
+        {
+          "id": "s3_note",
+          "type": "text",
+          "left": 60,
+          "top": 358,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(207,225,245,0.76);\">和声大调：自然大调降低第六级</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "向阳坡七级雪阶：第六级下沉半格为 A♭，♭Ⅵ—Ⅶ 增二度弧（珊瑚色）",
+        "targets": [
+          "s3_flat6",
+          "s3_aug2",
+          "s3_note"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s3_flat6"
+          }
+        },
+        {
+          "type": "text",
+          "content": "把自然大调的第六级降低半音，就是和声大调。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s3_aug2"
+          }
+        },
+        {
+          "type": "text",
+          "content": "降六级和七级之间，出现了增二度。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s3_note"
+          }
+        },
+        {
+          "type": "text",
+          "content": "色彩比自然大调柔和，也暗一些。"
+        }
+      ]
+    },
+    {
+      "id": "scene_4",
+      "order": 4,
+      "segment": "04",
+      "title": "旋律大调",
+      "duration": 16,
+      "elements": [
+        {
+          "id": "s4_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#f4f8ff;\"><strong>旋律大调</strong></p>"
+        },
+        {
+          "id": "s4_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffcf8f;\">上行：同自然大调</p>"
+        },
+        {
+          "id": "s4_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">下行：降低 Ⅵ、Ⅶ 级</p>"
+        },
+        {
+          "id": "s4_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffcf8f;\">C 下行：C B♭ A♭ G F E D C</p>"
+        },
+        {
+          "id": "s4_note",
+          "type": "text",
+          "left": 60,
+          "top": 306,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(207,225,245,0.76);\">上行与下行不同，是旋律大调的特点</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "向阳坡雪阶：上行箭头同自然大调；下行箭头在 Ⅵ、Ⅶ 两级下沉半格",
+        "targets": [
+          "s4_up",
+          "s4_down",
+          "s4_note"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s4_up"
+          }
+        },
+        {
+          "type": "text",
+          "content": "旋律大调，上行和自然大调一样。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s4_down"
+          }
+        },
+        {
+          "type": "text",
+          "content": "下行时，把第六级、第七级都降低半音。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s4_note"
+          }
+        },
+        {
+          "type": "text",
+          "content": "上下行不同，旋律唱起来更顺口。"
+        }
+      ]
+    },
+    {
+      "id": "scene_5",
+      "order": 5,
+      "segment": "05",
+      "title": "自然小调",
+      "duration": 26,
+      "elements": [
+        {
+          "id": "s5_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#f4f8ff;\"><strong>自然小调</strong></p>"
+        },
+        {
+          "id": "s5_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffcf8f;\">全 半 全 全 半 全 全</p>"
+        },
+        {
+          "id": "s5_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">a 小调：A B C D E F G A</p>"
+        },
+        {
+          "id": "s5_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffcf8f;\">Ⅰ — Ⅲ 小三度，柔和幽暗</p>"
+        },
+        {
+          "id": "s5_r4",
+          "type": "text",
+          "left": 60,
+          "top": 290,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">第七级到主音：全音</p>"
+        },
+        {
+          "id": "s5_note",
+          "type": "text",
+          "left": 60,
+          "top": 358,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(207,225,245,0.76);\">a 小调与 C 大调共用一组音</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "背阴坡七级雪阶：A B C D E F G A，半音处（B–C、E–F）台阶窄；A—C 冰蓝小三度弧",
+        "targets": [
+          "s5_steps",
+          "s5_third",
+          "s5_note"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s5_steps"
+          }
+        },
+        {
+          "type": "text",
+          "content": "从主音出发，按全、半、全、全、半、全、全往上排，就是自然小调。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s5_steps"
+          }
+        },
+        {
+          "type": "text",
+          "content": "a 小调是它最清楚的样板，和 C 大调用同一组音。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s5_third"
+          }
+        },
+        {
+          "type": "text",
+          "content": "主音到第三级，是小三度，听起来柔和、幽暗。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s5_note"
+          }
+        },
+        {
+          "type": "text",
+          "content": "第七级到主音，还是全音。"
+        }
+      ]
+    },
+    {
+      "id": "scene_6",
+      "order": 6,
+      "segment": "06",
+      "title": "和声小调",
+      "duration": 22,
+      "elements": [
+        {
+          "id": "s6_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#f4f8ff;\"><strong>和声小调</strong></p>"
+        },
+        {
+          "id": "s6_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffcf8f;\">升高 Ⅶ 级：G → G♯</p>"
+        },
+        {
+          "id": "s6_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">a 和声小调：A B C D E F G♯ A</p>"
+        },
+        {
+          "id": "s6_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffcf8f;\">♯Ⅶ：导音，离主音半音</p>"
+        },
+        {
+          "id": "s6_r4",
+          "type": "text",
+          "left": 60,
+          "top": 290,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">♭Ⅵ — ♯Ⅶ：增二度</p>"
+        },
+        {
+          "id": "s6_note",
+          "type": "text",
+          "left": 60,
+          "top": 358,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(207,225,245,0.76);\">a 和声小调：最后一个音唱升 G</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "背阴坡七级雪阶：第七级升半格为 G♯，标「导音」；F–G♯ 珊瑚色增二度弧",
+        "targets": [
+          "s6_sharp7",
+          "s6_aug2",
+          "s6_note"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s6_sharp7"
+          }
+        },
+        {
+          "type": "text",
+          "content": "把自然小调的第七级升高半音，就是和声小调。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s6_sharp7"
+          }
+        },
+        {
+          "type": "text",
+          "content": "升高的第七级，离主音只差半音，叫导音。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s6_aug2"
+          }
+        },
+        {
+          "type": "text",
+          "content": "第六级到第七级，也出现了增二度。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s6_note"
+          }
+        },
+        {
+          "type": "text",
+          "content": "a 和声小调，最后一个音要唱升 G。"
+        }
+      ]
+    },
+    {
+      "id": "scene_7",
+      "order": 7,
+      "segment": "07",
+      "title": "旋律小调",
+      "duration": 18,
+      "elements": [
+        {
+          "id": "s7_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#f4f8ff;\"><strong>旋律小调</strong></p>"
+        },
+        {
+          "id": "s7_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffcf8f;\">上行：升高 Ⅵ、Ⅶ 级</p>"
+        },
+        {
+          "id": "s7_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">下行：还原，同自然小调</p>"
+        },
+        {
+          "id": "s7_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffcf8f;\">a 上行：A B C D E F♯ G♯ A</p>"
+        },
+        {
+          "id": "s7_r4",
+          "type": "text",
+          "left": 60,
+          "top": 290,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">a 下行：A G F E D C B A</p>"
+        },
+        {
+          "id": "s7_note",
+          "type": "text",
+          "left": 60,
+          "top": 358,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(207,225,245,0.76);\">口诀：上行升，下行还原</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "背阴坡雪阶：上行把 Ⅵ、Ⅶ 两级托升（F♯、G♯），下行还原",
+        "targets": [
+          "s7_up",
+          "s7_down",
+          "s7_note"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s7_up"
+          }
+        },
+        {
+          "type": "text",
+          "content": "旋律小调，上行时把第六级、第七级都升高半音。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s7_down"
+          }
+        },
+        {
+          "type": "text",
+          "content": "下行时，再还原回去，和自然小调一样。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s7_note"
+          }
+        },
+        {
+          "type": "text",
+          "content": "上行升，下行还原，这是旋律小调的口诀。"
+        }
+      ]
+    },
+    {
+      "id": "scene_8",
+      "order": 8,
+      "segment": "08",
+      "title": "音级的标记和名称",
+      "duration": 24,
+      "elements": [
+        {
+          "id": "s8_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#f4f8ff;\"><strong>音级的标记和名称</strong></p>"
+        },
+        {
+          "id": "s8_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffcf8f;\">Ⅰ 主音 · Ⅱ 上主音 · Ⅲ 中音</p>"
+        },
+        {
+          "id": "s8_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">Ⅳ 下属音 · Ⅴ 属音 · Ⅵ 下中音</p>"
+        },
+        {
+          "id": "s8_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffcf8f;\">Ⅶ 导音；名称不随调式改变</p>"
+        },
+        {
+          "id": "s8_r4",
+          "type": "text",
+          "left": 60,
+          "top": 290,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">自然小调 Ⅶ 升高半音，才是导音</p>"
+        },
+        {
+          "id": "s8_note",
+          "type": "text",
+          "left": 60,
+          "top": 358,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(207,225,245,0.76);\">七个名称大小调通用；罗马数字用衬线正体</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "七根石柱：Ⅰ–Ⅶ 罗马数字 + 名称；Ⅶ 柱旁标「升高半音 = 导音」",
+        "targets": [
+          "s8_roman",
+          "s8_note",
+          "s8_lead"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s8_roman"
+          }
+        },
+        {
+          "type": "text",
+          "content": "七个音级，用罗马数字一到七标记。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s8_roman"
+          }
+        },
+        {
+          "type": "text",
+          "content": "从下到上：主音、上主音、中音、下属音、属音、下中音、导音。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s8_note"
+          }
+        },
+        {
+          "type": "text",
+          "content": "名称不随调式改变，大小调都一样。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s8_lead"
+          }
+        },
+        {
+          "type": "text",
+          "content": "自然小调的第七级，升高半音，才成为导音。"
+        }
+      ]
+    },
+    {
+      "id": "scene_9",
+      "order": 9,
+      "segment": "09",
+      "title": "记住两句话",
+      "duration": 20,
+      "elements": [
+        {
+          "id": "s9_title",
+          "type": "text",
+          "left": 60,
+          "top": 70,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#f4f8ff;\"><strong>记住两句话</strong></p>"
+        },
+        {
+          "id": "s9_l1",
+          "type": "text",
+          "left": 60,
+          "top": 158,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">大调三种、小调三种：自然、和声、旋律</p>"
+        },
+        {
+          "id": "s9_l2",
+          "type": "text",
+          "left": 60,
+          "top": 214,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">变音都在 Ⅵ、Ⅶ 级：和声改一级</p>"
+        },
+        {
+          "id": "s9_l3",
+          "type": "text",
+          "left": 60,
+          "top": 270,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">旋律看上下行；小调 Ⅶ 升高才是导音</p>"
+        },
+        {
+          "id": "s9_note",
+          "type": "text",
+          "left": 60,
+          "top": 340,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(207,225,245,0.76);\">下一集 · 调的关系</p>"
+        },
+        {
+          "id": "s9_next",
+          "type": "text",
+          "left": 60,
+          "top": 402,
+          "width": 720,
+          "height": 58,
+          "html": "<p style=\"font-size:24px;color:#ffcf8f;\"><strong>下一集 · 调的关系</strong></p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "六条音阶缩略弧并排（三种大调 / 三种小调），变音级珊瑚色高亮；雾散，露出山腰雪脊",
+        "targets": [
+          "s9_l1",
+          "s9_l2",
+          "s9_next"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s9_l1"
+          }
+        },
+        {
+          "type": "text",
+          "content": "大调三种：自然、和声、旋律；小调也有三种。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s9_l2"
+          }
+        },
+        {
+          "type": "text",
+          "content": "和声改一级，旋律看上下行，变音都在第六、七级。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s9_next"
+          }
+        },
+        {
+          "type": "text",
+          "content": "下一集，看这些调之间，有什么关系。"
+        }
+      ]
+    }
+  ]
+}

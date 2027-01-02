@@ -90,6 +90,8 @@ export function createUI(tl) {
         const parts = splitSub(cur.text);
         subTxt.classList.toggle('two', parts.length > 1);
         subTxt.innerHTML = parts.map((x) => '<span class="ln">' + x + '</span>').join('');
+        const n = cur.text.length;
+        subTxt.style.fontSize = parts.length > 1 ? '' : (n > 36 ? '30px' : (n > 32 ? '34px' : ''));
       }
       const a = Math.min(1, Math.max(0, (t - cur.t0 + 0.12) / 0.18)) * Math.min(1, Math.max(0, (cur.t1 + 0.22 - t) / 0.18));
       subEl.style.opacity = a.toFixed(3);

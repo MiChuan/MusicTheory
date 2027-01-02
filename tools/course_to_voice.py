@@ -44,11 +44,24 @@ TTS_CH05 = [
     (r"do\s+re\s+mi\s+sol\s+la", "哆来咪索拉"),
 ]
 
+# Chapter 06 (大小调式) reading rules: key names keep the letter and read 「大调 / 小调」
+TTS_CH06 = [
+    (r"([A-Ga-g])\s*(大调|小调)", r"\1\2"),
+    (r"([A-G])\s*利底亚", r"\1利底亚"),
+    (r"([A-G])\s*混合利底亚", r"\1混合利底亚"),
+    (r"([A-G])\s*多利亚", r"\1多利亚"),
+    (r"([A-G])\s*弗里几亚", r"\1弗里几亚"),
+    (r"([A-G])\s*洛克里亚", r"\1洛克里亚"),
+]
+
 
 def to_tts(text: str) -> str:
     out = text
     if CHAPTER.startswith("ch05"):
         for pat, rep in TTS_CH05:
+            out = re.sub(pat, rep, out)
+    if CHAPTER.startswith("ch06"):
+        for pat, rep in TTS_CH06:
             out = re.sub(pat, rep, out)
     for pat, rep in TTS_RULES:
         out = re.sub(pat, rep, out)

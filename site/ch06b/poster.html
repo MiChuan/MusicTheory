@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>第六章 大调式和小调式（中集） · 课程海报</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/poster.css">
+<script type="importmap">
+{ "imports": { "three": "../vendor/three/three.module.min.js", "three/addons/": "../vendor/jsm/" } }
+</script>
+</head>
+<body>
+<div id="frame">
+  <canvas id="gl" width="1920" height="1440"></canvas>
+  <div id="ui">
+    <div id="pscrim"></div>
+    <div id="phud"><span class="dot"></span>李重光《音乐理论基础（第二版）》<span class="sep">/</span>第六章 大调式和小调式 作品中调的明确法 · 中集<span class="r">EP.06B · 180s</span></div>
+    <div id="ptitle">
+      <div class="pk">CHAPTER 06 · 中集</div>
+      <div class="pm">调的关系</div>
+      <div class="prule"></div>
+      <div class="ps">关系大小调 · 同主音大小调 · 十五调</div>
+      <div class="pd">第 4–6 节 —— 同一条山脊，两面坡</div>
+    </div>
+    <div id="pdata">
+      <div class="row"><b>关系大小调</b><span>同调号 · 同音列</span></div>
+      <div class="row"><b>同主音大小调</b><span>调号差 3 个</span></div>
+      <div class="row"><b>15 大调</b><span>0 → 7♯</span></div>
+      <div class="row"><b>15 小调</b><span>0 → 7♭</span></div>
+      <div class="row"><b>稳定音级</b><span>Ⅰ Ⅲ Ⅴ</span></div>
+      <div class="row"><b>正音级</b><span>Ⅰ Ⅳ Ⅴ</span></div>
+    </div>
+    <svg id="pboard" viewBox="0 0 1920 1440" width="1920" height="1440"><g id="art"></g></svg>
+    <div id="labels"></div>
+    <div id="pfoot">第一章 音及音高　→　第二章 音律　→　第三章 记谱法　→　第四章 调式总论　→　第五章 五声调式　→　第六章 大小调式<span class="r">记法标准 · 中国音乐家协会通行规范</span></div>
+  </div>
+</div>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var w = parseInt(q.get('w') || '7680', 10);
+    var h = parseInt(q.get('h') || '5760', 10);
+    var k = w / 1920;
+    var c = document.getElementById('gl');
+    c.width = w; c.height = h;
+    c.style.width = '1920px'; c.style.height = '1440px';
+    document.documentElement.style.width = w + 'px';
+    document.documentElement.style.height = h + 'px';
+    document.body.style.width = w + 'px';
+    document.body.style.height = h + 'px';
+    var f = document.getElementById('frame');
+    f.style.left = '0'; f.style.top = '0';
+    f.style.transformOrigin = '0 0';
+    f.style.transform = 'scale(' + k + ')';
+  })();
+</script>
+<script type="module" src="js/poster.js"></script>
+</body>
+</html>

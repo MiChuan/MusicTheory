@@ -66,6 +66,82 @@ export const STD = {
   ]
 };
 
+// 大小调式（第六章起）：六种形式、15 大调 / 15 关系小调、特种自然大小调
+STD.majorMinor = {
+  forms: {
+    '自然大调': { tonic: 'C', scale: ['C', 'D', 'E', 'F', 'G', 'A', 'B', 'C'], changed: [], intervals: '全全半全全全半', feature: 'Ⅰ—Ⅲ 大三度' },
+    '和声大调': { tonic: 'C', scale: ['C', 'D', 'E', 'F', 'G', 'A♭', 'B', 'C'], changed: [6], intervals: '全全半全全半增二', feature: '♭Ⅵ—Ⅶ 增二度' },
+    '旋律大调': { tonic: 'C', up: ['C', 'D', 'E', 'F', 'G', 'A', 'B', 'C'], down: ['C', 'B♭', 'A♭', 'G', 'F', 'E', 'D', 'C'], changed: [6, 7], feature: '上行同自然大调，下行降 Ⅵ Ⅶ' },
+    '自然小调': { tonic: 'a', scale: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'A'], changed: [], intervals: '全半全全半全全', feature: 'Ⅰ—Ⅲ 小三度' },
+    '和声小调': { tonic: 'a', scale: ['A', 'B', 'C', 'D', 'E', 'F', 'G♯', 'A'], changed: [7], intervals: '全半全全半增二半', feature: '♯Ⅶ 导音；♭Ⅵ—♯Ⅶ 增二度' },
+    '旋律小调': { tonic: 'a', up: ['A', 'B', 'C', 'D', 'E', 'F♯', 'G♯', 'A'], down: ['A', 'G', 'F', 'E', 'D', 'C', 'B', 'A'], changed: [6, 7], feature: '上行升 Ⅵ Ⅶ，下行还原' }
+  },
+  keys: [
+    { sig: '0', major: 'C', minor: 'a' },
+    { sig: '1♯', major: 'G', minor: 'e' },
+    { sig: '2♯', major: 'D', minor: 'b' },
+    { sig: '3♯', major: 'A', minor: 'f♯' },
+    { sig: '4♯', major: 'E', minor: 'c♯' },
+    { sig: '5♯', major: 'B', minor: 'g♯' },
+    { sig: '6♯', major: 'F♯', minor: 'd♯' },
+    { sig: '7♯', major: 'C♯', minor: 'a♯' },
+    { sig: '1♭', major: 'F', minor: 'd' },
+    { sig: '2♭', major: 'B♭', minor: 'g' },
+    { sig: '3♭', major: 'E♭', minor: 'c' },
+    { sig: '4♭', major: 'A♭', minor: 'f' },
+    { sig: '5♭', major: 'D♭', minor: 'b♭' },
+    { sig: '6♭', major: 'G♭', minor: 'e♭' },
+    { sig: '7♭', major: 'C♭', minor: 'a♭' }
+  ],
+  special: {
+    major: [
+      { name: '利底亚', change: '♯Ⅳ', about: '自然大调升高第四级' },
+      { name: '混合利底亚', change: '♭Ⅶ', about: '自然大调降低第七级' }
+    ],
+    minor: [
+      { name: '多利亚', change: '♯Ⅵ', about: '自然小调升高第六级' },
+      { name: '弗里几亚', change: '♭Ⅱ', about: '自然小调降低第二级' },
+      { name: '洛克里亚', change: '♭Ⅱ ♭Ⅴ', about: '自然小调降低第二、第五级' }
+    ]
+  },
+  modes: [
+    { tonic: 'C', name: '伊奥尼亚', change: '', equals: '自然大调' },
+    { tonic: 'D', name: '多利亚', change: '♯Ⅵ', equals: '' },
+    { tonic: 'E', name: '弗里几亚', change: '♭Ⅱ', equals: '' },
+    { tonic: 'F', name: '利底亚', change: '♯Ⅳ', equals: '' },
+    { tonic: 'G', name: '混合利底亚', change: '♭Ⅶ', equals: '' },
+    { tonic: 'A', name: '爱奥利亚', change: '', equals: '自然小调' },
+    { tonic: 'B', name: '洛克里亚', change: '♭Ⅱ ♭Ⅴ', equals: '' }
+  ],
+  whiteKeys: ['C', 'D', 'E', 'F', 'G', 'A', 'B'],
+  determine: [
+    '看调号：一对关系大小调候选',
+    '看临时变音记号：♯Ⅶ → 和声小调，♭Ⅵ → 和声大调',
+    '看主音：首尾音 / 末音；主和弦：大三 → 大调，小三 → 小调',
+    '几条线索合起来综合判断'
+  ]
+};
+
+// 大小调式取数（第六章起）
+export function majorMinor() { return STD.majorMinor; }
+export function majorMinorForm(name, dir = 'scale') {
+  const f = STD.majorMinor.forms[name];
+  if (!f) throw new Error('bad major/minor form: ' + name);
+  return dir === 'up' || dir === 'down' ? f[dir] : f.scale;
+}
+export function keyTable() { return STD.majorMinor.keys; }
+export function keyPair(sig) {
+  const k = STD.majorMinor.keys.find((x) => x.sig === sig);
+  if (!k) throw new Error('bad key signature: ' + sig);
+  return k;
+}
+export function keySigOf(tonic) {
+  const k = STD.majorMinor.keys.find((x) => x.major === tonic || x.minor === tonic);
+  return k || null;
+}
+export function churchModes() { return STD.majorMinor.modes; }
+export function specialModes(part = 'major') { return STD.majorMinor.special[part] || []; }
+
 // 五声阶名（第五章起）
 export function wuSheng(part = 'zheng') {
   return STD.wusheng[part] || STD.wusheng.zheng;
