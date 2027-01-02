@@ -55,6 +55,13 @@ TTS_CH06 = [
 ]
 
 
+
+# Chapter 07 (音程) reading rules: 「C 到 E」 keep zh; interval names read as-is; em dash read as 到
+TTS_CH07 = [
+    (r"([A-Ga-g])\s*—\s*([A-Ga-g])", r"\1到\2"),
+    (r"([A-Ga-g])\s*(到)\s*([A-Ga-g])", r"\1\2\3"),
+]
+
 def to_tts(text: str) -> str:
     out = text
     if CHAPTER.startswith("ch05"):
@@ -62,6 +69,9 @@ def to_tts(text: str) -> str:
             out = re.sub(pat, rep, out)
     if CHAPTER.startswith("ch06"):
         for pat, rep in TTS_CH06:
+            out = re.sub(pat, rep, out)
+    if CHAPTER.startswith("ch07"):
+        for pat, rep in TTS_CH07:
             out = re.sub(pat, rep, out)
     for pat, rep in TTS_RULES:
         out = re.sub(pat, rep, out)

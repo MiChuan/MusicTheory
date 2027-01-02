@@ -122,6 +122,90 @@ STD.majorMinor = {
   ]
 };
 
+// 音程（第七章起）：自然音程 14 种、变化音程、转位、协和分类、等音程、调式中的音程
+STD.intervals = {
+  natural: [
+    { name: '纯一度', sym: 'C—C', semis: 0, tones: '0', cat: '纯' },
+    { name: '小二度', sym: 'C—D♭', semis: 1, tones: '½', cat: '小' },
+    { name: '大二度', sym: 'C—D', semis: 2, tones: '1', cat: '大' },
+    { name: '小三度', sym: 'C—E♭', semis: 3, tones: '1½', cat: '小' },
+    { name: '大三度', sym: 'C—E', semis: 4, tones: '2', cat: '大' },
+    { name: '纯四度', sym: 'C—F', semis: 5, tones: '2½', cat: '纯' },
+    { name: '增四度', sym: 'F—B', semis: 6, tones: '3', cat: '增四（三全音）' },
+    { name: '减五度', sym: 'B—F', semis: 6, tones: '3', cat: '减五（三全音）' },
+    { name: '纯五度', sym: 'C—G', semis: 7, tones: '3½', cat: '纯' },
+    { name: '小六度', sym: 'C—A♭', semis: 8, tones: '4', cat: '小' },
+    { name: '大六度', sym: 'C—A', semis: 9, tones: '4½', cat: '大' },
+    { name: '小七度', sym: 'C—B♭', semis: 10, tones: '5', cat: '小' },
+    { name: '大七度', sym: 'C—B', semis: 11, tones: '5½', cat: '大' },
+    { name: '纯八度', sym: 'C—C', semis: 12, tones: '6', cat: '纯' }
+  ],
+  chromatic: [
+    { name: '增二度', sym: 'C—D♯', semis: 3 },
+    { name: '减四度', sym: 'C—F♭', semis: 4 }
+  ],
+  inversionLevels: [
+    { from: 1, to: 8 }, { from: 2, to: 7 }, { from: 3, to: 6 }, { from: 4, to: 5 },
+    { from: 5, to: 4 }, { from: 6, to: 3 }, { from: 7, to: 2 }, { from: 8, to: 1 }
+  ],
+  inversionQuality: [
+    { from: '纯', to: '纯' }, { from: '大', to: '小' }, { from: '小', to: '大' }, { from: '增', to: '减' }, { from: '减', to: '增' }
+  ],
+  consonance: {
+    '极完全协和': ['纯一度', '纯八度'],
+    '完全协和': ['纯四度', '纯五度'],
+    '不完全协和': ['大三度', '小三度', '大六度', '小六度'],
+    '不协和': ['大二度', '小二度', '大七度', '小七度', '增四度', '减五度']
+  },
+  enharmonic: [
+    { a: 'C♯—E 小三度', b: 'D♭—E 增二度', same: '3 半音，名称不同' },
+    { a: 'C♯—E 小三度', b: 'D♭—F♭ 小三度', same: '3 半音，名称相同' }
+  ],
+  modes: {
+    major: ['大二', '大三', '纯四', '纯五', '大六', '大七', '纯八'],
+    minorNatural: ['大二', '小三', '纯四', '纯五', '小六', '小七', '纯八'],
+    minorHarmonic: ['大二', '小三', '纯四', '纯五', '小六', '大七', '纯八']
+  },
+  resolution: [
+    { from: 'F—B 增四度', move: '向外扩大', to: 'E—C 小六度' },
+    { from: 'B—F 减五度', move: '向内缩小', to: 'C—E 大三度' }
+  ]
+};
+
+// 音程取数（第七章起）
+export function naturalIntervals() { return STD.intervals.natural; }
+export function intervalByName(name) {
+  const it = STD.intervals.natural.find((x) => x.name === name);
+  if (!it) throw new Error('bad interval: ' + name);
+  return it;
+}
+export function consonanceGroups() { return STD.intervals.consonance; }
+export function consonanceOf(name) {
+  const c = STD.intervals.consonance;
+  for (const k of Object.keys(c)) if (c[k].indexOf(name) >= 0) return k;
+  return '不协和';
+}
+export function invertDegree(n) {
+  const row = STD.intervals.inversionLevels.find((x) => x.from === n);
+  if (!row) throw new Error('bad degree: ' + n);
+  return row.to;
+}
+export function invertQuality(q) {
+  const row = STD.intervals.inversionQuality.find((x) => x.from === q);
+  if (!row) throw new Error('bad quality: ' + q);
+  return row.to;
+}
+export function invertInterval(name) {
+  const m = /^(纯|大|小|增|减)([一二三四五六七八])度$/.exec(name);
+  if (!m) throw new Error('bad interval name: ' + name);
+  const CN = '一二三四五六七八';
+  const n = CN.indexOf(m[2]) + 1;
+  return invertQuality(m[1]) + CN[invertDegree(n) - 1] + '度';
+}
+export function intervalModes(kind = 'major') { return STD.intervals.modes[kind]; }
+export function intervalResolution() { return STD.intervals.resolution; }
+export function enharmonicPairs() { return STD.intervals.enharmonic; }
+
 // 大小调式取数（第六章起）
 export function majorMinor() { return STD.majorMinor; }
 export function majorMinorForm(name, dir = 'scale') {

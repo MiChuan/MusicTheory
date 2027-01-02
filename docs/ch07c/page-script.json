@@ -1,0 +1,999 @@
+{
+  "schema": "musictheory.ch07c.page-script/1",
+  "courseTitle": "音程的秩序：稳定音程、调式中的音程与解决",
+  "canvas": {
+    "w": 1000,
+    "h": 562.5,
+    "margin": 50
+  },
+  "zones": {
+    "hudBottom": 44,
+    "subtitleTop": 500,
+    "contentBottomMax": 495,
+    "note": "页面元素一律落在 50–950 × 50–495；500–562.5 留给影片字幕条；HUD 在 0–44。渲染时 ×1.92 映射到 1920×1080。"
+  },
+  "tokens": {
+    "ink": "#f4f8ff",
+    "accent": "#ffcf8f",
+    "sub": "#cfe1f5",
+    "note": "rgba(207,225,245,0.76)",
+    "warm": "#ffe6c0",
+    "ice": "#6fe0d2",
+    "coral": "#ff8f7a"
+  },
+  "stageNote": "stage 是影片的 3D/SVG 视觉层，不属于 slide 文本元素；spotlight 的 elementId 可指向 elements 或 stage.targets。",
+  "scenes": [
+    {
+      "id": "scene_1",
+      "order": 1,
+      "segment": "01",
+      "title": "音程的秩序",
+      "duration": 10,
+      "elements": [
+        {
+          "id": "s1_kicker",
+          "type": "text",
+          "left": 60,
+          "top": 96,
+          "width": 300,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:#6fe0d2;\">第七章 · 下集</p>"
+        },
+        {
+          "id": "s1_title",
+          "type": "text",
+          "left": 60,
+          "top": 150,
+          "width": 540,
+          "height": 76,
+          "html": "<p style=\"font-size:36px;color:#f4f8ff;\"><strong>音程的秩序</strong></p>"
+        },
+        {
+          "id": "s1_sub",
+          "type": "text",
+          "left": 60,
+          "top": 244,
+          "width": 760,
+          "height": 58,
+          "html": "<p style=\"font-size:24px;color:#cfe1f5;\">镜海的水面，倒映着整座山</p>"
+        },
+        {
+          "id": "s1_hint",
+          "type": "text",
+          "left": 60,
+          "top": 318,
+          "width": 760,
+          "height": 49,
+          "html": "<p style=\"font-size:18px;color:#ffe6c0;\">稳定与不稳定 · 调式中的音程 · 解决 · 应用与表现</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "镜海暮色：湖面平静如镜，倒映秋林与远山，天边橙紫；湖心一枚晚霞光点",
+        "targets": [
+          "s1_lake",
+          "s1_hint"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s1_lake"
+          }
+        },
+        {
+          "type": "text",
+          "content": "你好。镜海的水面，倒映着整座山。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s1_hint"
+          }
+        },
+        {
+          "type": "text",
+          "content": "这一集，看音程在调式里怎么用。"
+        }
+      ]
+    },
+    {
+      "id": "scene_2",
+      "order": 2,
+      "segment": "02",
+      "title": "稳定与不稳定音程",
+      "duration": 24,
+      "elements": [
+        {
+          "id": "s2_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#f4f8ff;\"><strong>稳定与不稳定音程</strong></p>"
+        },
+        {
+          "id": "s2_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffcf8f;\">稳定音级：Ⅰ Ⅲ Ⅴ</p>"
+        },
+        {
+          "id": "s2_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">稳定音程：由稳定音级构成</p>"
+        },
+        {
+          "id": "s2_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffcf8f;\">不稳定音程：含不稳定音级</p>"
+        },
+        {
+          "id": "s2_r4",
+          "type": "text",
+          "left": 60,
+          "top": 290,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">协和 ≠ 稳定：C—A 大六度</p>"
+        },
+        {
+          "id": "s2_note",
+          "type": "text",
+          "left": 60,
+          "top": 358,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(207,225,245,0.76);\">不稳定音级要落回稳定音级</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "倒影台阶 Ⅰ Ⅲ Ⅴ 亮金；Ⅰ—Ⅵ 青色大六度弧，A 标「不稳定」，箭头 A→G",
+        "targets": [
+          "s2_stable",
+          "s2_unstable",
+          "s2_calma",
+          "s2_why"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s2_stable"
+          }
+        },
+        {
+          "type": "text",
+          "content": "由稳定音级构成的音程，叫稳定音程。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s2_unstable"
+          }
+        },
+        {
+          "type": "text",
+          "content": "含有不稳定音级的，是不稳定音程。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s2_calma"
+          }
+        },
+        {
+          "type": "text",
+          "content": "协和音程不一定稳定，比如 C 到 A 的大六度。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s2_why"
+          }
+        },
+        {
+          "type": "text",
+          "content": "A 是第六级，不稳定，要落回稳定音。"
+        }
+      ]
+    },
+    {
+      "id": "scene_3",
+      "order": 3,
+      "segment": "03",
+      "title": "调式音程 · 大调",
+      "duration": 24,
+      "elements": [
+        {
+          "id": "s3_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#f4f8ff;\"><strong>调式音程 · 大调</strong></p>"
+        },
+        {
+          "id": "s3_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffcf8f;\">C 大调：大二 大三 纯四 纯五 大六 大七 纯八</p>"
+        },
+        {
+          "id": "s3_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">稳定：Ⅰ—Ⅲ · Ⅰ—Ⅴ · Ⅲ—Ⅴ</p>"
+        },
+        {
+          "id": "s3_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffcf8f;\">含 Ⅱ Ⅳ Ⅵ Ⅶ 的都不稳定</p>"
+        },
+        {
+          "id": "s3_r4",
+          "type": "text",
+          "left": 60,
+          "top": 290,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">C—E 大三度 · C—G 纯五度</p>"
+        },
+        {
+          "id": "s3_note",
+          "type": "text",
+          "left": 60,
+          "top": 358,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(207,225,245,0.76);\">从主音往上数，大调的音程各不相同</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "七级音程阶梯（C 起）：每级标音程名；Ⅰ Ⅲ Ⅴ 金三角「稳定音程」，其余点珊瑚",
+        "targets": [
+          "s3_scale",
+          "s3_stable",
+          "s3_ex",
+          "s3_rest"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s3_scale"
+          }
+        },
+        {
+          "type": "text",
+          "content": "C 大调里从主音数上去：大二、大三、纯四、纯五、大六、大七、纯八。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s3_stable"
+          }
+        },
+        {
+          "type": "text",
+          "content": "由第一、第三、第五级组成的，是稳定音程。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s3_ex"
+          }
+        },
+        {
+          "type": "text",
+          "content": "C 到 E、C 到 G，都稳定。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s3_rest"
+          }
+        },
+        {
+          "type": "text",
+          "content": "含第二、第四、第六、第七级的，都不稳定。"
+        }
+      ]
+    },
+    {
+      "id": "scene_4",
+      "order": 4,
+      "segment": "04",
+      "title": "调式音程 · 小调",
+      "duration": 24,
+      "elements": [
+        {
+          "id": "s4_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#f4f8ff;\"><strong>调式音程 · 小调</strong></p>"
+        },
+        {
+          "id": "s4_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffcf8f;\">a 自然小调：小三度 · 纯五度 · 小七度</p>"
+        },
+        {
+          "id": "s4_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">和声小调：升 Ⅶ 级</p>"
+        },
+        {
+          "id": "s4_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffcf8f;\">F—G♯：Ⅵ—♯Ⅶ 增二度</p>"
+        },
+        {
+          "id": "s4_r4",
+          "type": "text",
+          "left": 60,
+          "top": 290,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">换一级，性质就变</p>"
+        },
+        {
+          "id": "s4_note",
+          "type": "text",
+          "left": 60,
+          "top": 358,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(207,225,245,0.76);\">同一个音程，写在哪一级上，性质会不同</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "两条并排阶梯：a 自然小调 / a 和声小调（G♯ 升起半格，珊瑚）；F—G♯ 增二度弧",
+        "targets": [
+          "s4_nat",
+          "s4_harm",
+          "s4_ex",
+          "s4_why"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s4_nat"
+          }
+        },
+        {
+          "type": "text",
+          "content": "a 自然小调里，主音到各音，是小三度、纯五度。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s4_harm"
+          }
+        },
+        {
+          "type": "text",
+          "content": "升高第七级，和声小调就多了一个增二度。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s4_ex"
+          }
+        },
+        {
+          "type": "text",
+          "content": "比如第六级 F 到升 G，就是增二度。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s4_why"
+          }
+        },
+        {
+          "type": "text",
+          "content": "所以同一个音程，写在哪一级上，性质会不同。"
+        }
+      ]
+    },
+    {
+      "id": "scene_5",
+      "order": 5,
+      "segment": "05",
+      "title": "不协和音程的解决",
+      "duration": 26,
+      "elements": [
+        {
+          "id": "s5_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#f4f8ff;\"><strong>不协和音程的解决</strong></p>"
+        },
+        {
+          "id": "s5_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffcf8f;\">增音程向外扩大：F—B → E—C</p>"
+        },
+        {
+          "id": "s5_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">减音程向内缩小：B—F → C—E</p>"
+        },
+        {
+          "id": "s5_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffcf8f;\">不稳定音级 → 最近的稳定音级</p>"
+        },
+        {
+          "id": "s5_r4",
+          "type": "text",
+          "left": 60,
+          "top": 290,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">增四 → 小六，减五 → 大三</p>"
+        },
+        {
+          "id": "s5_note",
+          "type": "text",
+          "left": 60,
+          "top": 358,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(207,225,245,0.76);\">解决：不协和走向协和</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "两组水滴：F—B 外扩成 E—C（青）、B—F 内收成 C—E（金）；标「增扩大 / 减缩小」",
+        "targets": [
+          "s5_def",
+          "s5_aug",
+          "s5_dim",
+          "s5_rule"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s5_def"
+          }
+        },
+        {
+          "type": "text",
+          "content": "不协和音程，要解决到协和音程。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s5_aug"
+          }
+        },
+        {
+          "type": "text",
+          "content": "增音程向外扩大：F 到 B 是增四度，解决成 E 到 C 小六度。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s5_dim"
+          }
+        },
+        {
+          "type": "text",
+          "content": "减音程向内缩小：B 到 F 是减五度，解决成 C 到 E 大三度。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s5_rule"
+          }
+        },
+        {
+          "type": "text",
+          "content": "不稳定音级，各自走向最近的稳定音级。"
+        }
+      ]
+    },
+    {
+      "id": "scene_6",
+      "order": 6,
+      "segment": "06",
+      "title": "旋律音程的应用",
+      "duration": 20,
+      "elements": [
+        {
+          "id": "s6_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#f4f8ff;\"><strong>旋律音程的应用</strong></p>"
+        },
+        {
+          "id": "s6_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffcf8f;\">级进：相邻音级之间走</p>"
+        },
+        {
+          "id": "s6_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">跳进：跨过音级跳</p>"
+        },
+        {
+          "id": "s6_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffcf8f;\">C—D 级进 · C—G 跳进</p>"
+        },
+        {
+          "id": "s6_r4",
+          "type": "text",
+          "left": 60,
+          "top": 290,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">级进平稳，跳进开阔</p>"
+        },
+        {
+          "id": "s6_note",
+          "type": "text",
+          "left": 60,
+          "top": 358,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(207,225,245,0.76);\">旋律的起伏，就是级进与跳进的交替</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "湖面两条水波线：贴近台阶的级进 C→D→E 与大弧跳进 C→G",
+        "targets": [
+          "s6_step",
+          "s6_leap",
+          "s6_ex",
+          "s6_flow"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s6_step"
+          }
+        },
+        {
+          "type": "text",
+          "content": "旋律里，相邻音级之间走，叫级进。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s6_leap"
+          }
+        },
+        {
+          "type": "text",
+          "content": "跨过音级跳过去，叫跳进。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s6_ex"
+          }
+        },
+        {
+          "type": "text",
+          "content": "C 到 D 是级进，C 到 G 是跳进。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s6_flow"
+          }
+        },
+        {
+          "type": "text",
+          "content": "级进平稳，跳进开阔，旋律就有了起伏。"
+        }
+      ]
+    },
+    {
+      "id": "scene_7",
+      "order": 7,
+      "segment": "07",
+      "title": "和声里的表现",
+      "duration": 22,
+      "elements": [
+        {
+          "id": "s7_title",
+          "type": "text",
+          "left": 60,
+          "top": 56,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#f4f8ff;\"><strong>和声里的表现</strong></p>"
+        },
+        {
+          "id": "s7_r1",
+          "type": "text",
+          "left": 60,
+          "top": 134,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffcf8f;\">协和：温暖、安定</p>"
+        },
+        {
+          "id": "s7_r2",
+          "type": "text",
+          "left": 60,
+          "top": 186,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">不协和：紧张、要往前走</p>"
+        },
+        {
+          "id": "s7_r3",
+          "type": "text",
+          "left": 60,
+          "top": 238,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffcf8f;\">三全音（增四 / 减五）最尖锐</p>"
+        },
+        {
+          "id": "s7_r4",
+          "type": "text",
+          "left": 60,
+          "top": 290,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">听音乐，也听两音之间的距离</p>"
+        },
+        {
+          "id": "s7_note",
+          "type": "text",
+          "left": 60,
+          "top": 358,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(207,225,245,0.76);\">协和与不协和，是音乐推动力的来源</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "三条水面波纹：平缓（协和）、起伏（不协和）、锯齿（三全音）",
+        "targets": [
+          "s7_con",
+          "s7_dis",
+          "s7_tri",
+          "s7_look"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s7_con"
+          }
+        },
+        {
+          "type": "text",
+          "content": "和声音程里，协和听起来温暖、安定。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s7_dis"
+          }
+        },
+        {
+          "type": "text",
+          "content": "不协和听起来紧张，要往前走。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s7_tri"
+          }
+        },
+        {
+          "type": "text",
+          "content": "增四度、减五度最尖锐，推动力也最强。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s7_look"
+          }
+        },
+        {
+          "type": "text",
+          "content": "所以听音乐，也要听两个音之间的距离。"
+        }
+      ]
+    },
+    {
+      "id": "scene_8",
+      "order": 8,
+      "segment": "08",
+      "title": "记住三句话",
+      "duration": 18,
+      "elements": [
+        {
+          "id": "s8_title",
+          "type": "text",
+          "left": 60,
+          "top": 70,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#f4f8ff;\"><strong>记住三句话</strong></p>"
+        },
+        {
+          "id": "s8_l1",
+          "type": "text",
+          "left": 60,
+          "top": 158,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">协和不一定稳定，稳定看调式级别</p>"
+        },
+        {
+          "id": "s8_l2",
+          "type": "text",
+          "left": 60,
+          "top": 214,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">解决：增扩大、减缩小，走向协和</p>"
+        },
+        {
+          "id": "s8_l3",
+          "type": "text",
+          "left": 60,
+          "top": 270,
+          "width": 880,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#cfe1f5;\">级数看音名，音数看全音</p>"
+        },
+        {
+          "id": "s8_note",
+          "type": "text",
+          "left": 60,
+          "top": 340,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(207,225,245,0.76);\">下一章 · 第八章 和弦</p>"
+        },
+        {
+          "id": "s8_next",
+          "type": "text",
+          "left": 60,
+          "top": 402,
+          "width": 720,
+          "height": 58,
+          "html": "<p style=\"font-size:24px;color:#ffcf8f;\"><strong>下一章 · 和弦</strong></p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "三句话卡亮起；湖面倒影渐暗，片尾卡淡入「下一章 · 和弦」",
+        "targets": [
+          "s8_l1",
+          "s8_l2",
+          "s8_l3"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s8_l1"
+          }
+        },
+        {
+          "type": "text",
+          "content": "协和不一定稳定，稳定看调式里的级别。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s8_l2"
+          }
+        },
+        {
+          "type": "text",
+          "content": "解决：增扩大、减缩小，走向协和。"
+        },
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s8_l3"
+          }
+        },
+        {
+          "type": "text",
+          "content": "音程，是调式与和声的砖石。"
+        }
+      ]
+    },
+    {
+      "id": "scene_9",
+      "order": 9,
+      "segment": "09",
+      "title": "下一章",
+      "duration": 12,
+      "elements": [
+        {
+          "id": "s9_title",
+          "type": "text",
+          "left": 60,
+          "top": 70,
+          "width": 420,
+          "height": 70,
+          "html": "<p style=\"font-size:32px;color:#f4f8ff;\"><strong>下一章</strong></p>"
+        },
+        {
+          "id": "s9_l1",
+          "type": "text",
+          "left": 60,
+          "top": 156,
+          "width": 860,
+          "height": 58,
+          "html": "<p style=\"font-size:24px;color:#cfe1f5;\">三和弦与七和弦</p>"
+        },
+        {
+          "id": "s9_l2",
+          "type": "text",
+          "left": 60,
+          "top": 222,
+          "width": 860,
+          "height": 58,
+          "html": "<p style=\"font-size:24px;color:#cfe1f5;\">原位和弦及转位和弦</p>"
+        },
+        {
+          "id": "s9_l3",
+          "type": "text",
+          "left": 60,
+          "top": 292,
+          "width": 860,
+          "height": 52,
+          "html": "<p style=\"font-size:20px;color:#ffe6c0;\">调式中的和弦</p>"
+        },
+        {
+          "id": "s9_note",
+          "type": "text",
+          "left": 60,
+          "top": 360,
+          "width": 880,
+          "height": 46,
+          "html": "<p style=\"font-size:16px;color:rgba(207,225,245,0.76);\">下一章 · 和弦</p>"
+        }
+      ],
+      "stage": {
+        "type": "svg+three",
+        "desc": "湖面三点叠成纵向光柱（三和弦预告）；片尾卡淡入「下一章 · 和弦」",
+        "targets": [
+          "s9_l1"
+        ]
+      },
+      "actions": [
+        {
+          "type": "action",
+          "name": "spotlight",
+          "params": {
+            "elementId": "s9_l1"
+          }
+        },
+        {
+          "type": "text",
+          "content": "下一章，看和弦：三个音叠在一起。"
+        }
+      ]
+    }
+  ]
+}
